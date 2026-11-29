@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Bricolage_Grotesque, Inter, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
 import { openGraphBase } from "@/lib/metadata";
+import { LANDING_OG_SLUG, ogImagePath } from "@/lib/og";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 import { THEME_KEY } from "@/lib/storage-keys";
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
     template: `%s · ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
-  ...openGraphBase(SITE_NAME, SITE_DESCRIPTION, "/", "/og/inicio"),
+  ...openGraphBase(SITE_NAME, SITE_DESCRIPTION, "/", ogImagePath(LANDING_OG_SLUG)),
 };
 
 export default function RootLayout({

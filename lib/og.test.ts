@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { chapters } from "@/lib/chapters";
-import { ogCard, ogSlugs, ogTitleSize } from "@/lib/og";
+import { LANDING_OG_SLUG, ogCard, ogSlugs, ogTitleSize } from "@/lib/og";
 
 describe("ogSlugs", () => {
   it("tem a landing e uma imagem por página", () => {
     const slugs = ogSlugs();
-    expect(slugs[0]).toBe("start");
+    expect(slugs[0]).toBe(LANDING_OG_SLUG);
     expect(slugs).toHaveLength(chapters.length + 1);
     expect(new Set(slugs).size).toBe(slugs.length);
   });

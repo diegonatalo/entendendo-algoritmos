@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { chapters } from "./chapters";
+import { chapterOgSlug, ogImagePath } from "./og";
 import { SITE_NAME } from "./site";
 
 // compartilhado pelo layout raiz e por cada página (o openGraph de uma página substitui
@@ -38,7 +39,7 @@ export function pageMetadata(href: string): Metadata {
       page.description,
       href,
       // As imagens continuam em /og/<capítulo>, sem o prefixo /app.
-      `/og${href.replace(/^\/app/, "")}`,
+      ogImagePath(chapterOgSlug(href)),
     ),
   };
 }

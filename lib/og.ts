@@ -12,12 +12,21 @@ export type OgCard = {
   description: string;
 };
 
-/** Slug da imagem de cada página: `/og/<slug>`, e `start` para a landing. */
-export const ogSlugs = (): string[] => ["start", ...chapters.map((c) => c.href.replace(/^\/app\//, ""))];
+/** Slug da imagem da landing (e de `/app`). */
+export const LANDING_OG_SLUG = "start";
+
+/** Caminho da imagem gerada em app/og/[slug]/route.tsx. */
+export const ogImagePath = (slug: string): string => `/og/${slug}`;
+
+/** Slug da imagem de cada página: o href sem o prefixo `/app/`. */
+export const chapterOgSlug = (href: string): string => href.replace(/^\/app\//, "");
+
+/** Slug da imagem de cada página: `/og/<slug>`, e `LANDING_OG_SLUG` para a landing. */
+export const ogSlugs = (): string[] => [LANDING_OG_SLUG, ...chapters.map((c) => chapterOgSlug(c.href))];
 
 /** Conteúdo do cartão, ou `null` para um slug que não existe. */
 export const ogCard = (slug: string): OgCard | null => {
-  if (slug === "start") {
+  if (slug === LANDING_OG_SLUG) {
     return {
       label: HERO.kicker.toUpperCase(),
       title: `${HERO.titleStart} `,
