@@ -6,7 +6,7 @@ import { useState } from "react";
 import { Explanation } from "@/components/explanation";
 import { CODES } from "@/lib/codes";
 import { EXPLANATIONS } from "@/lib/explanations";
-import { Legend, Stat, StepControls } from "@/components/ui";
+import { Legend, Stat, StepControls, StepDescription } from "@/components/ui";
 import { GraphView, type GraphEdge } from "@/components/graph-view";
 
 // grafo do exemplo do livro (arestas dirigidas, com pesos)
@@ -135,9 +135,9 @@ export const Dijkstra = () => {
 
           <div className="flex flex-col gap-4 rounded-2xl border border-zinc-800 bg-zinc-950/60 p-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className={`text-sm font-medium ${colorOfType[step.type]}`}>
+              <StepDescription className={`text-sm font-medium ${colorOfType[step.type]}`}>
                 {step.description}
-              </p>
+              </StepDescription>
               <StepControls currentStep={currentStep} total={result.steps.length} onChange={setCurrentStep} goToEnd={false} />
             </div>
 
@@ -203,6 +203,7 @@ export const Dijkstra = () => {
             {result.steps.map((p, i) => (
               <li key={i}>
                 <button
+                  aria-current={i === currentStep ? "step" : undefined}
                   onClick={() => setCurrentStep(i)}
                   className={`w-full cursor-pointer rounded-lg px-3 py-1.5 text-left transition-colors hover:bg-zinc-800/60 ${
                     i === currentStep

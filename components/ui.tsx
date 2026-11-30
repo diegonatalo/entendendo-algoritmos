@@ -72,6 +72,24 @@ export const primaryButton =
 export const secondaryButton =
   "inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full border border-zinc-700 px-6 font-semibold text-zinc-100 transition-colors hover:border-zinc-500 hover:bg-zinc-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400";
 
+/**
+ * Descrição do passo atual. É uma região `aria-live`: quando a pessoa avança, volta ou pula
+ * para outro passo, o leitor de tela lê o novo texto sem ela precisar procurá-lo.
+ */
+export const StepDescription = ({
+  className,
+  children,
+}: {
+  className?: string;
+  children: React.ReactNode;
+}) => {
+  return (
+    <p role="status" aria-live="polite" aria-atomic="true" className={className}>
+      {children}
+    </p>
+  );
+};
+
 export const StepControls = ({
   currentStep,
   total,

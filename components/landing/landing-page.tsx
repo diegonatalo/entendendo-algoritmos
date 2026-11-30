@@ -88,8 +88,8 @@ const Hero = () => (
 const Marquee = () => {
   const titles = chapters.map((c) => c.title);
   return (
-    <div aria-hidden className="overflow-hidden border-b border-zinc-800 [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
-      <div className="flex w-max animate-marquee gap-10 py-5">
+    <div aria-hidden className="group overflow-hidden border-b border-zinc-800 [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
+      <div className="flex w-max animate-marquee gap-10 py-5 group-hover:[animation-play-state:paused]">
         {[...titles, ...titles].map((title, i) => (
           <span key={i} className="inline-flex items-center gap-10 whitespace-nowrap font-mono text-sm text-zinc-500">
             {title}

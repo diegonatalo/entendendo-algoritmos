@@ -6,7 +6,7 @@ import { useState } from "react";
 import { Explanation } from "@/components/explanation";
 import { CODES } from "@/lib/codes";
 import { EXPLANATIONS } from "@/lib/explanations";
-import { StepControls, Legend, Stat, primaryButton } from "@/components/ui";
+import { StepControls, StepDescription, Legend, Stat, primaryButton } from "@/components/ui";
 import { GraphView, type GraphEdge } from "@/components/graph-view";
 
 // cada aresta é uma troca: o peso é o dinheiro a pagar além do item entregue
@@ -147,7 +147,7 @@ export const DijkstraSwaps = () => {
 
           <div className="flex flex-col gap-4 rounded-2xl border border-zinc-800 bg-zinc-950/60 p-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className={`text-sm font-medium ${colorOfType[step.type]}`}>{step.description}</p>
+              <StepDescription className={`text-sm font-medium ${colorOfType[step.type]}`}>{step.description}</StepDescription>
               <StepControls currentStep={currentStep} total={result.steps.length} onChange={setCurrentStep} />
             </div>
 

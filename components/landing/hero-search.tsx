@@ -38,7 +38,7 @@ export const HeroSearch = () => {
       <div className="flex flex-wrap items-center gap-3">
         <span aria-hidden className={cn("h-2 w-2 rounded-full bg-emerald-400", playing && "animate-blink")} />
         <span className="font-mono text-sm font-semibold">buscaBinaria(lista, {DEMO_TARGET})</span>
-        <span className="ml-auto font-mono text-xs text-zinc-500" aria-live="polite">
+        <span className="ml-auto font-mono text-xs text-zinc-500">
           passo {current + 1} de {STEPS.length}
         </span>
         <button

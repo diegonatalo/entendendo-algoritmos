@@ -6,7 +6,7 @@ import { useState } from "react";
 import { Explanation } from "@/components/explanation";
 import { CODES } from "@/lib/codes";
 import { EXPLANATIONS } from "@/lib/explanations";
-import { StepControls, Stat, primaryButton, inputClass } from "@/components/ui";
+import { StepControls, StepDescription, Stat, primaryButton, inputClass } from "@/components/ui";
 
 const MAX_MEASURE = 2000;
 
@@ -137,7 +137,7 @@ export const DivideAndConquer = () => {
 
             <div className="flex flex-col gap-4 rounded-2xl border border-zinc-800 bg-zinc-950/60 p-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <p className="text-sm font-medium text-amber-400">{step.description}</p>
+                <StepDescription className="text-sm font-medium text-amber-400">{step.description}</StepDescription>
                 <StepControls currentStep={currentStep} total={result.steps.length} onChange={setCurrentStep} />
               </div>
 
