@@ -65,6 +65,7 @@ export const KnnRegressionPage = () => {
             })
           }
           onClear={created ? () => setCreated(null) : undefined}
+          picker={{ point: created, onPick: setCreated, xLabel: "Movimento na rua", yLabel: "Temperatura" }}
         />
 
         <p className="text-xs text-zinc-500">
@@ -74,7 +75,7 @@ export const KnnRegressionPage = () => {
 
         <div className="rounded-2xl border border-zinc-800 bg-zinc-950/60 p-4">
           <KnnPlot
-            label="Gráfico de dias da padaria por movimento e temperatura. Clique para colocar um dia novo."
+            label="Gráfico de dias da padaria por movimento e temperatura. Clique, ou use os campos acima, para colocar um dia novo."
             minWidth={420}
             xLabel="movimento na rua"
             yLabel="temperatura"
