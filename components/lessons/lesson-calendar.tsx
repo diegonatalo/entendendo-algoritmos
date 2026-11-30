@@ -6,7 +6,7 @@ import { useState } from "react";
 import { Explanation } from "@/components/explanation";
 import { CODES } from "@/lib/codes";
 import { EXPLANATIONS } from "@/lib/explanations";
-import { StepControls, Legend, Stat, primaryButton } from "@/components/ui";
+import { StepControls, StepDescription, Legend, Stat, primaryButton } from "@/components/ui";
 
 type Example = {
   title: string;
@@ -154,11 +154,11 @@ export const LessonCalendar = () => {
         <div className="flex flex-col gap-4 rounded-2xl border border-zinc-800 bg-zinc-950/60 p-4">
           {executed && (
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <p
+              <StepDescription
                 className={`text-sm font-medium ${step.accepted ? "text-emerald-400" : "text-zinc-300"}`}
               >
                 {step.description}
-              </p>
+              </StepDescription>
               <StepControls currentStep={currentStep} total={result.steps.length} onChange={setCurrentStep} />
             </div>
           )}

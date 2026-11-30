@@ -6,7 +6,7 @@ import { useState } from "react";
 import { Explanation } from "@/components/explanation";
 import { CODES } from "@/lib/codes";
 import { EXPLANATIONS } from "@/lib/explanations";
-import { StepControls, Legend, Stat, primaryButton } from "@/components/ui";
+import { StepControls, StepDescription, Legend, Stat, primaryButton } from "@/components/ui";
 import { GraphView, type GraphEdge } from "@/components/graph-view";
 
 const NODES = ["inicio", "a", "b", "fim"];
@@ -143,11 +143,11 @@ export const BellmanFord = () => {
 
           <div className="flex flex-col gap-4 rounded-2xl border border-zinc-800 bg-zinc-950/60 p-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <p
+              <StepDescription
                 className={`text-sm font-medium ${step.improved ? "text-emerald-400" : "text-zinc-300"}`}
               >
                 {step.description}
-              </p>
+              </StepDescription>
               <StepControls currentStep={currentStep} total={bf.steps.length} onChange={setCurrentStep} />
             </div>
             <p className="text-xs text-zinc-500">

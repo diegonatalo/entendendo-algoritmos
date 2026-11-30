@@ -1,6 +1,6 @@
 "use client";
 
-import { Stat, StepControls, inputClass } from "@/components/ui";
+import { Stat, StepControls, StepDescription, inputClass } from "@/components/ui";
 import { factorial } from "@/lib/factorial";
 import { useState } from "react";
 import { Explanation } from "@/components/explanation";
@@ -90,9 +90,9 @@ export const Recursion = () => {
 
           <div className="flex flex-col gap-4 rounded-2xl border border-zinc-800 bg-zinc-950/60 p-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className={`text-sm font-medium ${colorOfType[step.type]}`}>
+              <StepDescription className={`text-sm font-medium ${colorOfType[step.type]}`}>
                 {step.description}
-              </p>
+              </StepDescription>
               <StepControls currentStep={currentStep} total={result.steps.length} onChange={setCurrentStep} goToEnd={false} />
             </div>
 
@@ -127,6 +127,7 @@ export const Recursion = () => {
             {result.steps.map((p, i) => (
               <li key={i}>
                 <button
+                  aria-current={i === currentStep ? "step" : undefined}
                   onClick={() => setCurrentStep(i)}
                   className={`w-full cursor-pointer rounded-lg px-3 py-1.5 text-left transition-colors hover:bg-zinc-800/60 ${
                     i === currentStep

@@ -1,6 +1,6 @@
 "use client";
 
-import { Stat, StepControls } from "@/components/ui";
+import { Stat, StepControls, StepDescription } from "@/components/ui";
 import { knapsack, greedyKnapsack } from "@/lib/knapsack";
 import { KnapsackItem } from "@/types/knapsack";
 import { useState } from "react";
@@ -141,11 +141,11 @@ export const DynamicProgramming = () => {
 
           <div className="flex flex-col gap-4 rounded-2xl border border-zinc-800 bg-zinc-950/60 p-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <p
+              <StepDescription
                 className={`text-sm font-medium ${step.usedItem ? "text-amber-400" : "text-zinc-300"}`}
               >
                 {step.description}
-              </p>
+              </StepDescription>
               <StepControls currentStep={currentStep} total={total} onChange={setCurrentStep} />
             </div>
 

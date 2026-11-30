@@ -1,6 +1,6 @@
 "use client";
 
-import { Stat, StepControls, inputMono } from "@/components/ui";
+import { Stat, StepControls, StepDescription, inputMono } from "@/components/ui";
 import { commonSubstring } from "@/lib/common-substring";
 import { SubstringMode } from "@/types/substring";
 import { useState } from "react";
@@ -148,11 +148,11 @@ export const CommonSubstring = () => {
 
           <div className="flex flex-col gap-4 rounded-2xl border border-zinc-800 bg-zinc-950/60 p-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <p
+              <StepDescription
                 className={`font-mono text-sm ${step.equal ? "text-amber-400" : "text-zinc-300"}`}
               >
                 {step.description}
-              </p>
+              </StepDescription>
               <StepControls currentStep={currentStep} total={total} onChange={setCurrentStep} />
             </div>
 

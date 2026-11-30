@@ -24,6 +24,12 @@ describe("HeroSearch", () => {
     expect(screen.getByText("passo 2 de 4")).toBeInTheDocument();
   });
 
+  it("não anuncia o contador que muda sozinho", () => {
+    reduceMotion(false);
+    render(<HeroSearch />);
+    expect(screen.getByText("passo 1 de 4").closest("[aria-live]")).toBeNull();
+  });
+
   it("para no botão de pausar e volta no de continuar", async () => {
     reduceMotion(false);
     const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });

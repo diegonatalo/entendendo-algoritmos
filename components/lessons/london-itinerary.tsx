@@ -6,7 +6,7 @@ import { useState } from "react";
 import { Explanation } from "@/components/explanation";
 import { CODES } from "@/lib/codes";
 import { EXPLANATIONS } from "@/lib/explanations";
-import { Stat, StepControls, inputClass, primaryButton } from "@/components/ui";
+import { Stat, StepControls, StepDescription, inputClass, primaryButton } from "@/components/ui";
 
 // a tabela trabalha em meios dias, para que todos os tempos sejam números inteiros
 const ATTRACTIONS: KnapsackItem[] = [
@@ -144,9 +144,9 @@ export const LondonItinerary = () => {
 
           <div className="flex flex-col gap-4 rounded-2xl border border-zinc-800 bg-zinc-950/60 p-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className={`text-sm font-medium ${step.usedItem ? "text-amber-400" : "text-zinc-300"}`}>
+              <StepDescription className={`text-sm font-medium ${step.usedItem ? "text-amber-400" : "text-zinc-300"}`}>
                 {step.description}
-              </p>
+              </StepDescription>
               <StepControls currentStep={currentStep} total={total} onChange={setCurrentStep} />
             </div>
             <p className="text-xs text-zinc-500">

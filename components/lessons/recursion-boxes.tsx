@@ -11,7 +11,7 @@ import { useState } from "react";
 import { Explanation } from "@/components/explanation";
 import { CODES } from "@/lib/codes";
 import { EXPLANATIONS } from "@/lib/explanations";
-import { Legend, Stat, StepControls, inputClass, primaryButton } from "@/components/ui";
+import { Legend, Stat, StepControls, StepDescription, inputClass, primaryButton } from "@/components/ui";
 
 const BoxVisual = ({
   box,
@@ -174,11 +174,11 @@ export const RecursionBoxes = () => {
         <div className="flex flex-col gap-4 rounded-2xl border border-zinc-800 bg-zinc-950/60 p-4">
           {executed && (
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <p
+              <StepDescription
                 className={`text-sm font-medium ${step.type === "didFind" ? "text-emerald-400" : "text-amber-400"}`}
               >
                 {step.description}
-              </p>
+              </StepDescription>
               <StepControls currentStep={currentStep} total={result.steps.length} onChange={setCurrentStep} />
             </div>
           )}
