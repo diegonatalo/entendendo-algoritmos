@@ -21,15 +21,26 @@ type KnnControlsProps = {
   randomLabel: string;
   onRandom: () => void;
   onClear?: () => void;
+  /** Campos para escolher o ponto novo pelo teclado (o gráfico só aceita clique). */
+  picker?: {
+    point: Point | null;
+    onPick: (point: Point) => void;
+    xLabel: string;
+    yLabel: string;
+  };
 };
 
-/** Escolha de k e botões para sortear e limpar o ponto novo. */
+const fieldClass =
+  "w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2 font-mono text-zinc-100 focus-visible:border-emerald-500 focus-visible:outline-none";
+
+/** Escolha de k, os campos do ponto novo e os botões para sortear e limpar. */
 export const KnnControls = ({
   k,
   onKChange,
   randomLabel,
   onRandom,
   onClear,
+  picker,
 }: KnnControlsProps) => (
   <div className="flex flex-col gap-3 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5">
     <label className="flex items-center justify-between text-sm text-zinc-300">
@@ -46,6 +57,31 @@ export const KnnControls = ({
       className="w-full accent-emerald-500"
       aria-label="Número de vizinhos (k)"
     />
+    {picker && (
+      <div className="grid grid-cols-2 gap-3">
+        {(["x", "y"] as const).map((axis) => (
+          <label key={axis} className="flex flex-col gap-1 text-sm text-zinc-300">
+            <span>
+              {axis === "x" ? picker.xLabel : picker.yLabel} <span className="text-zinc-500">(0 a 100)</span>
+            </span>
+            <input
+              type="number"
+              min={0}
+              max={100}
+              step={1}
+              inputMode="numeric"
+              className={fieldClass}
+              value={picker.point ? picker.point[axis] : ""}
+              onChange={(e) => {
+                if (e.target.value === "") return;
+                const base = picker.point ?? { x: 50, y: 50 };
+                picker.onPick({ ...base, [axis]: clamp(Number(e.target.value)) });
+              }}
+            />
+          </label>
+        ))}
+      </div>
+    )}
     <div className="flex gap-2">
       <button className={smallButton} onClick={onRandom}>
         {randomLabel}

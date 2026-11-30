@@ -75,6 +75,9 @@ export function formatSteps(value: number): string {
 }
 
 // tempo estimado se cada operação levasse 1 ms (como no exemplo do livro)
+/** Idade do universo, em anos (cerca de 13,8 bilhões). */
+export const UNIVERSE_AGE_YEARS = 1.38e10;
+
 export function formatTime(steps: number): string {
   const seconds = steps / 1000;
   if (seconds < 1) return `${Math.round(steps)} ms`;
@@ -84,5 +87,7 @@ export function formatTime(steps: number): string {
   const years = seconds / 31_557_600;
   if (years < 1) return `${(seconds / 86400).toFixed(1).replace(".", ",")} dias`;
   if (years < 1e6) return `${Math.round(years).toLocaleString("pt-BR")} anos`;
+  // idade do universo: cerca de 13,8 bilhões de anos
+  if (years < UNIVERSE_AGE_YEARS) return `${(years / 1e6).toLocaleString("pt-BR", { maximumFractionDigits: 0 })} milhões de anos`;
   return "mais que a idade do universo";
 }

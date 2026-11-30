@@ -83,6 +83,13 @@ describe("commonSubstring", () => {
     expect(commonSubstring("casa", "casa", "subsequence").result).toBe("casa");
   });
 
+  it("explica em português o passo de letras diferentes na subsequência", () => {
+    const steps = commonSubstring("ab", "ba", "subsequence").steps;
+    const different = steps.map((step) => step.description).find((text) => text.includes("≠"));
+    expect(different).toContain("maior entre acima");
+    expect(steps.every((step) => !step.description.includes("above"))).toBe(true);
+  });
+
   it("registra um passo por célula", () => {
     expect(commonSubstring("abc", "ab", "substring").steps).toHaveLength(6);
   });
@@ -196,6 +203,15 @@ describe("Big O", () => {
     expect(formatTime(90_000)).toBe("1,5 min");
     expect(formatTime(5_400_000)).toBe("1,5 h");
     expect(formatTime(1e30)).toBe("mais que a idade do universo");
+  });
+
+  it("formatTime só fala em idade do universo depois de 13,8 bilhões de anos", () => {
+    // 20! ms dá cerca de 77 milhões de anos: muito tempo, mas menos que o universo
+    const factorial20 = Array.from({ length: 20 }, (_, i) => i + 1).reduce((a, b) => a * b, 1);
+    expect(formatTime(factorial20)).toBe("77 milhões de anos");
+    const yearMs = 31_557_600_000;
+    expect(formatTime(1.3e10 * yearMs)).toBe("13.000 milhões de anos");
+    expect(formatTime(1.4e10 * yearMs)).toBe("mais que a idade do universo");
   });
 });
 

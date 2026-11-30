@@ -78,6 +78,7 @@ export const Knn = () => {
             })
           }
           onClear={created ? () => setCreated(null) : undefined}
+          picker={{ point: created, onPick: setCreated, xLabel: "Tamanho", yLabel: "Vermelhidão" }}
         />
 
         <div className="flex flex-wrap gap-4 text-xs text-zinc-400">
@@ -95,7 +96,7 @@ export const Knn = () => {
 
         <div className="rounded-2xl border border-zinc-800 bg-zinc-950/60 p-4">
           <KnnPlot
-            label="Gráfico de frutas por tamanho e vermelhidão. Clique para colocar uma fruta nova."
+            label="Gráfico de frutas por tamanho e vermelhidão. Clique, ou use os campos acima, para colocar uma fruta nova."
             minWidth={340}
             xLabel="tamanho"
             yLabel="vermelhidão"

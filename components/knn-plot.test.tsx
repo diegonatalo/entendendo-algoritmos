@@ -36,6 +36,36 @@ describe("KnnControls", () => {
   });
 });
 
+describe("KnnControls pelo teclado", () => {
+  it("escolhe o ponto novo pelos campos, de 0 a 100", () => {
+    const onPick = vi.fn();
+    const { rerender } = render(
+      <KnnControls
+        k={3}
+        onKChange={() => {}}
+        randomLabel="Sortear"
+        onRandom={() => {}}
+        picker={{ point: null, onPick, xLabel: "Tamanho", yLabel: "Vermelhidão" }}
+      />,
+    );
+    fireEvent.change(screen.getByLabelText(/Tamanho/), { target: { value: "30" } });
+    expect(onPick).toHaveBeenLastCalledWith({ x: 30, y: 50 });
+
+    rerender(
+      <KnnControls
+        k={3}
+        onKChange={() => {}}
+        randomLabel="Sortear"
+        onRandom={() => {}}
+        picker={{ point: { x: 30, y: 50 }, onPick, xLabel: "Tamanho", yLabel: "Vermelhidão" }}
+      />,
+    );
+    expect(screen.getByLabelText(/Tamanho/)).toHaveValue(30);
+    fireEvent.change(screen.getByLabelText(/Vermelhidão/), { target: { value: "150" } });
+    expect(onPick).toHaveBeenLastCalledWith({ x: 30, y: 100 });
+  });
+});
+
 describe("KnnPlot", () => {
   it("liga o ponto novo a cada vizinho e alcança o mais distante", () => {
     const { container } = render(
