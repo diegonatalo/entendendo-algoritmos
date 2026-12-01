@@ -1,11 +1,9 @@
 "use client";
 
+import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-layout";
 import { knn } from "@/lib/knn";
 import { Category, KnnPoint } from "@/types/knn";
 import { useState } from "react";
-import { Explanation } from "@/components/explanation";
-import { CODES } from "@/lib/codes";
-import { EXPLANATIONS } from "@/lib/explanations";
 import { KnnControls, KnnPlot, plotX, plotY } from "@/components/knn-plot";
 
 // x = tamanho, y = vermelhidão (0 a 100)
@@ -41,30 +39,22 @@ const COLOR: Record<Category, { fill: string; stroke: string; text: string; bar:
 
 const NAME: Record<Category, string> = { laranja: "Laranja", toranja: "Toranja" };
 
-export const Knn = () => {
+export const Knn = ({ explanation }: LessonProps) => {
   const [created, setCreated] = useState<{ x: number; y: number } | null>(null);
   const [k, setK] = useState(3);
 
   const result = created ? knn(POINTS, created, k) : null;
 
   return (
-    <main id="conteudo" className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-5 pb-14 pt-5 sm:px-10">
-      <header className="fade-up flex flex-col gap-4">
-        <h1 className="text-5xl font-extrabold leading-[0.95] tracking-tighter text-balance sm:text-6xl">
-          K-vizinhos mais próximos
-        </h1>
+    <LessonPage>
+      <LessonHeader title="K-vizinhos mais próximos" explanation={explanation}>
         <p className="max-w-3xl text-lg text-zinc-400">
           Para classificar um item novo, o KNN olha os k itens mais parecidos e
           escolhe a categoria que mais aparece entre eles. Aqui, frutas são
           pontos em um plano: tamanho e vermelhidão. Clique no gráfico para
           colocar uma fruta nova.
         </p>
-        <Explanation
-          simple={EXPLANATIONS.knnClassification.simple}
-          technique={EXPLANATIONS.knnClassification.technique}
-          code={CODES.knn}
-        />
-      </header>
+      </LessonHeader>
 
       <section className="fade-up flex flex-col gap-6">
         <KnnControls
@@ -205,6 +195,6 @@ export const Knn = () => {
           </p>
         )}
       </section>
-    </main>
+    </LessonPage>
   );
 };

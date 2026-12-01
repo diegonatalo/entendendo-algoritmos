@@ -1,5 +1,6 @@
 "use client";
 
+import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-layout";
 import {
   formatDuration,
   crossingPoint,
@@ -8,8 +9,6 @@ import {
 } from "@/lib/constants";
 import { useState } from "react";
 import { ScrollableChart, Stat, inputMono } from "@/components/ui";
-import { Explanation } from "@/components/explanation";
-import { EXPLANATIONS } from "@/lib/explanations";
 
 const EXPONENTS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
@@ -19,7 +18,7 @@ const M = { esq: 52, dir: 12, top: 10, base: 28 };
 
 const fmtN = (n: number) => n.toLocaleString("pt-BR");
 
-export const BigOConstants = () => {
+export const BigOConstants = ({ explanation }: LessonProps) => {
   const [linearMs, setLinearMs] = useState(1);
   const [logMs, setLogMs] = useState(1000);
   const [exponent, setExponent] = useState(3);
@@ -46,9 +45,8 @@ export const BigOConstants = () => {
   const winner = tLinear < tLog ? "linear" : "log";
 
   return (
-    <main id="conteudo" className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-5 pb-14 pt-5 sm:px-10">
-      <header className="fade-up flex flex-col gap-4">
-        <h1 className="text-5xl font-extrabold leading-[0.95] tracking-tighter text-balance sm:text-6xl">Constantes escondidas</h1>
+    <LessonPage>
+      <LessonHeader title="Constantes escondidas" explanation={explanation}>
         <p className="max-w-3xl text-lg text-zinc-400">
           A notação Big O descarta a constante: O(n) significa &quot;n vezes algum
           tempo fixo&quot;. Quase sempre isso basta, mas às vezes a constante
@@ -57,11 +55,7 @@ export const BigOConstants = () => {
           cada passo exige uma operação muito mais pesada). Para listas
           pequenas, a &quot;pior&quot; busca ganha.
         </p>
-        <Explanation
-          simple={EXPLANATIONS.bigOConstants.simple}
-          technique={EXPLANATIONS.bigOConstants.technique}
-        />
-      </header>
+      </LessonHeader>
 
       <section className="fade-up flex flex-col gap-4 rounded-3xl border border-zinc-800 bg-zinc-900 p-5 sm:p-6">
         <div className="grid gap-4 sm:grid-cols-2">
@@ -216,6 +210,6 @@ export const BigOConstants = () => {
           </p>
         </div>
       </section>
-    </main>
+    </LessonPage>
   );
 };

@@ -1,15 +1,13 @@
 "use client";
 
-import { Legend, Stat, StepControls, StepDescription } from "@/components/ui";
+import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-layout";
+import { Legend, Stat, StepControls, StepDescription, primaryButton } from "@/components/ui";
 import {
   greedyCoverage,
   optimalCoverage,
 } from "@/lib/set-coverage";
 import { Sets } from "@/types/greedy";
 import { useState } from "react";
-import { Explanation } from "@/components/explanation";
-import { CODES } from "@/lib/codes";
-import { EXPLANATIONS } from "@/lib/explanations";
 
 type Example = {
   title: string;
@@ -53,7 +51,7 @@ const colorOfType = {
 
 const chip = "rounded-md px-2 py-1 font-mono text-xs";
 
-export const GreedyAlgorithm = () => {
+export const GreedyAlgorithm = ({ explanation }: LessonProps) => {
   const [index, setIndex] = useState(0);
   const [executed, setExecuted] = useState(false);
   const [currentStep, setCurrentStep] = useState(0);
@@ -67,23 +65,15 @@ export const GreedyAlgorithm = () => {
   const minimum = optimal.solution?.length ?? 0;
 
   return (
-    <main id="conteudo" className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-5 pb-14 pt-5 sm:px-10">
-      <header className="fade-up flex flex-col gap-4">
-        <h1 className="text-5xl font-extrabold leading-[0.95] tracking-tighter text-balance sm:text-6xl">
-          Algoritmo guloso
-        </h1>
+    <LessonPage>
+      <LessonHeader title="Algoritmo guloso" explanation={explanation}>
         <p className="max-w-3xl text-lg text-zinc-400">
           A cada passo, escolhe a melhor opção do momento, sem olhar o quadro
           todo. Aqui: cobertura de conjuntos. Achar a solução exata exige
           testar todas as combinações (O(2ⁿ)); o guloso é uma aproximação
           rápida (O(n²)).
         </p>
-        <Explanation
-          simple={EXPLANATIONS.greedyAlgorithm.simple}
-          technique={EXPLANATIONS.greedyAlgorithm.technique}
-          code={CODES.greedyCoverage}
-        />
-      </header>
+      </LessonHeader>
 
       <div className="fade-up flex flex-col gap-4 rounded-3xl border border-zinc-800 bg-zinc-900 p-5 sm:p-6">
         <div className="flex flex-wrap gap-2">
@@ -119,7 +109,7 @@ export const GreedyAlgorithm = () => {
           </div>
         </div>
         <button
-          className="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full bg-emerald-400 px-6 font-semibold text-emerald-950 transition hover:-translate-y-0.5 hover:bg-emerald-300 hover:shadow-[0_14px_34px_-12px_rgb(52_211_153/0.6)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400 active:translate-y-0 active:bg-emerald-500"
+          className={primaryButton}
           onClick={() => {
             setExecuted(true);
             setCurrentStep(0);
@@ -274,6 +264,6 @@ export const GreedyAlgorithm = () => {
           </ol>
         </section>
       )}
-    </main>
+    </LessonPage>
   );
 };

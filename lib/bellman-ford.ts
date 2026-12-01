@@ -4,20 +4,14 @@ import {
   BellmanFordResult,
   SimpleDijkstraResult,
 } from "@/types/bellman-ford";
+import { buildPath, formatCost as fmt } from "@/lib/paths";
 
-const fmt = (cost: number) => (cost === Infinity ? "∞" : String(cost));
-
-function buildPath(
+function pathTo(
   parents: Record<string, string | null>,
   end: string,
   costs: Record<string, number>,
 ): string[] | null {
-  if (costs[end] === Infinity) return null;
-  const path: string[] = [];
-  for (let node: string | null = end; node !== null; node = parents[node]) {
-    path.unshift(node);
-  }
-  return path;
+  return costs[end] === Infinity ? null : buildPath(parents, end);
 }
 
 function initialize(nodes: string[], start: string) {
@@ -58,7 +52,7 @@ export function simpleDijkstra(
     }
   }
 
-  const path = buildPath(parents, end, costs);
+  const path = pathTo(parents, end, costs);
   return { costs, path, totalCost: path ? costs[end] : null };
 }
 
@@ -133,7 +127,7 @@ export function bellmanFord(
   return {
     steps,
     costs: { ...costs },
-    path: negativeCycle ? null : buildPath(parents, end, costs),
+    path: negativeCycle ? null : pathTo(parents, end, costs),
     negativeCycle,
   };
 }

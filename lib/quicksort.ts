@@ -44,3 +44,32 @@ export function quicksort(
   const [root, depth] = sort(input, 1);
   return { root, isSorted: root.sorted, comparisons, depth };
 }
+
+/**
+ * Só a contagem de comparações do `quicksort`, sem montar a árvore nem as listas ordenadas.
+ * Faz as mesmas partições (mesmo pivô, mesma ordem), então o total é igual ao de
+ * `quicksort(input, strategy).comparisons`, com bem menos cópias para listas grandes.
+ */
+export function countQuicksortComparisons(
+  input: number[],
+  strategy: PivotStrategy = "middle",
+): number {
+  let comparisons = 0;
+  const pending: number[][] = [input];
+  while (pending.length > 0) {
+    const list = pending.pop()!;
+    if (list.length < 2) continue;
+    const pivotIndex = strategy === "middle" ? Math.floor(list.length / 2) : 0;
+    const pivot = list[pivotIndex];
+    comparisons += list.length - 1;
+    const smaller: number[] = [];
+    const larger: number[] = [];
+    for (let i = 0; i < list.length; i++) {
+      if (i === pivotIndex) continue;
+      if (list[i] <= pivot) smaller.push(list[i]);
+      else larger.push(list[i]);
+    }
+    pending.push(smaller, larger);
+  }
+  return comparisons;
+}

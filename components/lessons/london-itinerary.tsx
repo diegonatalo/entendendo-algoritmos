@@ -1,11 +1,9 @@
 "use client";
 
+import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-layout";
 import { knapsack } from "@/lib/knapsack";
 import { KnapsackItem } from "@/types/knapsack";
 import { useState } from "react";
-import { Explanation } from "@/components/explanation";
-import { CODES } from "@/lib/codes";
-import { EXPLANATIONS } from "@/lib/explanations";
 import { Stat, StepControls, StepDescription, inputClass, primaryButton } from "@/components/ui";
 
 // a tabela trabalha em meios dias, para que todos os tempos sejam números inteiros
@@ -27,7 +25,7 @@ const days = (halfDays: number) => {
   return d === 1 ? "1 dia" : `${text} dias`;
 };
 
-export const LondonItinerary = () => {
+export const LondonItinerary = ({ explanation }: LessonProps) => {
   const [totalDays, setTotalDays] = useState(2);
   const [withExtra, setWithExtra] = useState(false);
   const [executed, setExecuted] = useState(false);
@@ -53,9 +51,8 @@ export const LondonItinerary = () => {
   }
 
   return (
-    <main id="conteudo" className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-5 pb-14 pt-5 sm:px-10">
-      <header className="fade-up flex flex-col gap-4">
-        <h1 className="text-5xl font-extrabold leading-[0.95] tracking-tighter text-balance sm:text-6xl">Programação dinâmica: roteiro em Londres</h1>
+    <LessonPage>
+      <LessonHeader title="Programação dinâmica: roteiro em Londres" explanation={explanation}>
         <p className="max-w-3xl text-lg text-zinc-400">
           O outro exemplo de programação dinâmica do capítulo 9: você tem poucos
           dias em Londres e muitas atrações. Cada uma leva um tempo e tem uma
@@ -64,12 +61,7 @@ export const LondonItinerary = () => {
           pode visitar metade de uma atração, e é por isso que a tabela só usa
           números inteiros de meios dias.
         </p>
-        <Explanation
-          simple={EXPLANATIONS.londonItinerary.simple}
-          technique={EXPLANATIONS.londonItinerary.technique}
-          code={CODES.knapsack}
-        />
-      </header>
+      </LessonHeader>
 
       <div className="fade-up flex flex-col gap-4 rounded-3xl border border-zinc-800 bg-zinc-900 p-5 sm:p-6">
         <ul className="grid gap-2 sm:grid-cols-3">
@@ -214,6 +206,6 @@ export const LondonItinerary = () => {
           )}
         </section>
       )}
-    </main>
+    </LessonPage>
   );
 };

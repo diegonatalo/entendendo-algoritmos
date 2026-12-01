@@ -1,4 +1,5 @@
 import { Graph, BfsStep, BfsResult } from "@/types/graph";
+import { buildPath } from "@/lib/paths";
 
 export function breadthFirstSearch(
   graph: Graph,
@@ -38,10 +39,7 @@ export function breadthFirstSearch(
     visitedSet.push(current);
 
     if (current === target) {
-      const path: string[] = [];
-      for (let node: string | null = current; node !== null; node = parent[node]) {
-        path.unshift(node);
-      }
+      const path = buildPath(parent, current);
       register("didFind", current, `${current} é o alvo! Caminho encontrado`);
       return { steps, path };
     }

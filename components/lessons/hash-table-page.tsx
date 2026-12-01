@@ -1,5 +1,6 @@
 "use client";
 
+import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-layout";
 import { Stat, inputClass, primaryButton } from "@/components/ui";
 import {
   search,
@@ -11,9 +12,6 @@ import {
 } from "@/lib/hash-table";
 import { HashTable } from "@/types/hash";
 import { useState } from "react";
-import { Explanation } from "@/components/explanation";
-import { CODES } from "@/lib/codes";
-import { EXPLANATIONS } from "@/lib/explanations";
 
 const INITIAL_SIZE = 8;
 
@@ -38,7 +36,7 @@ type Highlight = {
   message: string;
 };
 
-export const HashTablePage = () => {
+export const HashTablePage = ({ explanation }: LessonProps) => {
   const [table, setTable] = useState<HashTable>(() =>
     createTable(INITIAL_SIZE),
   );
@@ -107,9 +105,8 @@ export const HashTablePage = () => {
   }
 
   return (
-    <main id="conteudo" className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-5 pb-14 pt-5 sm:px-10">
-      <header className="fade-up flex flex-col gap-4">
-        <h1 className="text-5xl font-extrabold leading-[0.95] tracking-tighter text-balance sm:text-6xl">Tabelas hash</h1>
+    <LessonPage>
+      <LessonHeader title="Tabelas hash" explanation={explanation}>
         <p className="max-w-3xl text-lg text-zinc-400">
           Uma função hash transforma a chave em um número, que indica o balde
           onde o valor fica guardado. Busca, inserção e remoção levam O(1) no
@@ -119,12 +116,7 @@ export const HashTablePage = () => {
         <p className="font-mono text-sm text-zinc-500">
           hash(chave) = soma dos códigos dos caracteres % tamanho da tabela
         </p>
-        <Explanation
-          simple={EXPLANATIONS.hashTable.simple}
-          technique={EXPLANATIONS.hashTable.technique}
-          code={CODES.hashTable}
-        />
-      </header>
+      </LessonHeader>
 
       <div className="fade-up grid gap-4 md:grid-cols-2">
         <form
@@ -272,6 +264,6 @@ export const HashTablePage = () => {
           })}
         </ol>
       </section>
-    </main>
+    </LessonPage>
   );
 };

@@ -6,7 +6,7 @@ import { Dijkstra } from "@/components/lessons/dijkstra";
 describe("Dijkstra", () => {
   it("anuncia o passo novo e marca o passo atual na lista", async () => {
     const user = userEvent.setup();
-    render(<Dijkstra />);
+    render(<Dijkstra explanation={null} />);
     await user.click(screen.getByRole("button", { name: /^Executar de/ }));
     const status = screen.getByRole("status");
     const before = status.textContent;

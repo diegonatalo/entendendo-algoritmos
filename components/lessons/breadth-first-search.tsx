@@ -1,12 +1,11 @@
 "use client";
 
+import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-layout";
+import { isPathEdge } from "@/lib/paths";
 import { breadthFirstSearch } from "@/lib/breadth-first-search";
 import { Graph } from "@/types/graph";
 import { useState } from "react";
-import { Explanation } from "@/components/explanation";
-import { CODES } from "@/lib/codes";
-import { EXPLANATIONS } from "@/lib/explanations";
-import { Legend, Stat, StepControls, StepDescription, inputClass } from "@/components/ui";
+import { Legend, Stat, StepControls, StepDescription, inputClass, primaryButton } from "@/components/ui";
 import { GraphView, type GraphEdge } from "@/components/graph-view";
 
 // rede de amigos do exemplo do livro (arestas dirigidas)
@@ -43,7 +42,7 @@ const colorOfType = {
   end: "text-red-400",
 };
 
-export const BreadthFirstSearch = () => {
+export const BreadthFirstSearch = ({ explanation }: LessonProps) => {
   const [start, setStart] = useState("voce");
   const [target, setTarget] = useState("thom");
   const [result, setResult] = useState<ReturnType<
@@ -54,11 +53,8 @@ export const BreadthFirstSearch = () => {
   const step = result?.steps[currentStep];
   const onPath = (name: string) =>
     step?.type === "didFind" && result?.path?.includes(name);
-  const edgeOnPath = (from: string, to: string) => {
-    if (step?.type !== "didFind" || !result?.path) return false;
-    const i = result.path.indexOf(from);
-    return i !== -1 && result.path[i + 1] === to;
-  };
+  const edgeOnPath = (from: string, to: string) =>
+    step?.type === "didFind" && isPathEdge(result?.path, from, to);
 
   function nodeStyle(name: string) {
     if (onPath(name)) return "fill-emerald-500 stroke-emerald-300";
@@ -76,20 +72,14 @@ export const BreadthFirstSearch = () => {
   }
 
   return (
-    <main id="conteudo" className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-5 pb-14 pt-5 sm:px-10">
-      <header className="fade-up flex flex-col gap-4">
-        <h1 className="text-5xl font-extrabold leading-[0.95] tracking-tighter text-balance sm:text-6xl">Busca em largura</h1>
+    <LessonPage>
+      <LessonHeader title="Busca em largura" explanation={explanation}>
         <p className="max-w-3xl text-lg text-zinc-400">
           Em um grafo, a busca em largura usa uma fila para verificar primeiro
           os vizinhos diretos, depois os vizinhos dos vizinhos, e assim por
           diante. Assim encontra o caminho com menos arestas. Custo: O(V + E).
         </p>
-        <Explanation
-          simple={EXPLANATIONS.breadthFirstSearch.simple}
-          technique={EXPLANATIONS.breadthFirstSearch.technique}
-          code={CODES.breadthFirstSearch}
-        />
-      </header>
+      </LessonHeader>
 
       <form
         className="fade-up flex flex-col gap-4 rounded-3xl border border-zinc-800 bg-zinc-900 p-5 sm:p-6"
@@ -126,7 +116,7 @@ export const BreadthFirstSearch = () => {
           </label>
         </div>
         <button
-          className="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full bg-emerald-400 px-6 font-semibold text-emerald-950 transition hover:-translate-y-0.5 hover:bg-emerald-300 hover:shadow-[0_14px_34px_-12px_rgb(52_211_153/0.6)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400 active:translate-y-0 active:bg-emerald-500"
+          className={primaryButton}
           type="submit"
         >
           Buscar
@@ -221,7 +211,7 @@ export const BreadthFirstSearch = () => {
           </ol>
         </section>
       )}
-    </main>
+    </LessonPage>
   );
 };
 

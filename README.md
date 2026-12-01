@@ -216,10 +216,10 @@ docs/img/                banner e capturas de tela deste README
 ### 🧩 Adicionando um algoritmo novo
 
 1. **Função:** crie `lib/meu-algoritmo.ts`, uma função pura que devolve o resultado e uma lista de passos, e os tipos em `types/meu-algoritmo.ts`.
-2. **Página:** crie `app/app/meu-algoritmo/page.tsx` (use uma página parecida como modelo) para desenhar os passos.
+2. **Página:** crie a aula em `components/lessons/meu-algoritmo.tsx`, com `LessonPage` e `LessonHeader` (`components/lesson-layout.tsx`), e a rota `app/app/meu-algoritmo/page.tsx` (use uma aula parecida como modelo) para desenhar os passos.
 3. **Registro:** acrescente a página em `lib/chapters.ts` com número do capítulo, título, rota (`/app/meu-algoritmo`) e descrição. Menu, home, sitemap e imagem de compartilhamento saem dessa lista.
 4. **Título da aba:** crie `app/meu-algoritmo/layout.tsx` copiando o de uma página existente (ele lê o título de `chapters.ts`).
-5. **Conteúdo:** acrescente os textos Simples e Técnico em `lib/explanations/chNN.ts` e o trecho de código em `lib/codes/chNN.ts` (do capítulo da página), e use o componente `Explicacao` na página.
+5. **Conteúdo:** acrescente os textos Simples e Técnico em `lib/explanations/chNN.ts` e o trecho de código em `lib/codes/chNN.ts` (do capítulo da página), e passe `<LessonExplanation id="..." code="..." />` para a aula no `page.tsx`. A explicação é lida no servidor, então vai no HTML e não pesa no JavaScript das outras páginas.
 6. **Confira:** rode `pnpm lint`, `npx tsc --noEmit` e `pnpm build`.
 
 ### 🔒 Seus dados
@@ -236,7 +236,7 @@ recarregar. A única coisa guardada no navegador é a escolha do tema (`localSto
 | **Algoritmo** | Cada um é uma função pura em `lib/` que devolve o resultado e, quando faz sentido, a lista de passos. |
 | **Página** | Só desenha o que a função devolveu. Os botões de passo movem um índice nessa lista. |
 | **Registro de páginas** | `lib/chapters.ts` é a lista única: o menu, a home, os títulos, o sitemap e as imagens de compartilhamento leem dela. |
-| **Textos e código** | Ficam em `lib/explanations/` e `lib/codes/`, um arquivo por capítulo. |
+| **Textos e código** | Ficam em `lib/explanations/` e `lib/codes/`, um arquivo por capítulo, e são lidos no servidor pelo `page.tsx` de cada aula: cada página leva só o próprio texto. |
 
 <details>
 <summary><b>Ver as 29 páginas por capítulo</b></summary>

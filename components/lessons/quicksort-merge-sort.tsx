@@ -1,19 +1,17 @@
 "use client";
 
+import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-layout";
 import { readNumbers } from "@/lib/input";
 import { mergeSort } from "@/lib/merge-sort";
-import { quicksort } from "@/lib/quicksort";
+import { countQuicksortComparisons } from "@/lib/quicksort";
 import {
   randomList,
   reversedList,
   sortedList,
 } from "@/lib/generators";
 import { MergeNode } from "@/types/merge-sort";
-import { useMemo, useState } from "react";
+import { useDeferredValue, useMemo, useState } from "react";
 import { Stat, primaryButton, inputClass } from "@/components/ui";
-import { Explanation } from "@/components/explanation";
-import { CODES } from "@/lib/codes";
-import { EXPLANATIONS } from "@/lib/explanations";
 
 const cell =
   "flex h-8 min-w-8 items-center justify-center rounded-md px-1.5 font-mono text-xs tabular-nums";
@@ -56,24 +54,27 @@ const Tree = ({ node }: { node: MergeNode }) => {
   );
 };
 
-export const QuicksortMergeSort = () => {
+export const QuicksortMergeSort = ({ explanation }: LessonProps) => {
   const [n, setN] = useState(100);
   const [text, setText] = useState("38, 27, 43, 3, 9, 82, 10, 5");
   const [error, setError] = useState("");
   const [list, setList] = useState([38, 27, 43, 3, 9, 82, 10, 5]);
 
+  // O slider muda n a cada passo; a tabela usa o valor adiado, então arrastar continua fluido
+  // e o recálculo (O(n²) no pior caso do quicksort) não trava cada movimento.
+  const deferredN = useDeferredValue(n);
   const table = useMemo(
     () =>
       INPUTS.map(({ name, generate }) => {
-        const input = generate(n);
+        const input = generate(deferredN);
         return {
           name,
-          middle: quicksort(input, "middle").comparisons,
-          first: quicksort(input, "first").comparisons,
+          middle: countQuicksortComparisons(input, "middle"),
+          first: countQuicksortComparisons(input, "first"),
           mergeStep: mergeSort(input).comparisons,
         };
       }),
-    [n],
+    [deferredN],
   );
 
   const result = mergeSort(list);
@@ -90,9 +91,8 @@ export const QuicksortMergeSort = () => {
   }
 
   return (
-    <main id="conteudo" className="mx-auto flex w-full max-w-5xl flex-col gap-14 px-5 pb-14 pt-5 sm:px-10">
-      <header className="fade-up flex flex-col gap-4">
-        <h1 className="text-5xl font-extrabold leading-[0.95] tracking-tighter text-balance sm:text-6xl">Quicksort × mesclagem</h1>
+    <LessonPage gap="gap-14">
+      <LessonHeader title="Quicksort × mesclagem" explanation={explanation}>
         <p className="max-w-3xl text-lg text-zinc-400">
           A ordenação por mesclagem (merge sort) também divide para conquistar:
           parte a lista ao meio, ordena cada metade e junta as duas já
@@ -100,12 +100,7 @@ export const QuicksortMergeSort = () => {
           no caso médio e O(n²) no pior caso. Compare quantas comparações cada
           um faz.
         </p>
-        <Explanation
-          simple={EXPLANATIONS.quicksortMergeSort.simple}
-          technique={EXPLANATIONS.quicksortMergeSort.technique}
-          code={CODES.mergeSort}
-        />
-      </header>
+      </LessonHeader>
 
       <section className="fade-up flex flex-col gap-6">
         <h2 className="text-2xl font-bold">Comparações em três tipos de entrada</h2>
@@ -158,12 +153,12 @@ export const QuicksortMergeSort = () => {
         <div className="grid gap-4 sm:grid-cols-2">
           <Stat
             label="n × log₂ n (referência)"
-            value={fmt(Math.round(n * Math.log2(n)))}
+            value={fmt(Math.round(deferredN * Math.log2(deferredN)))}
             tone="text-emerald-400"
           />
           <Stat
             label="n² ÷ 2 (referência do pior caso)"
-            value={fmt(Math.round((n * n) / 2))}
+            value={fmt(Math.round((deferredN * deferredN) / 2))}
             tone="text-amber-400"
           />
         </div>
@@ -237,6 +232,6 @@ export const QuicksortMergeSort = () => {
           </div>
         </div>
       </section>
-    </main>
+    </LessonPage>
   );
 };

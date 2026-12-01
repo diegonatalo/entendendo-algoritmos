@@ -1,11 +1,9 @@
 "use client";
 
+import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-layout";
 import { greedyCalendar, formatClock } from "@/lib/calendar";
 import { Lesson } from "@/types/calendar";
 import { useState } from "react";
-import { Explanation } from "@/components/explanation";
-import { CODES } from "@/lib/codes";
-import { EXPLANATIONS } from "@/lib/explanations";
 import { StepControls, StepDescription, Legend, Stat, primaryButton } from "@/components/ui";
 
 type Example = {
@@ -43,7 +41,7 @@ const EXAMPLES: Example[] = [
   },
 ];
 
-export const LessonCalendar = () => {
+export const LessonCalendar = ({ explanation }: LessonProps) => {
   const [index, setIndex] = useState(0);
   const [executed, setExecuted] = useState(false);
   const [currentStep, setCurrentStep] = useState(0);
@@ -75,21 +73,15 @@ export const LessonCalendar = () => {
   const order = executed ? result.sortedItems : example.lessons;
 
   return (
-    <main id="conteudo" className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-5 pb-14 pt-5 sm:px-10">
-      <header className="fade-up flex flex-col gap-4">
-        <h1 className="text-5xl font-extrabold leading-[0.95] tracking-tighter text-balance sm:text-6xl">Calendário de aulas</h1>
+    <LessonPage>
+      <LessonHeader title="Calendário de aulas" explanation={explanation}>
         <p className="max-w-3xl text-lg text-zinc-400">
           O problema que apresenta o algoritmo guloso: escolha a aula que
           termina primeiro, depois a próxima que começa depois dela, e repita.
           Aqui a estratégia gulosa chega à resposta ótima, mas só porque este
           problema tem essa propriedade.
         </p>
-        <Explanation
-          simple={EXPLANATIONS.lessonCalendar.simple}
-          technique={EXPLANATIONS.lessonCalendar.technique}
-          code={CODES.calendar}
-        />
-      </header>
+      </LessonHeader>
 
       <div className="fade-up flex flex-col gap-4 rounded-3xl border border-zinc-800 bg-zinc-900 p-5 sm:p-6">
         <div className="flex flex-wrap gap-2">
@@ -206,6 +198,6 @@ export const LessonCalendar = () => {
           )}
         </div>
       </section>
-    </main>
+    </LessonPage>
   );
 };

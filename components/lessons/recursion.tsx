@@ -1,11 +1,9 @@
 "use client";
 
-import { Stat, StepControls, StepDescription, inputClass } from "@/components/ui";
+import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-layout";
+import { Stat, StepControls, StepDescription, inputClass, primaryButton } from "@/components/ui";
 import { factorial } from "@/lib/factorial";
 import { useState } from "react";
-import { Explanation } from "@/components/explanation";
-import { CODES } from "@/lib/codes";
-import { EXPLANATIONS } from "@/lib/explanations";
 
 const colorOfType = {
   push: "text-amber-400",
@@ -13,7 +11,7 @@ const colorOfType = {
   returns: "text-emerald-400",
 };
 
-export const Recursion = () => {
+export const Recursion = ({ explanation }: LessonProps) => {
   const [result, setResult] = useState<ReturnType<
     typeof factorial
   > | null>(null);
@@ -23,20 +21,14 @@ export const Recursion = () => {
   const step = result?.steps[currentStep];
 
   return (
-    <main id="conteudo" className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-5 pb-14 pt-5 sm:px-10">
-      <header className="fade-up flex flex-col gap-4">
-        <h1 className="text-5xl font-extrabold leading-[0.95] tracking-tighter text-balance sm:text-6xl">Recursão</h1>
+    <LessonPage>
+      <LessonHeader title="Recursão" explanation={explanation}>
         <p className="max-w-3xl text-lg text-zinc-400">
           Uma função que chama a si mesma. Cada chamada vai para a pilha até
           chegar ao caso base; depois as chamadas retornam, da última para a
           primeira. Exemplo: o fatorial.
         </p>
-        <Explanation
-          simple={EXPLANATIONS.recursion.simple}
-          technique={EXPLANATIONS.recursion.technique}
-          code={CODES.factorial}
-        />
-      </header>
+      </LessonHeader>
 
       <form
         className="fade-up flex flex-col gap-4 rounded-3xl border border-zinc-800 bg-zinc-900 p-5 sm:p-6"
@@ -61,7 +53,7 @@ export const Recursion = () => {
           />
         </label>
         <button
-          className="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full bg-emerald-400 px-6 font-semibold text-emerald-950 transition hover:-translate-y-0.5 hover:bg-emerald-300 hover:shadow-[0_14px_34px_-12px_rgb(52_211_153/0.6)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400 active:translate-y-0 active:bg-emerald-500"
+          className={primaryButton}
           type="submit"
         >
           Calcular
@@ -143,6 +135,6 @@ export const Recursion = () => {
           </ol>
         </section>
       )}
-    </main>
+    </LessonPage>
   );
 };

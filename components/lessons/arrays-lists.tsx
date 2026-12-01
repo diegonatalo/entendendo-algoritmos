@@ -1,12 +1,10 @@
 "use client";
 
+import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-layout";
 import { inputClass } from "@/components/ui";
 import { insertCost, readCost, removeCost } from "@/lib/structures";
 import { Operation, OperationResult } from "@/types/structures";
 import { useState } from "react";
-import { Explanation } from "@/components/explanation";
-import { CODES } from "@/lib/codes";
-import { EXPLANATIONS } from "@/lib/explanations";
 
 const MAX = 12;
 
@@ -19,7 +17,7 @@ type Last = {
 const button =
   "cursor-pointer rounded-xl border border-zinc-700 px-4 py-2.5 text-sm text-zinc-200 transition-colors hover:border-emerald-500/60 hover:text-emerald-300";
 
-export const ArraysLists = () => {
+export const ArraysLists = ({ explanation }: LessonProps) => {
   const [values, setValues] = useState<number[]>([10, 20, 30, 40, 50]);
   const [last, setLast] = useState<Last | null>(null);
   const [error, setError] = useState("");
@@ -98,23 +96,15 @@ export const ArraysLists = () => {
         : "bg-zinc-800 text-zinc-200";
 
   return (
-    <main id="conteudo" className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-5 pb-14 pt-5 sm:px-10">
-      <header className="fade-up flex flex-col gap-4">
-        <h1 className="text-5xl font-extrabold leading-[0.95] tracking-tighter text-balance sm:text-6xl">
-          Arrays e listas encadeadas
-        </h1>
+    <LessonPage>
+      <LessonHeader title="Arrays e listas encadeadas" explanation={explanation}>
         <p className="max-w-3xl text-lg text-zinc-400">
           Em um array os itens ficam lado a lado na memória; em uma lista
           encadeada cada nó aponta para o próximo e pode estar em qualquer
           lugar. Cada estrutura é boa em uma coisa: experimente ler, inserir e
           remover e compare os passos.
         </p>
-        <Explanation
-          simple={EXPLANATIONS.arraysLists.simple}
-          technique={EXPLANATIONS.arraysLists.technique}
-          code={CODES.arraysLists}
-        />
-      </header>
+      </LessonHeader>
 
       <form
         className="fade-up flex flex-col gap-4 rounded-3xl border border-zinc-800 bg-zinc-900 p-5 sm:p-6"
@@ -288,6 +278,6 @@ export const ArraysLists = () => {
           percorrer os nós, como mostra a contagem de passos acima.
         </p>
       </section>
-    </main>
+    </LessonPage>
   );
 };

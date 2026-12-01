@@ -5,7 +5,7 @@
 | **Algoritmo** | Cada um é uma função pura em `lib/` que devolve o resultado e, quando faz sentido, a lista de passos. |
 | **Página** | Só desenha o que a função devolveu. Os botões de passo movem um índice nessa lista. |
 | **Registro de páginas** | `lib/chapters.ts` é a lista única: o menu, a home, os títulos, o sitemap e as imagens de compartilhamento leem dela. |
-| **Textos e código** | Ficam em `lib/explanations/` e `lib/codes/`, um arquivo por capítulo. |
+| **Textos e código** | Ficam em `lib/explanations/` e `lib/codes/`, um arquivo por capítulo, e são lidos no servidor pelo `page.tsx` de cada aula: cada página leva só o próprio texto. |
 
 <details>
 <summary><b>Ver as 29 páginas por capítulo</b></summary>

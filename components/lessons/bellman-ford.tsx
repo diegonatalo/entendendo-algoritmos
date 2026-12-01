@@ -1,11 +1,10 @@
 "use client";
 
+import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-layout";
+import { formatCost as fmt, isPathEdge } from "@/lib/paths";
 import { bellmanFord, simpleDijkstra } from "@/lib/bellman-ford";
 import { Edge } from "@/types/bellman-ford";
 import { useState } from "react";
-import { Explanation } from "@/components/explanation";
-import { CODES } from "@/lib/codes";
-import { EXPLANATIONS } from "@/lib/explanations";
 import { StepControls, StepDescription, Legend, Stat, primaryButton } from "@/components/ui";
 import { GraphView, type GraphEdge } from "@/components/graph-view";
 
@@ -31,11 +30,10 @@ const POSITIONS: Record<string, { x: number; y: number }> = {
 };
 
 const RADIUS = 28;
-const fmt = (cost: number) => (cost === Infinity ? "∞" : String(cost));
 const sameEdge = (x: Edge | null, y: Edge) =>
   x !== null && x.from === y.from && x.to === y.to;
 
-export const BellmanFord = () => {
+export const BellmanFord = ({ explanation }: LessonProps) => {
   const [withCycle, setWithCycle] = useState(false);
   const [executed, setExecuted] = useState(false);
   const [currentStep, setCurrentStep] = useState(0);
@@ -48,16 +46,11 @@ export const BellmanFord = () => {
   const final = currentStep === bf.steps.length - 1;
   const showPath = final && bf.path;
 
-  const onPath = (from: string, to: string) => {
-    if (!showPath || !bf.path) return false;
-    const i = bf.path.indexOf(from);
-    return i !== -1 && bf.path[i + 1] === to;
-  };
+  const onPath = (from: string, to: string) => !!showPath && isPathEdge(bf.path, from, to);
 
   return (
-    <main id="conteudo" className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-5 pb-14 pt-5 sm:px-10">
-      <header className="fade-up flex flex-col gap-4">
-        <h1 className="text-5xl font-extrabold leading-[0.95] tracking-tighter text-balance sm:text-6xl">Bellman-Ford</h1>
+    <LessonPage>
+      <LessonHeader title="Bellman-Ford" explanation={explanation}>
         <p className="max-w-3xl text-lg text-zinc-400">
           O Dijkstra assume que, ao processar um nó, o custo dele já é o
           menor possível. Com pesos negativos (um desconto, um reembolso) isso
@@ -65,12 +58,7 @@ export const BellmanFord = () => {
           todas as arestas várias vezes e, se ainda melhorar depois do limite,
           há um ciclo negativo.
         </p>
-        <Explanation
-          simple={EXPLANATIONS.bellmanFord.simple}
-          technique={EXPLANATIONS.bellmanFord.technique}
-          code={CODES.bellmanFord}
-        />
-      </header>
+      </LessonHeader>
 
       <div className="fade-up flex flex-col gap-4 rounded-3xl border border-zinc-800 bg-zinc-900 p-5 sm:p-6">
         <label className="flex cursor-pointer items-start gap-3 text-sm text-zinc-300">
@@ -195,6 +183,6 @@ export const BellmanFord = () => {
           </div>
         </section>
       )}
-    </main>
+    </LessonPage>
   );
 };

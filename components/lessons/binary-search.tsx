@@ -1,14 +1,12 @@
 "use client";
 
-import { Legend, Stat, inputClass } from "@/components/ui";
+import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-layout";
+import { Legend, Stat, inputClass, primaryButton } from "@/components/ui";
 import { binarySearch } from "@/lib/binary-search";
 import { ArrayVisual } from "@/components/array";
 import { useState } from "react";
-import { Explanation } from "@/components/explanation";
-import { CODES } from "@/lib/codes";
-import { EXPLANATIONS } from "@/lib/explanations";
 
-export const BinarySearch = () => {
+export const BinarySearch = ({ explanation }: LessonProps) => {
   const [result, setResult] = useState<ReturnType<
     typeof binarySearch
   > | null>(null);
@@ -23,19 +21,13 @@ export const BinarySearch = () => {
   const found = result !== null && result.index !== -1;
 
   return (
-    <main id="conteudo" className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-5 pb-14 pt-5 sm:px-10">
-      <header className="fade-up flex flex-col gap-4">
-        <h1 className="text-5xl font-extrabold leading-[0.95] tracking-tighter text-balance sm:text-6xl">Busca binária</h1>
+    <LessonPage>
+      <LessonHeader title="Busca binária" explanation={explanation}>
         <p className="max-w-3xl text-lg text-zinc-400">
           Em um array ordenado de 1 até N, o algoritmo olha para o elemento do
           meio e descarta metade das opções a cada tentativa.
         </p>
-        <Explanation
-          simple={EXPLANATIONS.binarySearch.simple}
-          technique={EXPLANATIONS.binarySearch.technique}
-          code={CODES.binarySearch}
-        />
-      </header>
+      </LessonHeader>
 
       <form
         className="fade-up flex flex-col gap-4 rounded-3xl border border-zinc-800 bg-zinc-900 p-5 sm:p-6"
@@ -73,7 +65,7 @@ export const BinarySearch = () => {
           </label>
         </div>
         <button
-          className="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full bg-emerald-400 px-6 font-semibold text-emerald-950 transition hover:-translate-y-0.5 hover:bg-emerald-300 hover:shadow-[0_14px_34px_-12px_rgb(52_211_153/0.6)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400 active:translate-y-0 active:bg-emerald-500"
+          className={primaryButton}
           type="submit"
         >
           Buscar
@@ -138,6 +130,6 @@ export const BinarySearch = () => {
           </ol>
         </section>
       )}
-    </main>
+    </LessonPage>
   );
 };
