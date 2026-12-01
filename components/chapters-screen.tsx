@@ -86,7 +86,7 @@ export const ChaptersScreen = () => {
                 <Link
                   key={page.href}
                   href={page.href}
-                  className="group flex min-h-40 flex-col gap-2 rounded-[20px] border border-zinc-800 bg-zinc-900 p-5.5 transition hover:-translate-y-0.5 hover:border-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400"
+                  className="group flex min-h-40 flex-col gap-2 rounded-[20px] border border-zinc-800 bg-zinc-900 p-5.5 transition hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 hover:border-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400"
                 >
                   <span className="font-mono text-xs text-zinc-500">{pageCode(page)}</span>
                   <h3 className="text-[21px] font-bold leading-tight">{page.title}</h3>

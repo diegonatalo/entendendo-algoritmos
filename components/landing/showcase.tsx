@@ -20,7 +20,7 @@ const Tile = ({ href, text, wide, children }: { href: string; text: string; wide
     <Link
       href={href}
       className={cn(
-        "group flex min-w-0 flex-col gap-4 rounded-3xl border border-zinc-800 bg-zinc-900 p-6 transition hover:-translate-y-1 hover:border-zinc-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400 sm:p-7",
+        "group flex min-w-0 flex-col gap-4 rounded-3xl border border-zinc-800 bg-zinc-900 p-6 transition hover:-translate-y-1 motion-reduce:hover:translate-y-0 hover:border-zinc-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400 sm:p-7",
         wide && "md:col-span-2",
       )}
     >

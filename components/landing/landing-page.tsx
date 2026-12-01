@@ -306,7 +306,7 @@ const FinalCta = () => (
       </div>
       <Link
         href="/app"
-        className="relative inline-flex min-h-15 items-center justify-center gap-2 rounded-full bg-[#0c0c10] px-8 text-[17px] font-semibold text-[#34d399] transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0c0c10]"
+        className="relative inline-flex min-h-15 items-center justify-center gap-2 rounded-full bg-[#0c0c10] px-8 text-[17px] font-semibold text-[#34d399] transition hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0c0c10]"
       >
         Abrir o app <span aria-hidden>→</span>
       </Link>

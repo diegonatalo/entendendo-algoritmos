@@ -111,6 +111,13 @@ body {
   .animate-blink {
     animation: none;
   }
+
+  /* células e botões mudam de lugar e de cor sem deslizar */
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+  }
 }
 
 /* ── tema claro ──────────────────────────────────────────────────────────────
