@@ -3,8 +3,7 @@ import {
   DijkstraStep,
   DijkstraResult,
 } from "@/types/dijkstra";
-
-const format = (cost: number) => (cost === Infinity ? "∞" : String(cost));
+import { buildPath, formatCost as format } from "@/lib/paths";
 
 export function dijkstra(
   graph: WeightedGraph,
@@ -81,10 +80,7 @@ export function dijkstra(
     return { steps, path: null, totalCost: null };
   }
 
-  const path: string[] = [];
-  for (let node: string | null = end; node !== null; node = parents[node]) {
-    path.unshift(node);
-  }
+  const path = buildPath(parents, end);
   register(
     "end",
     null,
