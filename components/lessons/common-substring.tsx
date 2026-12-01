@@ -1,12 +1,10 @@
 "use client";
 
-import { Stat, StepControls, StepDescription, inputMono } from "@/components/ui";
+import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-layout";
+import { Stat, StepControls, StepDescription, inputMono, primaryButton } from "@/components/ui";
 import { commonSubstring } from "@/lib/common-substring";
 import { SubstringMode } from "@/types/substring";
 import { useState } from "react";
-import { Explanation } from "@/components/explanation";
-import { CODES } from "@/lib/codes";
-import { EXPLANATIONS } from "@/lib/explanations";
 
 const MAX_LETTERS = 10;
 
@@ -30,7 +28,7 @@ type Execution = {
   data: ReturnType<typeof commonSubstring>;
 };
 
-export const CommonSubstring = () => {
+export const CommonSubstring = ({ explanation }: LessonProps) => {
   const [mode, setMode] = useState<SubstringMode>("substring");
   const [execution, setExecution] = useState<Execution | null>(null);
   const [currentStep, setCurrentStep] = useState(0);
@@ -38,8 +36,9 @@ export const CommonSubstring = () => {
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const a = e.currentTarget.palavraA.value.trim().toLowerCase();
-    const b = e.currentTarget.palavraB.value.trim().toLowerCase();
+    const form = new FormData(e.currentTarget);
+    const a = String(form.get("palavraA") ?? "").trim().toLowerCase();
+    const b = String(form.get("palavraB") ?? "").trim().toLowerCase();
 
     if (!a || !b || a.length > MAX_LETTERS || b.length > MAX_LETTERS) {
       setError(`Digite duas palavras de 1 a ${MAX_LETTERS} letras.`);
@@ -56,21 +55,15 @@ export const CommonSubstring = () => {
   const final = currentStep === total - 1;
 
   return (
-    <main id="conteudo" className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-5 pb-14 pt-5 sm:px-10">
-      <header className="fade-up flex flex-col gap-4">
-        <h1 className="text-5xl font-extrabold leading-[0.95] tracking-tighter text-balance sm:text-6xl">Subcadeia comum</h1>
+    <LessonPage>
+      <LessonHeader title="Subcadeia comum" explanation={explanation}>
         <p className="max-w-3xl text-lg text-zinc-400">
           Outra aplicação da programação dinâmica: comparar duas palavras. Cada
           célula da tabela compara uma letra de cada palavra e reaproveita
           respostas anteriores. É a ideia por trás de corretores ortográficos e
           da comparação de DNA.
         </p>
-        <Explanation
-          simple={EXPLANATIONS.commonSubstring.simple}
-          technique={EXPLANATIONS.commonSubstring.technique}
-          code={CODES.substring}
-        />
-      </header>
+      </LessonHeader>
 
       <form
         className="fade-up flex flex-col gap-4 rounded-3xl border border-zinc-800 bg-zinc-900 p-5 sm:p-6"
@@ -115,7 +108,7 @@ export const CommonSubstring = () => {
         </div>
         {error && <p className="text-sm text-red-400">{error}</p>}
         <button
-          className="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full bg-emerald-400 px-6 font-semibold text-emerald-950 transition hover:-translate-y-0.5 hover:bg-emerald-300 hover:shadow-[0_14px_34px_-12px_rgb(52_211_153/0.6)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400 active:translate-y-0 active:bg-emerald-500"
+          className={primaryButton}
           type="submit"
         >
           Preencher a tabela
@@ -214,6 +207,6 @@ export const CommonSubstring = () => {
           </div>
         </section>
       )}
-    </main>
+    </LessonPage>
   );
 };

@@ -1,17 +1,16 @@
 "use client";
 
+import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-layout";
+import { cn } from "@/lib/cn";
 import { readNumbers, randomNumbers } from "@/lib/input";
-import { Legend, inputClass } from "@/components/ui";
+import { Legend, inputClass, primaryButton } from "@/components/ui";
 import { selectionSort } from "@/lib/selection-sort";
 import { useState } from "react";
-import { Explanation } from "@/components/explanation";
-import { CODES } from "@/lib/codes";
-import { EXPLANATIONS } from "@/lib/explanations";
 
 const cell =
   "flex h-10 min-w-10 items-center justify-center rounded-lg px-2 font-mono text-sm tabular-nums";
 
-export const SelectionSort = () => {
+export const SelectionSort = ({ explanation }: LessonProps) => {
   const [text, setText] = useState("");
   const [result, setResult] = useState<ReturnType<
     typeof selectionSort
@@ -37,21 +36,13 @@ export const SelectionSort = () => {
   }
 
   return (
-    <main id="conteudo" className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-5 pb-14 pt-5 sm:px-10">
-      <header className="fade-up flex flex-col gap-4">
-        <h1 className="text-5xl font-extrabold leading-[0.95] tracking-tighter text-balance sm:text-6xl">
-          Ordenação por seleção
-        </h1>
+    <LessonPage>
+      <LessonHeader title="Ordenação por seleção" explanation={explanation}>
         <p className="max-w-3xl text-lg text-zinc-400">
           A cada rodada, o algoritmo percorre os itens que sobraram, encontra o
           menor e o move para a lista ordenada. Custo: O(n²).
         </p>
-        <Explanation
-          simple={EXPLANATIONS.selectionSort.simple}
-          technique={EXPLANATIONS.selectionSort.technique}
-          code={CODES.selectionSort}
-        />
-      </header>
+      </LessonHeader>
 
       <form
         className="fade-up flex flex-col gap-4 rounded-3xl border border-zinc-800 bg-zinc-900 p-5 sm:p-6"
@@ -78,7 +69,7 @@ export const SelectionSort = () => {
           </button>
           <button
             type="submit"
-            className="flex-1 inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full bg-emerald-400 px-6 font-semibold text-emerald-950 transition hover:-translate-y-0.5 hover:bg-emerald-300 hover:shadow-[0_14px_34px_-12px_rgb(52_211_153/0.6)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400 active:translate-y-0 active:bg-emerald-500"
+            className={cn("flex-1", primaryButton)}
           >
             Ordenar
           </button>
@@ -169,6 +160,6 @@ export const SelectionSort = () => {
           </div>
         </section>
       )}
-    </main>
+    </LessonPage>
   );
 };

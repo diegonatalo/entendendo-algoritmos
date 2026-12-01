@@ -1,11 +1,10 @@
 "use client";
 
+import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-layout";
+import { isPathEdge } from "@/lib/paths";
 import { dijkstra } from "@/lib/dijkstra";
 import { WeightedGraph } from "@/types/dijkstra";
 import { useState } from "react";
-import { Explanation } from "@/components/explanation";
-import { CODES } from "@/lib/codes";
-import { EXPLANATIONS } from "@/lib/explanations";
 import { StepControls, StepDescription, Legend, Stat, primaryButton } from "@/components/ui";
 import { GraphView, type GraphEdge } from "@/components/graph-view";
 
@@ -41,7 +40,7 @@ const colorOfType = {
 
 const fmt = (cost: number) => (cost === Infinity ? "∞" : `R$ ${cost}`);
 
-export const DijkstraSwaps = () => {
+export const DijkstraSwaps = ({ explanation }: LessonProps) => {
   const [withCycle, setWithCycle] = useState(false);
   const [executed, setExecuted] = useState(false);
   const [currentStep, setCurrentStep] = useState(0);
@@ -57,11 +56,7 @@ export const DijkstraSwaps = () => {
   const showPath = final && result.path;
 
   const onPath = (name: string) => showPath && result.path?.includes(name);
-  const edgeOnPath = (from: string, to: string) => {
-    if (!showPath || !result.path) return false;
-    const i = result.path.indexOf(from);
-    return i !== -1 && result.path[i + 1] === to;
-  };
+  const edgeOnPath = (from: string, to: string) => !!showPath && isPathEdge(result.path, from, to);
 
   function nodeStyle(name: string) {
     if (!executed) return "fill-zinc-800 stroke-zinc-600";
@@ -72,9 +67,8 @@ export const DijkstraSwaps = () => {
   }
 
   return (
-    <main id="conteudo" className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-5 pb-14 pt-5 sm:px-10">
-      <header className="fade-up flex flex-col gap-4">
-        <h1 className="text-5xl font-extrabold leading-[0.95] tracking-tighter text-balance sm:text-6xl">Dijkstra: trocando um livro por um piano</h1>
+    <LessonPage>
+      <LessonHeader title="Dijkstra: trocando um livro por um piano" explanation={explanation}>
         <p className="max-w-3xl text-lg text-zinc-400">
           O segundo exemplo do capítulo 7: você quer trocar um livro por um
           piano, passando por uma série de trocas, e cada troca exige pagar
@@ -82,12 +76,7 @@ export const DijkstraSwaps = () => {
           de trocas mais econômica. O Dijkstra serve para qualquer custo, não
           só distância ou tempo, desde que não seja negativo.
         </p>
-        <Explanation
-          simple={EXPLANATIONS.dijkstraSwaps.simple}
-          technique={EXPLANATIONS.dijkstraSwaps.technique}
-          code={CODES.dijkstra}
-        />
-      </header>
+      </LessonHeader>
 
       <div className="fade-up flex flex-col gap-4 rounded-3xl border border-zinc-800 bg-zinc-900 p-5 sm:p-6">
         <label className="flex cursor-pointer items-start gap-3 text-sm text-zinc-300">
@@ -218,6 +207,6 @@ export const DijkstraSwaps = () => {
 
         </section>
       )}
-    </main>
+    </LessonPage>
   );
 };

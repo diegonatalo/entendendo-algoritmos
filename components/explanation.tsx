@@ -49,7 +49,8 @@ const Blocks = ({ blocks }: { blocks: Block[] }) => {
 };
 
 // Começa recolhida, para a ferramenta da página continuar à vista. Escolher um nível abre
-// a explicação; tocar de novo no nível aberto recolhe.
+// a explicação; tocar de novo no nível aberto recolhe. Os dois painéis vão sempre no HTML
+// (escondidos com `hidden`), para o texto ser lido por buscadores mesmo recolhido.
 export const Explanation = ({
   simple,
   technique,
@@ -60,7 +61,8 @@ export const Explanation = ({
   code?: string;
 }) => {
   const [level, setLevel] = useState<Level | null>(null);
-  const panelId = useId();
+  const baseId = useId();
+  const panelId = (id: Level) => `${baseId}-${id}`;
 
   const current = LEVELS.find((n) => n.id === level);
 
@@ -78,7 +80,7 @@ export const Explanation = ({
                 key={n.id}
                 type="button"
                 aria-expanded={active}
-                aria-controls={panelId}
+                aria-controls={panelId(n.id)}
                 onClick={() => setLevel(active ? null : n.id)}
                 className={cn(
                   "flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-2 rounded-full px-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400",
@@ -100,11 +102,18 @@ export const Explanation = ({
             : "Explicação do algoritmo: escolha um nível para ler."}
         </p>
   
-        {current && (
-          <div id={panelId} role="region" aria-label={`Explicação ${current.label.toLowerCase()}`} className="flex flex-col gap-4 px-3 pb-3 pt-1">
-            <Blocks blocks={level === "simple" ? simple : technique} />
+        {LEVELS.map((n) => (
+          <div
+            key={n.id}
+            id={panelId(n.id)}
+            role="region"
+            aria-label={`Explicação ${n.label.toLowerCase()}`}
+            hidden={level !== n.id}
+            className="flex flex-col gap-4 px-3 pb-3 pt-1"
+          >
+            <Blocks blocks={n.id === "simple" ? simple : technique} />
           </div>
-        )}
+        ))}
       </section>
       {/* logo abaixo da explicação, recolhido, qualquer que seja o nível aberto */}
       {code && <CodeBlock code={code} title="Ver o código" />}

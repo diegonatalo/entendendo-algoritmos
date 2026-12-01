@@ -1,5 +1,6 @@
 "use client";
 
+import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-layout";
 import {
   TARGET,
   KEY_LOCATIONS,
@@ -8,9 +9,6 @@ import {
 } from "@/lib/boxes";
 import { Box, BoxStep } from "@/types/boxes";
 import { useState } from "react";
-import { Explanation } from "@/components/explanation";
-import { CODES } from "@/lib/codes";
-import { EXPLANATIONS } from "@/lib/explanations";
 import { Legend, Stat, StepControls, StepDescription, inputClass, primaryButton } from "@/components/ui";
 
 const BoxVisual = ({
@@ -74,7 +72,7 @@ const BoxVisual = ({
   );
 };
 
-export const RecursionBoxes = () => {
+export const RecursionBoxes = ({ explanation }: LessonProps) => {
   const [location, setLocation] = useState<string>("azul2p");
   const [executed, setExecuted] = useState(false);
   const [currentStep, setCurrentStep] = useState(0);
@@ -90,21 +88,15 @@ export const RecursionBoxes = () => {
   };
 
   return (
-    <main id="conteudo" className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-5 pb-14 pt-5 sm:px-10">
-      <header className="fade-up flex flex-col gap-4">
-        <h1 className="text-5xl font-extrabold leading-[0.95] tracking-tighter text-balance sm:text-6xl">Caixas dentro de caixas</h1>
+    <LessonPage>
+      <LessonHeader title="Caixas dentro de caixas" explanation={explanation}>
         <p className="max-w-3xl text-lg text-zinc-400">
           O exemplo clássico de recursão: procurar uma chave em uma caixa que
           contém outras caixas, que contêm outras. Em vez de controlar a
           lista de caixas por conta própria, a função se chama para cada
           caixa interna. Quando não há mais caixas dentro, é o caso base.
         </p>
-        <Explanation
-          simple={EXPLANATIONS.recursionBoxes.simple}
-          technique={EXPLANATIONS.recursionBoxes.technique}
-          code={CODES.boxes}
-        />
-      </header>
+      </LessonHeader>
 
       <div className="fade-up flex flex-col gap-4 rounded-3xl border border-zinc-800 bg-zinc-900 p-5 sm:p-6">
         <label className="flex flex-col gap-1.5 text-sm text-zinc-300">
@@ -219,6 +211,6 @@ export const RecursionBoxes = () => {
           )}
         </div>
       </section>
-    </main>
+    </LessonPage>
   );
 };

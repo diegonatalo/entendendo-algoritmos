@@ -1,5 +1,6 @@
 "use client";
 
+import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-layout";
 import {
   HIT_COST_MS,
   MISS_COST_MS,
@@ -7,9 +8,6 @@ import {
   vote,
 } from "@/lib/hash-uses";
 import { useState } from "react";
-import { Explanation } from "@/components/explanation";
-import { CODES } from "@/lib/codes";
-import { EXPLANATIONS } from "@/lib/explanations";
 import { Stat, primaryButton, inputClass } from "@/components/ui";
 
 const secondaryButton =
@@ -24,7 +22,7 @@ const PAGES = ["/inicio", "/produtos", "/sobre", "/contato"];
 type VoteEntry = { name: string; isAccepted: boolean; listComparisons: number };
 type CacheEntry = { url: string; hit: boolean; costMs: number };
 
-export const HashTableUses = () => {
+export const HashTableUses = ({ explanation }: LessonProps) => {
   const [voters, setVoters] = useState<string[]>([]);
   const [votes, setVotes] = useState<VoteEntry[]>([]);
   const [cache, setCache] = useState<string[]>([]);
@@ -53,21 +51,15 @@ export const HashTableUses = () => {
   const timeWithoutCache = accesses.length * MISS_COST_MS;
 
   return (
-    <main id="conteudo" className="mx-auto flex w-full max-w-5xl flex-col gap-14 px-5 pb-14 pt-5 sm:px-10">
-      <header className="fade-up flex flex-col gap-4">
-        <h1 className="text-5xl font-extrabold leading-[0.95] tracking-tighter text-balance sm:text-6xl">Usos da tabela hash</h1>
+    <LessonPage gap="gap-14">
+      <LessonHeader title="Usos da tabela hash" explanation={explanation}>
         <p className="max-w-3xl text-lg text-zinc-400">
           Além de guardar pares chave → valor, a tabela hash resolve, em tempo
           O(1), dois problemas práticos que o livro destaca: saber se algo já
           foi visto (duplicatas) e guardar respostas para não repetir um
           trabalho caro (cache).
         </p>
-        <Explanation
-          simple={EXPLANATIONS.hashTableUses.simple}
-          technique={EXPLANATIONS.hashTableUses.technique}
-          code={CODES.hashUses}
-        />
-      </header>
+      </LessonHeader>
 
       <section className="fade-up flex flex-col gap-6">
         <div className="flex flex-col gap-1">
@@ -230,6 +222,6 @@ export const HashTableUses = () => {
           </ol>
         )}
       </section>
-    </main>
+    </LessonPage>
   );
 };

@@ -1,12 +1,10 @@
 "use client";
 
+import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-layout";
 import { bruteForceRoute, nearestNeighborRoute } from "@/lib/salesman";
 import { City, Route } from "@/types/salesman";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { Explanation } from "@/components/explanation";
-import { CODES } from "@/lib/codes";
-import { EXPLANATIONS } from "@/lib/explanations";
 import { Stat } from "@/components/ui";
 
 const CITIES: City[] = [
@@ -91,7 +89,7 @@ const MapView = ({
   );
 };
 
-export const TravelingSalesman = () => {
+export const TravelingSalesman = ({ explanation }: LessonProps) => {
   const [n, setN] = useState(7);
 
   const { cities, greedyResult, optimal } = useMemo(() => {
@@ -106,21 +104,15 @@ export const TravelingSalesman = () => {
   const excess = (greedyResult.totalLength / optimal.totalLength - 1) * 100;
 
   return (
-    <main id="conteudo" className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-5 pb-14 pt-5 sm:px-10">
-      <header className="fade-up flex flex-col gap-4">
-        <h1 className="text-5xl font-extrabold leading-[0.95] tracking-tighter text-balance sm:text-6xl">Caixeiro-viajante</h1>
+    <LessonPage>
+      <LessonHeader title="Caixeiro-viajante" explanation={explanation}>
         <p className="max-w-3xl text-lg text-zinc-400">
           Visitar todas as cidades e voltar ao início pelo caminho mais curto. É
           um problema NP-completo: não se conhece algoritmo rápido que garanta
           a melhor rota. A força bruta testa todas as ordens, cuja quantidade
           cresce como o fatorial. A alternativa é uma aproximação gulosa.
         </p>
-        <Explanation
-          simple={EXPLANATIONS.travelingSalesman.simple}
-          technique={EXPLANATIONS.travelingSalesman.technique}
-          code={CODES.salesman}
-        />
-      </header>
+      </LessonHeader>
 
       <section className="fade-up flex flex-col gap-4 rounded-3xl border border-zinc-800 bg-zinc-900 p-5 sm:p-6">
         <label className="flex items-center justify-between text-sm text-zinc-300">
@@ -243,6 +235,6 @@ export const TravelingSalesman = () => {
           resultado.
         </div>
       </section>
-    </main>
+    </LessonPage>
   );
 };

@@ -1,11 +1,9 @@
 "use client";
 
+import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-layout";
 import { knnRegression } from "@/lib/knn";
 import { RegressionPoint } from "@/types/knn";
 import { useState } from "react";
-import { Explanation } from "@/components/explanation";
-import { CODES } from "@/lib/codes";
-import { EXPLANATIONS } from "@/lib/explanations";
 import { KnnControls, KnnPlot, plotX, plotY } from "@/components/knn-plot";
 
 // x = movimento na rua, y = temperatura (0 a 100); valor = pães vendidos no dia
@@ -28,30 +26,22 @@ const MAX_VALUE = Math.max(...POINTS.map((p) => p.value));
 const opacity = (value: number) =>
   0.35 + 0.65 * ((value - MIN_VALUE) / (MAX_VALUE - MIN_VALUE));
 
-export const KnnRegressionPage = () => {
+export const KnnRegressionPage = ({ explanation }: LessonProps) => {
   const [created, setCreated] = useState<{ x: number; y: number } | null>(null);
   const [k, setK] = useState(3);
 
   const result = created ? knnRegression(POINTS, created, k) : null;
 
   return (
-    <main id="conteudo" className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-5 pb-14 pt-5 sm:px-10">
-      <header className="fade-up flex flex-col gap-4">
-        <h1 className="text-5xl font-extrabold leading-[0.95] tracking-tighter text-balance sm:text-6xl">
-          KNN: regressão
-        </h1>
+    <LessonPage>
+      <LessonHeader title="KNN: regressão" explanation={explanation}>
         <p className="max-w-3xl text-lg text-zinc-400">
           Além de classificar, o KNN também prevê números. Cada ponto é um dia
           da padaria, descrito por movimento na rua e temperatura, com o número
           de pães vendidos. Clique em um dia novo: a previsão é a média dos
           pães dos k dias mais parecidos.
         </p>
-        <Explanation
-          simple={EXPLANATIONS.knnRegressionPage.simple}
-          technique={EXPLANATIONS.knnRegressionPage.technique}
-          code={CODES.knnRegression}
-        />
-      </header>
+      </LessonHeader>
 
       <section className="fade-up flex flex-col gap-6">
         <KnnControls
@@ -181,6 +171,6 @@ export const KnnRegressionPage = () => {
           </p>
         )}
       </section>
-    </main>
+    </LessonPage>
   );
 };

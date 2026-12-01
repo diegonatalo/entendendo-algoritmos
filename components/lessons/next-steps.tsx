@@ -1,6 +1,5 @@
+import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-layout";
 import Link from "next/link";
-import { Explanation } from "@/components/explanation";
-import { EXPLANATIONS } from "@/lib/explanations";
 
 type Topic = {
   title: string;
@@ -65,22 +64,17 @@ const TOPICS: Topic[] = [
   },
 ];
 
-export const NextSteps = () => {
+export const NextSteps = ({ explanation }: LessonProps) => {
   return (
-    <main id="conteudo" className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-5 pb-14 pt-5 sm:px-10">
-      <header className="fade-up flex flex-col gap-4">
-        <h1 className="text-5xl font-extrabold leading-[0.95] tracking-tighter text-balance sm:text-6xl">Próximos passos</h1>
+    <LessonPage>
+      <LessonHeader title="Próximos passos" explanation={explanation}>
         <p className="max-w-3xl text-lg text-zinc-400">
           O último capítulo do livro apresenta, de forma rápida, assuntos para
           estudar depois de dominar o básico. Aqui vai um resumo de cada um,
           sem demonstração interativa: são pontos de partida, não explicações
           completas.
         </p>
-        <Explanation
-          simple={EXPLANATIONS.nextSteps.simple}
-          technique={EXPLANATIONS.nextSteps.technique}
-        />
-      </header>
+      </LessonHeader>
 
       <section className="fade-up grid gap-4 sm:grid-cols-2">
         {TOPICS.map((t) => (
@@ -106,6 +100,6 @@ export const NextSteps = () => {
           </article>
         ))}
       </section>
-    </main>
+    </LessonPage>
   );
 };

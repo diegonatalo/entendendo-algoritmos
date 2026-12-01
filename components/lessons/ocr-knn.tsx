@@ -1,5 +1,6 @@
 "use client";
 
+import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-layout";
 import {
   HEIGHT,
   WIDTH,
@@ -7,9 +8,6 @@ import {
   recognizeDigit,
 } from "@/lib/ocr";
 import { useState } from "react";
-import { Explanation } from "@/components/explanation";
-import { CODES } from "@/lib/codes";
-import { EXPLANATIONS } from "@/lib/explanations";
 import { Stat } from "@/components/ui";
 
 const EMPTY = Array(WIDTH * HEIGHT).fill(0);
@@ -31,7 +29,7 @@ const MiniGrid = ({ pixels }: { pixels: number[] }) => {
   );
 };
 
-export const OcrKnn = () => {
+export const OcrKnn = ({ explanation }: LessonProps) => {
   const [pixels, setPixels] = useState<number[]>(digitModel(3));
   const [k, setK] = useState(5);
 
@@ -40,9 +38,8 @@ export const OcrKnn = () => {
   const maxVotes = result ? Math.max(...result.votes) : 1;
 
   return (
-    <main id="conteudo" className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-5 pb-14 pt-5 sm:px-10">
-      <header className="fade-up flex flex-col gap-4">
-        <h1 className="text-5xl font-extrabold leading-[0.95] tracking-tighter text-balance sm:text-6xl">OCR com KNN</h1>
+    <LessonPage>
+      <LessonHeader title="OCR com KNN" explanation={explanation}>
         <p className="max-w-3xl text-lg text-zinc-400">
           OCR é reconhecer caracteres em imagens. O livro mostra que o KNN
           resolve isso: cada imagem vira uma lista de características (aqui,
@@ -50,12 +47,7 @@ export const OcrKnn = () => {
           imagens de treino mais parecidas. Desenhe um número e veja quem são
           os vizinhos.
         </p>
-        <Explanation
-          simple={EXPLANATIONS.ocrKnn.simple}
-          technique={EXPLANATIONS.ocrKnn.technique}
-          code={CODES.ocr}
-        />
-      </header>
+      </LessonHeader>
 
       <section className="fade-up grid gap-6 md:grid-cols-[auto_1fr]">
         <div className="flex flex-col gap-4 rounded-3xl border border-zinc-800 bg-zinc-900 p-5 sm:p-6">
@@ -191,6 +183,6 @@ export const OcrKnn = () => {
         que elas diferem. É uma demonstração simples: um OCR real usa imagens
         maiores e muito mais exemplos.
       </p>
-    </main>
+    </LessonPage>
   );
 };

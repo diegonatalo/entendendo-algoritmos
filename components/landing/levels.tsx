@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react";
 import { cn } from "@/lib/cn";
-import { CODES } from "@/lib/codes";
+import { CODES_CH01 } from "@/lib/codes/ch01";
 import { LEVEL_EXAMPLE, PERKS } from "@/lib/landing";
 
 type Level = "simple" | "technique" | "code";
@@ -82,7 +82,7 @@ export const Levels = () => {
             </dl>
           </div>
         )}
-        {level === "code" && <Code code={CODES.binarySearch} />}
+        {level === "code" && <Code code={CODES_CH01.binarySearch} />}
       </div>
     </div>
   );

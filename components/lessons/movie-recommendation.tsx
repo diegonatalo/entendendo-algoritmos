@@ -1,11 +1,9 @@
 "use client";
 
+import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-layout";
 import { recommend } from "@/lib/recommendation";
 import { Method, User } from "@/types/recommendation";
 import { useState } from "react";
-import { Explanation } from "@/components/explanation";
-import { CODES } from "@/lib/codes";
-import { EXPLANATIONS } from "@/lib/explanations";
 
 const MOVIES = ["Velocidade Máxima", "Noite de Risadas", "Cartas ao Vento", "Galáxia Zero", "A Casa Escura"];
 const NEW_MOVIE = "Horizonte Azul";
@@ -43,7 +41,7 @@ const METHODS: Record<Method, { title: string; explanation: string; unit: string
 
 const num = (n: number) => n.toFixed(2).replace(".", ",");
 
-export const MovieRecommendation = () => {
+export const MovieRecommendation = ({ explanation }: LessonProps) => {
   const [method, setMethod] = useState<Method>("euclidean");
   const [k, setK] = useState(1);
 
@@ -55,9 +53,8 @@ export const MovieRecommendation = () => {
   }));
 
   return (
-    <main id="conteudo" className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-5 pb-14 pt-5 sm:px-10">
-      <header className="fade-up flex flex-col gap-4">
-        <h1 className="text-5xl font-extrabold leading-[0.95] tracking-tighter text-balance sm:text-6xl">KNN: recomendação de filmes</h1>
+    <LessonPage>
+      <LessonHeader title="KNN: recomendação de filmes" explanation={explanation}>
         <p className="max-w-3xl text-lg text-zinc-400">
           O livro usa o KNN para recomendar filmes: cada pessoa vira um ponto
           cujas coordenadas são as notas que deu, e quem tem gostos parecidos
@@ -65,12 +62,7 @@ export const MovieRecommendation = () => {
           tira-se a média das notas dos vizinhos. O ponto delicado é medir a
           semelhança: nem todo mundo usa a escala de notas do mesmo jeito.
         </p>
-        <Explanation
-          simple={EXPLANATIONS.movieRecommendation.simple}
-          technique={EXPLANATIONS.movieRecommendation.technique}
-          code={CODES.recommendation}
-        />
-      </header>
+      </LessonHeader>
 
       <section className="fade-up flex flex-col gap-4">
         <div className="overflow-x-auto rounded-2xl border border-zinc-800 bg-zinc-900">
@@ -222,6 +214,6 @@ export const MovieRecommendation = () => {
           inventados por mim, não os do livro.
         </p>
       </section>
-    </main>
+    </LessonPage>
   );
 };

@@ -1,12 +1,12 @@
 "use client";
 
+import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-layout";
+import { formatCost as format, isPathEdge } from "@/lib/paths";
+import { cn } from "@/lib/cn";
 import { dijkstra } from "@/lib/dijkstra";
 import { WeightedGraph } from "@/types/dijkstra";
 import { useState } from "react";
-import { Explanation } from "@/components/explanation";
-import { CODES } from "@/lib/codes";
-import { EXPLANATIONS } from "@/lib/explanations";
-import { Legend, Stat, StepControls, StepDescription } from "@/components/ui";
+import { Legend, Stat, StepControls, StepDescription, primaryButton } from "@/components/ui";
 import { GraphView, type GraphEdge } from "@/components/graph-view";
 
 // grafo do exemplo do livro (arestas dirigidas, com pesos)
@@ -36,9 +36,7 @@ const colorOfType = {
   end: "text-emerald-400",
 };
 
-const format = (cost: number) => (cost === Infinity ? "∞" : String(cost));
-
-export const Dijkstra = () => {
+export const Dijkstra = ({ explanation }: LessonProps) => {
   const [result, setResult] = useState<ReturnType<
     typeof dijkstra
   > | null>(null);
@@ -48,11 +46,7 @@ export const Dijkstra = () => {
   const final = step?.type === "end" && result?.path;
 
   const onPath = (name: string) => final && result.path?.includes(name);
-  const edgeOnPath = (from: string, to: string) => {
-    if (!final || !result.path) return false;
-    const i = result.path.indexOf(from);
-    return i !== -1 && result.path[i + 1] === to;
-  };
+  const edgeOnPath = (from: string, to: string) => !!final && isPathEdge(result.path, from, to);
 
   function nodeStyle(name: string) {
     if (onPath(name)) return "fill-emerald-500 stroke-emerald-300";
@@ -69,11 +63,8 @@ export const Dijkstra = () => {
   }
 
   return (
-    <main id="conteudo" className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-5 pb-14 pt-5 sm:px-10">
-      <header className="fade-up flex flex-col gap-4">
-        <h1 className="text-5xl font-extrabold leading-[0.95] tracking-tighter text-balance sm:text-6xl">
-          Algoritmo de Dijkstra
-        </h1>
+    <LessonPage>
+      <LessonHeader title="Algoritmo de Dijkstra" explanation={explanation}>
         <p className="max-w-3xl text-lg text-zinc-400">
           Encontra o caminho de menor custo em um grafo com pesos nas arestas.
           A cada passo, escolhe o nó mais barato ainda não processado e
@@ -83,16 +74,11 @@ export const Dijkstra = () => {
           O caminho com menos arestas (inicio → a → fim) não é o mais barato:
           veja como o algoritmo descobre isso.
         </p>
-        <Explanation
-          simple={EXPLANATIONS.dijkstra.simple}
-          technique={EXPLANATIONS.dijkstra.technique}
-          code={CODES.dijkstra}
-        />
-      </header>
+      </LessonHeader>
 
       <div className="fade-up">
         <button
-          className="w-full inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full bg-emerald-400 px-6 font-semibold text-emerald-950 transition hover:-translate-y-0.5 hover:bg-emerald-300 hover:shadow-[0_14px_34px_-12px_rgb(52_211_153/0.6)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400 active:translate-y-0 active:bg-emerald-500"
+          className={cn("w-full", primaryButton)}
           onClick={() => {
             setResult(dijkstra(GRAPH, START, END));
             setCurrentStep(0);
@@ -219,6 +205,6 @@ export const Dijkstra = () => {
           </ol>
         </section>
       )}
-    </main>
+    </LessonPage>
   );
 };

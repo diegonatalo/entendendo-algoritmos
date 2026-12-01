@@ -1,18 +1,16 @@
 "use client";
 
+import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-layout";
 import { readNumbers } from "@/lib/input";
 import { euclid, recursiveSum } from "@/lib/euclid";
 import { useState } from "react";
-import { Explanation } from "@/components/explanation";
-import { CODES } from "@/lib/codes";
-import { EXPLANATIONS } from "@/lib/explanations";
 import { StepControls, StepDescription, Stat, primaryButton, inputClass } from "@/components/ui";
 
 const MAX_MEASURE = 2000;
 
 const PALETTE = ["#34d399", "#38bdf8", "#a78bfa", "#fbbf24", "#fb7185", "#2dd4bf"];
 
-export const DivideAndConquer = () => {
+export const DivideAndConquer = ({ explanation }: LessonProps) => {
   const [measures, setMeasures] = useState<{ width: number; height: number } | null>(null);
   const [currentStep, setCurrentStep] = useState(0);
   const [error, setError] = useState("");
@@ -27,8 +25,9 @@ export const DivideAndConquer = () => {
 
   function handleTerrain(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const width = Number(e.currentTarget.width.value);
-    const height = Number(e.currentTarget.height.value);
+    const form = new FormData(e.currentTarget);
+    const width = Number(form.get("width"));
+    const height = Number(form.get("height"));
     if (
       !Number.isInteger(width) || !Number.isInteger(height) ||
       width < 1 || height < 1 || width > MAX_MEASURE || height > MAX_MEASURE
@@ -53,21 +52,15 @@ export const DivideAndConquer = () => {
   }
 
   return (
-    <main id="conteudo" className="mx-auto flex w-full max-w-5xl flex-col gap-12 px-5 pb-14 pt-5 sm:px-10">
-      <header className="fade-up flex flex-col gap-4">
-        <h1 className="text-5xl font-extrabold leading-[0.95] tracking-tighter text-balance sm:text-6xl">Dividir para conquistar</h1>
+    <LessonPage gap="gap-12">
+      <LessonHeader title="Dividir para conquistar" explanation={explanation}>
         <p className="max-w-3xl text-lg text-zinc-400">
           Uma técnica recursiva para resolver problemas: (1) descubra o caso
           base mais simples; (2) reduza o problema até ele virar o caso base.
           O quicksort usa essa técnica. Aqui estão os dois exemplos que o livro
           usa para introduzi-la.
         </p>
-        <Explanation
-          simple={EXPLANATIONS.divideAndConquer.simple}
-          technique={EXPLANATIONS.divideAndConquer.technique}
-          code={CODES.divideAndConquer}
-        />
-      </header>
+      </LessonHeader>
 
       <section className="fade-up flex flex-col gap-6">
         <div className="flex flex-col gap-1">
@@ -225,6 +218,6 @@ export const DivideAndConquer = () => {
           })}
         </ol>
       </section>
-    </main>
+    </LessonPage>
   );
 };

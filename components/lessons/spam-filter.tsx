@@ -1,11 +1,9 @@
 "use client";
 
+import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-layout";
 import { classify, train } from "@/lib/naive-bayes";
 import { Message } from "@/types/naive-bayes";
 import { useState } from "react";
-import { Explanation } from "@/components/explanation";
-import { CODES } from "@/lib/codes";
-import { EXPLANATIONS } from "@/lib/explanations";
 import { Stat } from "@/components/ui";
 
 const TRAINING: Message[] = [
@@ -37,7 +35,7 @@ const MODEL = train(TRAINING);
 const pct = (n: number) => `${(n * 100).toFixed(1).replace(".", ",")}%`;
 const num = (n: number) => n.toFixed(3).replace(".", ",");
 
-export const SpamFilter = () => {
+export const SpamFilter = ({ explanation }: LessonProps) => {
   const [text, setText] = useState(EXAMPLES[0]);
   const result = text.trim() ? classify(MODEL, text) : null;
   const knownItems = result?.words.filter((p) => p.known).length ?? 0;
@@ -45,9 +43,8 @@ export const SpamFilter = () => {
   const spam = result ? result.spamProbability >= 0.5 : false;
 
   return (
-    <main id="conteudo" className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-5 pb-14 pt-5 sm:px-10">
-      <header className="fade-up flex flex-col gap-4">
-        <h1 className="text-5xl font-extrabold leading-[0.95] tracking-tighter text-balance sm:text-6xl">Filtro de spam: Naive Bayes</h1>
+    <LessonPage>
+      <LessonHeader title="Filtro de spam: Naive Bayes" explanation={explanation}>
         <p className="max-w-3xl text-lg text-zinc-400">
           O livro apresenta o Naive Bayes como um classificador simples e
           eficaz, usado em filtros de spam. Ele conta quantas vezes cada
@@ -56,12 +53,7 @@ export const SpamFilter = () => {
           palavras. É &quot;ingênuo&quot; porque trata as palavras como se fossem
           independentes umas das outras.
         </p>
-        <Explanation
-          simple={EXPLANATIONS.spamFilter.simple}
-          technique={EXPLANATIONS.spamFilter.technique}
-          code={CODES.naiveBayes}
-        />
-      </header>
+      </LessonHeader>
 
       <section className="fade-up flex flex-col gap-4 rounded-3xl border border-zinc-800 bg-zinc-900 p-5 sm:p-6">
         <label className="flex flex-col gap-1.5 text-sm text-zinc-300">
@@ -190,6 +182,6 @@ export const SpamFilter = () => {
           ))}
         </div>
       </section>
-    </main>
+    </LessonPage>
   );
 };

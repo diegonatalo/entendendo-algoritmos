@@ -1,10 +1,9 @@
 "use client";
 
+import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-layout";
 import { curves, formatSteps, formatTime } from "@/lib/big-o";
 import { useState } from "react";
 import { ScrollableChart } from "@/components/ui";
-import { Explanation } from "@/components/explanation";
-import { EXPLANATIONS } from "@/lib/explanations";
 
 const X_MAX = 20;
 const Y_MAX = 200;
@@ -17,25 +16,20 @@ const gx = (n: number) =>
 const gy = (v: number) =>
   HEIGHT - M.base - (Math.min(v, Y_MAX) / Y_MAX) * (HEIGHT - M.top - M.base);
 
-export const BigO = () => {
+export const BigO = ({ explanation }: LessonProps) => {
   const [n, setN] = useState(10);
 
   const pointsX = Array.from({ length: X_MAX }, (_, i) => i + 1);
 
   return (
-    <main id="conteudo" className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-5 pb-14 pt-5 sm:px-10">
-      <header className="fade-up flex flex-col gap-4">
-        <h1 className="text-5xl font-extrabold leading-[0.95] tracking-tighter text-balance sm:text-6xl">Notação Big O</h1>
+    <LessonPage>
+      <LessonHeader title="Notação Big O" explanation={explanation}>
         <p className="max-w-3xl text-lg text-zinc-400">
           Big O não mede segundos: mede como o número de operações cresce
           quando a entrada cresce. Um algoritmo mais rápido para entradas
           pequenas pode perder feio para uma entrada grande.
         </p>
-        <Explanation
-          simple={EXPLANATIONS.bigO.simple}
-          technique={EXPLANATIONS.bigO.technique}
-        />
-      </header>
+      </LessonHeader>
 
       <section className="fade-up flex flex-col gap-4 rounded-3xl border border-zinc-800 bg-zinc-900 p-5 sm:p-6">
         <label className="flex items-center justify-between text-sm text-zinc-300">
@@ -179,6 +173,6 @@ export const BigO = () => {
           impraticável a partir de n ≈ 20.
         </p>
       </section>
-    </main>
+    </LessonPage>
   );
 };

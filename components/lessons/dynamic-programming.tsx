@@ -1,12 +1,10 @@
 "use client";
 
-import { Stat, StepControls, StepDescription } from "@/components/ui";
+import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-layout";
+import { Stat, StepControls, StepDescription, primaryButton } from "@/components/ui";
 import { knapsack, greedyKnapsack } from "@/lib/knapsack";
 import { KnapsackItem } from "@/types/knapsack";
 import { useState } from "react";
-import { Explanation } from "@/components/explanation";
-import { CODES } from "@/lib/codes";
-import { EXPLANATIONS } from "@/lib/explanations";
 
 type Example = {
   title: string;
@@ -41,7 +39,7 @@ const EXAMPLES: Example[] = [
 
 const money = (n: number) => `R$ ${n.toLocaleString("pt-BR")}`;
 
-export const DynamicProgramming = () => {
+export const DynamicProgramming = ({ explanation }: LessonProps) => {
   const [index, setIndex] = useState(0);
   const [executed, setExecuted] = useState(false);
   const [currentStep, setCurrentStep] = useState(0);
@@ -57,22 +55,14 @@ export const DynamicProgramming = () => {
   const columns = Array.from({ length: example.capacity }, (_, i) => i + 1);
 
   return (
-    <main id="conteudo" className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-5 pb-14 pt-5 sm:px-10">
-      <header className="fade-up flex flex-col gap-4">
-        <h1 className="text-5xl font-extrabold leading-[0.95] tracking-tighter text-balance sm:text-6xl">
-          Programação dinâmica
-        </h1>
+    <LessonPage>
+      <LessonHeader title="Programação dinâmica" explanation={explanation}>
         <p className="max-w-3xl text-lg text-zinc-400">
           Resolve um problema grande combinando respostas de subproblemas
           menores, guardadas em uma tabela. Exemplo: o problema da mochila —
           qual conjunto de itens cabe e vale mais?
         </p>
-        <Explanation
-          simple={EXPLANATIONS.dynamicProgramming.simple}
-          technique={EXPLANATIONS.dynamicProgramming.technique}
-          code={CODES.knapsack}
-        />
-      </header>
+      </LessonHeader>
 
       <div className="fade-up flex flex-col gap-4 rounded-3xl border border-zinc-800 bg-zinc-900 p-5 sm:p-6">
         <div className="flex flex-wrap gap-2">
@@ -109,7 +99,7 @@ export const DynamicProgramming = () => {
           ))}
         </ul>
         <button
-          className="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full bg-emerald-400 px-6 font-semibold text-emerald-950 transition hover:-translate-y-0.5 hover:bg-emerald-300 hover:shadow-[0_14px_34px_-12px_rgb(52_211_153/0.6)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400 active:translate-y-0 active:bg-emerald-500"
+          className={primaryButton}
           onClick={() => {
             setExecuted(true);
             setCurrentStep(0);
@@ -227,6 +217,6 @@ export const DynamicProgramming = () => {
           )}
         </section>
       )}
-    </main>
+    </LessonPage>
   );
 };
