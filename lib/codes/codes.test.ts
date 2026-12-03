@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { CODES } from "@/lib/codes";
 import { binarySearch } from "@/lib/binary-search";
 import { dijkstra } from "@/lib/dijkstra";
@@ -7,6 +7,9 @@ import { knapsack } from "@/lib/knapsack";
 import { mergeSort } from "@/lib/merge-sort";
 import { quicksort } from "@/lib/quicksort";
 import { selectionSort } from "@/lib/selection-sort";
+
+// lib/codes é server-only; no Vitest não há o ambiente do servidor do Next.
+vi.mock("server-only", () => ({}));
 
 // Os trechos de código mostrados nas páginas são texto. Aqui eles são executados de
 // verdade e comparados com as funções reais, para os dois não divergirem.

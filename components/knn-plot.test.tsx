@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { KnnControls, KnnPlot, plotX, plotY } from "@/components/knn-plot";
 
@@ -63,6 +64,58 @@ describe("KnnControls pelo teclado", () => {
     expect(screen.getByLabelText(/Tamanho/)).toHaveValue(30);
     fireEvent.change(screen.getByLabelText(/Vermelhidão/), { target: { value: "150" } });
     expect(onPick).toHaveBeenLastCalledWith({ x: 30, y: 100 });
+  });
+});
+
+describe("KnnControls: editar um campo", () => {
+  const Picker = ({ initial }: { initial: { x: number; y: number } | null }) => {
+    const [point, setPoint] = useState(initial);
+    return (
+      <>
+        <KnnControls
+          k={3}
+          onKChange={() => {}}
+          randomLabel="Sortear"
+          onRandom={() => setPoint({ x: 10, y: 20 })}
+          onClear={() => setPoint(null)}
+          picker={{ point, onPick: setPoint, xLabel: "Tamanho", yLabel: "Vermelhidão" }}
+        />
+        <output aria-label="ponto">{point ? `${point.x},${point.y}` : "nenhum"}</output>
+      </>
+    );
+  };
+
+  it("deixa apagar o valor e digitar outro sem juntar os dígitos", async () => {
+    const user = userEvent.setup();
+    render(<Picker initial={{ x: 30, y: 50 }} />);
+    const x = screen.getByLabelText(/Tamanho/);
+
+    await user.clear(x);
+    expect(x).toHaveValue(null);
+    expect(screen.getByLabelText("ponto")).toHaveTextContent("30,50");
+
+    await user.type(x, "70");
+    expect(x).toHaveValue(70);
+    expect(screen.getByLabelText("ponto")).toHaveTextContent("70,50");
+  });
+
+  it("ao sair do campo vazio, volta ao valor do ponto", async () => {
+    const user = userEvent.setup();
+    render(<Picker initial={{ x: 30, y: 50 }} />);
+    const x = screen.getByLabelText(/Tamanho/);
+    await user.clear(x);
+    await user.tab();
+    expect(x).toHaveValue(30);
+  });
+
+  it("acompanha o ponto quando ele muda por fora", async () => {
+    const user = userEvent.setup();
+    render(<Picker initial={null} />);
+    await user.click(screen.getByRole("button", { name: "Sortear" }));
+    expect(screen.getByLabelText(/Tamanho/)).toHaveValue(10);
+    expect(screen.getByLabelText(/Vermelhidão/)).toHaveValue(20);
+    await user.click(screen.getByRole("button", { name: "Limpar" }));
+    expect(screen.getByLabelText(/Tamanho/)).toHaveValue(null);
   });
 });
 

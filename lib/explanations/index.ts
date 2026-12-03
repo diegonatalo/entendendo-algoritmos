@@ -1,5 +1,7 @@
 // Explicações de cada algoritmo, uma por página, separadas por capítulo.
 // Para uma página nova, acrescente a chave no arquivo do capítulo (capNN.ts).
+// Só no servidor: num componente cliente, todo o conteúdo voltaria para o bundle das aulas.
+import "server-only";
 import { EXPLANATIONS_CH01 } from "./ch01";
 import { EXPLANATIONS_CH02 } from "./ch02";
 import { EXPLANATIONS_CH03 } from "./ch03";
