@@ -1,4 +1,4 @@
-import { chapterGroups, chapters, pageCode } from "@/lib/chapters";
+import { CHAPTERS_PAGE, chapterGroups, chapters, pageCode } from "@/lib/chapters";
 import { HERO } from "@/lib/landing";
 
 /** O que vai no cartão de compartilhamento (1200×630) de uma página. */
@@ -12,8 +12,11 @@ export type OgCard = {
   description: string;
 };
 
-/** Slug da imagem da landing (e de `/app`). */
+/** Slug da imagem da landing (`/`). */
 export const LANDING_OG_SLUG = "start";
+
+/** Slug da imagem da lista de capítulos (`/app`). */
+export const CHAPTERS_OG_SLUG = "chapters";
 
 /** Caminho da imagem gerada em app/og/[slug]/route.tsx. */
 export const ogImagePath = (slug: string): string => `/og/${slug}`;
@@ -21,8 +24,12 @@ export const ogImagePath = (slug: string): string => `/og/${slug}`;
 /** Slug da imagem de cada página: o href sem o prefixo `/app/`. */
 export const chapterOgSlug = (href: string): string => href.replace(/^\/app\//, "");
 
-/** Slug da imagem de cada página: `/og/<slug>`, e `LANDING_OG_SLUG` para a landing. */
-export const ogSlugs = (): string[] => [LANDING_OG_SLUG, ...chapters.map((c) => chapterOgSlug(c.href))];
+/** Slug da imagem de cada página: `/og/<slug>`, mais a landing e a lista de capítulos. */
+export const ogSlugs = (): string[] => [
+  LANDING_OG_SLUG,
+  CHAPTERS_OG_SLUG,
+  ...chapters.map((c) => chapterOgSlug(c.href)),
+];
 
 /** Conteúdo do cartão, ou `null` para um slug que não existe. */
 export const ogCard = (slug: string): OgCard | null => {
@@ -33,6 +40,15 @@ export const ogCard = (slug: string): OgCard | null => {
       marked: HERO.titleMarked,
       titleEnd: HERO.titleEnd,
       description: `${chapters.length} visualizações interativas, passo a passo.`,
+    };
+  }
+  if (slug === CHAPTERS_OG_SLUG) {
+    return {
+      label: `${chapters.length} VISUALIZAÇÕES · ${chapterGroups().length} CAPÍTULOS`,
+      title: CHAPTERS_PAGE.headingStart,
+      marked: CHAPTERS_PAGE.headingMarked,
+      titleEnd: CHAPTERS_PAGE.headingEnd,
+      description: CHAPTERS_PAGE.description,
     };
   }
   const page = chapters.find((c) => c.href === `/app/${slug}`);

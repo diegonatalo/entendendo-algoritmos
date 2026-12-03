@@ -4,7 +4,7 @@ import { OG_FONT_FAMILY, ogFonts } from "@/lib/og-font";
 import { SITE_NAME } from "@/lib/site";
 
 // Cartão de compartilhamento (1200×630) de cada página, gerado no build:
-// /og/busca-binaria, /og/quicksort… e /og/start para a página inicial.
+// /og/busca-binaria, /og/quicksort…, /og/start para a página inicial e /og/chapters para /app.
 // Cores da identidade: tinta, esmeralda como marca-texto e violeta para os ponteiros.
 
 const INK = "#0c0c10";

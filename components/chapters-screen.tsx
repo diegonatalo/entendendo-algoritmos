@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { primaryButton } from "@/components/ui";
-import { chapterGroups, chapters, pageCode } from "@/lib/chapters";
+import { CHAPTERS_PAGE, chapterGroups, chapters, pageCode } from "@/lib/chapters";
 import { cn } from "@/lib/cn";
 
 // o trecho da busca binária no destaque "Comece por aqui": passo 2, meio = 27
@@ -19,10 +19,12 @@ export const ChaptersScreen = () => {
           {chapters.length} visualizações · {groups.length} capítulos
         </p>
         <h1 className="max-w-3xl text-5xl font-extrabold leading-[0.95] tracking-tighter text-balance sm:text-7xl">
-          Escolha um algoritmo e <span className="marker">mexa nele</span>.
+          {CHAPTERS_PAGE.headingStart}
+          <span className="marker">{CHAPTERS_PAGE.headingMarked}</span>
+          {CHAPTERS_PAGE.headingEnd}
         </h1>
         <p className="max-w-xl text-lg text-zinc-400">
-          Visualizações interativas, passo a passo, na ordem dos capítulos do livro.
+          {CHAPTERS_PAGE.description}
         </p>
       </section>
 

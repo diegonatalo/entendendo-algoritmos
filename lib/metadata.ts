@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { chapters } from "./chapters";
-import { chapterOgSlug, ogImagePath } from "./og";
+import { CHAPTERS_PAGE, chapters } from "./chapters";
+import { CHAPTERS_OG_SLUG, chapterOgSlug, ogImagePath } from "./og";
 import { SITE_NAME } from "./site";
 
 // compartilhado pelo layout raiz e por cada página (o openGraph de uma página substitui
@@ -40,6 +40,21 @@ export function pageMetadata(href: string): Metadata {
       href,
       // As imagens continuam em /og/<capítulo>, sem o prefixo /app.
       ogImagePath(chapterOgSlug(href)),
+    ),
+  };
+}
+
+// a lista de capítulos (/app) tem título, descrição, URL e imagem próprios, em vez de herdar os da landing
+export function chaptersMetadata(): Metadata {
+  return {
+    title: CHAPTERS_PAGE.title,
+    description: CHAPTERS_PAGE.description,
+    alternates: { canonical: "/app" },
+    ...openGraphBase(
+      `${CHAPTERS_PAGE.title} · ${SITE_NAME}`,
+      CHAPTERS_PAGE.description,
+      "/app",
+      ogImagePath(CHAPTERS_OG_SLUG),
     ),
   };
 }
