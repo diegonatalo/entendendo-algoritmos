@@ -153,7 +153,9 @@ html:not(.dark) .text-emerald-200 { color: #065f46; }
 html:not(.dark) .text-emerald-300,
 html:not(.dark) .hover\:text-emerald-300:hover,
 html:not(.dark) .hover\:text-emerald-400:hover,
-html:not(.dark) .group:hover .group-hover\:text-emerald-400 { color: #047857; }
+html:not(.dark) .group:hover .group-hover\:text-emerald-400,
+html:not(.dark) .group\/link:hover .group-hover\/link\:text-emerald-400,
+html:not(.dark) .group[open] .group-open\:text-emerald-400 { color: #047857; }
 html:not(.dark) .text-emerald-400 { color: #047857; }
 html:not(.dark) .text-amber-200 { color: #92400e; }
 html:not(.dark) .text-amber-300 { color: #b45309; }
@@ -171,6 +173,7 @@ html:not(.dark) .text-violet-400 { color: #5b21b6; }
 /* texto dentro de SVG (fill) e setas */
 html:not(.dark) .fill-emerald-300,
 html:not(.dark) .fill-emerald-400 { fill: #047857; }
+html:not(.dark) .fill-amber-300,
 html:not(.dark) .fill-amber-400 { fill: #b45309; }
 html:not(.dark) .fill-red-400 { fill: #dc2626; }
 html:not(.dark) .fill-violet-300,
