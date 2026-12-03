@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useId } from "react";
 import { Logo } from "@/components/logo";
 import { primaryButton, secondaryButton } from "@/components/ui";
 import { chapters } from "@/lib/chapters";
@@ -42,6 +43,7 @@ function similar(path: string) {
 export const NotFoundPage = () => {
   const path = usePathname();
   const suggestions = similar(path);
+  const suggestionsTitleId = useId();
 
   return (
     <div className="dot-grid flex min-h-full flex-1 flex-col">
@@ -87,9 +89,9 @@ export const NotFoundPage = () => {
         </div>
 
         {suggestions.length > 0 && (
-          <section className="mt-2 flex flex-col gap-2.5" aria-labelledby="titulo-sugestoes">
+          <section className="mt-2 flex flex-col gap-2.5" aria-labelledby={suggestionsTitleId}>
             <h2
-              id="titulo-sugestoes"
+              id={suggestionsTitleId}
               className="font-mono text-[13px] font-medium uppercase tracking-[0.08em] text-zinc-500"
             >
               Você quis dizer

@@ -5,6 +5,7 @@ import { Levels } from "@/components/landing/levels";
 import { Showcase } from "@/components/landing/showcase";
 import { Logo } from "@/components/logo";
 import { SiteFooter } from "@/components/site-footer";
+import { InPageLink } from "@/components/skip-link";
 import { ThemeButton } from "@/components/theme-button";
 import { primaryButton, secondaryButton } from "@/components/ui";
 import { chapterGroups, chapters, pageCode } from "@/lib/chapters";
@@ -17,10 +18,10 @@ const SECTION = cn(WRAP, "pt-24 sm:pt-32");
 const EYEBROW = "font-mono text-[13px] uppercase tracking-[0.08em] text-emerald-400";
 const H2 = "mt-3.5 text-4xl font-bold leading-none tracking-tight sm:text-6xl";
 
-const SectionTitle = ({ id, eyebrow, children }: { id: string; eyebrow: string; children: ReactNode }) => (
+const SectionTitle = ({ eyebrow, children }: { eyebrow: string; children: ReactNode }) => (
   <>
     <p className={EYEBROW}>{eyebrow}</p>
-    <h2 id={id} className={H2}>
+    <h2 className={H2}>
       {children}
     </h2>
   </>
@@ -37,13 +38,13 @@ const Header = () => (
           ["#sumario", "Sumário"],
           ["#perguntas", "Perguntas"],
         ].map(([href, label]) => (
-          <a
+          <InPageLink
             key={href}
-            href={href}
+            href={href as `#${string}`}
             className="rounded-full px-3 py-2.5 text-[15px] text-zinc-400 hover:text-zinc-50 focus-visible:outline-2 focus-visible:outline-violet-400"
           >
             {label}
-          </a>
+          </InPageLink>
         ))}
       </nav>
       <div className="ml-auto flex items-center gap-3">
@@ -58,14 +59,14 @@ const Header = () => (
 );
 
 const Hero = () => (
-  <section aria-labelledby="titulo" className="dot-grid border-b border-zinc-800">
+  <section aria-label={`${HERO.titleStart} ${HERO.titleMarked}${HERO.titleEnd}`} className="dot-grid border-b border-zinc-800">
     <div className={cn(WRAP, "grid items-center gap-12 py-12 sm:py-20 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:py-24")}>
       <div className="fade-up">
         <span className="inline-flex flex-wrap items-center gap-2.5 rounded-full border border-zinc-700 bg-zinc-900 py-1.5 pl-1.5 pr-4 font-mono text-xs text-zinc-400 sm:text-[13px]">
           <b className="rounded-full bg-emerald-400 px-2.5 py-0.5 font-semibold text-emerald-950">{chapterCount()} capítulos</b>
           {HERO.kicker}
         </span>
-        <h1 id="titulo" className="mt-7 text-5xl font-extrabold leading-[0.95] tracking-tighter text-balance sm:text-7xl xl:text-[80px] xl:leading-[0.93]">
+        <h1 className="mt-7 text-5xl font-extrabold leading-[0.95] tracking-tighter text-balance sm:text-7xl xl:text-[80px] xl:leading-[0.93]">
           {HERO.titleStart} <span className="marker">{HERO.titleMarked}</span>
           {HERO.titleEnd}
         </h1>
@@ -125,8 +126,8 @@ const Stats = () => (
 );
 
 const HowItWorks = () => (
-  <section id="como-funciona" aria-labelledby="titulo-como" className={cn(SECTION, "scroll-mt-20")}>
-    <SectionTitle id="titulo-como" eyebrow="Como funciona">
+  <section id="como-funciona" aria-label="Três gestos. Nenhuma decoreba." className={cn(SECTION, "scroll-mt-20")}>
+    <SectionTitle eyebrow="Como funciona">
       Três gestos.
       <br />
       Nenhuma decoreba.
@@ -183,10 +184,10 @@ const HowItWorks = () => (
 );
 
 const Visualizations = () => (
-  <section id="visualizacoes" aria-labelledby="titulo-visualizacoes" className={cn(SECTION, "scroll-mt-20")}>
+  <section id="visualizacoes" aria-label="Uma tela viva para cada ideia." className={cn(SECTION, "scroll-mt-20")}>
     <div className="flex flex-wrap items-end justify-between gap-6">
       <div>
-        <SectionTitle id="titulo-visualizacoes" eyebrow="Visualizações">
+        <SectionTitle eyebrow="Visualizações">
           Uma tela viva
           <br />
           para cada ideia.
@@ -201,10 +202,10 @@ const Visualizations = () => (
 );
 
 const LevelsSection = () => (
-  <section aria-labelledby="titulo-niveis" className={SECTION}>
+  <section aria-label="Primeiro a analogia. Depois, o custo e o código." className={SECTION}>
     <div className="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
       <div>
-        <SectionTitle id="titulo-niveis" eyebrow="Explicação em dois níveis">
+        <SectionTitle eyebrow="Explicação em dois níveis">
           Primeiro a analogia. Depois, o custo e o código.
         </SectionTitle>
         <p className="mt-5 max-w-xl text-lg text-zinc-400">
@@ -229,8 +230,8 @@ const LevelsSection = () => (
 );
 
 const TableOfContents = () => (
-  <section id="sumario" aria-labelledby="titulo-sumario" className={cn(SECTION, "scroll-mt-20")}>
-    <SectionTitle id="titulo-sumario" eyebrow="Sumário">
+  <section id="sumario" aria-label={`O livro inteiro, em ${chapters.length} telas.`} className={cn(SECTION, "scroll-mt-20")}>
+    <SectionTitle eyebrow="Sumário">
       O livro inteiro,
       <br />
       em {chapters.length} telas.
@@ -269,10 +270,10 @@ const TableOfContents = () => (
 );
 
 const Faq = () => (
-  <section id="perguntas" aria-labelledby="titulo-perguntas" className={cn(SECTION, "scroll-mt-20")}>
+  <section id="perguntas" aria-label="Antes de abrir." className={cn(SECTION, "scroll-mt-20")}>
     <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
       <div>
-        <SectionTitle id="titulo-perguntas" eyebrow="Perguntas">
+        <SectionTitle eyebrow="Perguntas">
           Antes de abrir.
         </SectionTitle>
       </div>
@@ -294,11 +295,11 @@ const Faq = () => (
 );
 
 const FinalCta = () => (
-  <section aria-labelledby="titulo-final" className={cn(SECTION, "pb-10")}>
+  <section aria-label="Pare de decorar. Veja acontecer." className={cn(SECTION, "pb-10")}>
     <div className="relative grid items-end gap-10 overflow-hidden rounded-[28px] bg-[#34d399] px-7 py-12 text-emerald-950 sm:rounded-[36px] sm:px-16 sm:py-22 md:grid-cols-[minmax(0,1fr)_auto]">
       <div className="relative">
         <p className="mb-5 font-mono text-sm uppercase tracking-[0.06em] opacity-70">{chapters.length} visualizações</p>
-        <h2 id="titulo-final" className="m-0 text-5xl font-extrabold leading-[0.9] tracking-tighter sm:text-[88px]">
+        <h2 className="m-0 text-5xl font-extrabold leading-[0.9] tracking-tighter sm:text-[88px]">
           Pare de decorar.
           <br />
           Veja acontecer.
