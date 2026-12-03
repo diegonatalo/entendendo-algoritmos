@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { HeroSearch } from "@/components/landing/hero-search";
 import { Levels } from "@/components/landing/levels";
+import { Marquee } from "@/components/landing/marquee";
 import { Showcase } from "@/components/landing/showcase";
 import { Logo } from "@/components/logo";
 import { SiteFooter } from "@/components/site-footer";
@@ -85,22 +86,6 @@ const Hero = () => (
     </div>
   </section>
 );
-
-const Marquee = () => {
-  const titles = chapters.map((c) => c.title);
-  return (
-    <div aria-hidden className="group overflow-hidden border-b border-zinc-800 [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
-      <div className="flex w-max animate-marquee gap-10 py-5 group-hover:[animation-play-state:paused]">
-        {[...titles, ...titles].map((title, i) => (
-          <span key={i} className="inline-flex items-center gap-10 whitespace-nowrap font-mono text-sm text-zinc-500">
-            {title}
-            <span className="h-1.5 w-1.5 rounded-sm bg-emerald-400" />
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-};
 
 const Stats = () => (
   <section aria-label="O projeto em números" className={cn(WRAP, "pt-16 sm:pt-20")}>
@@ -326,7 +311,7 @@ export const LandingPage = () => (
     <Header />
     <main id="conteudo" className="flex-1">
       <Hero />
-      <Marquee />
+      <Marquee titles={chapters.map((c) => c.title)} />
       <Stats />
       <HowItWorks />
       <Visualizations />
