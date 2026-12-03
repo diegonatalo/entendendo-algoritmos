@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { ScrollableChart } from "@/components/ui";
 
 type Point = { x: number; y: number };
@@ -33,6 +33,48 @@ type KnnControlsProps = {
 const fieldClass =
   "w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2 font-mono text-zinc-100 focus-visible:border-emerald-500 focus-visible:outline-none";
 
+type CoordinateInputProps = {
+  value: number | null;
+  onCommit: (value: number) => void;
+};
+
+/**
+ * Campo de uma coordenada (0 a 100). O texto fica em estado local para o campo poder ficar vazio
+ * enquanto se digita; cada número válido move o ponto, e ao sair do campo (ou com Enter) o texto
+ * volta ao valor do ponto.
+ */
+const CoordinateInput = ({ value, onCommit }: CoordinateInputProps) => {
+  const shown = value === null ? "" : String(value);
+  const [text, setText] = useState(shown);
+  const [synced, setSynced] = useState(shown);
+  // o ponto mudou por fora (clique no gráfico, sortear, limpar ou o próprio campo): mostra o valor novo
+  if (shown !== synced) {
+    setSynced(shown);
+    setText(shown);
+  }
+
+  return (
+    <input
+      type="number"
+      min={0}
+      max={100}
+      step={1}
+      inputMode="numeric"
+      className={fieldClass}
+      value={text}
+      onChange={(e) => {
+        setText(e.target.value);
+        const number = Number(e.target.value);
+        if (e.target.value !== "" && Number.isFinite(number)) onCommit(clamp(number));
+      }}
+      onBlur={() => setText(shown)}
+      onKeyDown={(e) => {
+        if (e.key === "Enter") setText(shown);
+      }}
+    />
+  );
+};
+
 /** Escolha de k, os campos do ponto novo e os botões para sortear e limpar. */
 export const KnnControls = ({
   k,
@@ -64,18 +106,11 @@ export const KnnControls = ({
             <span>
               {axis === "x" ? picker.xLabel : picker.yLabel} <span className="text-zinc-500">(0 a 100)</span>
             </span>
-            <input
-              type="number"
-              min={0}
-              max={100}
-              step={1}
-              inputMode="numeric"
-              className={fieldClass}
-              value={picker.point ? picker.point[axis] : ""}
-              onChange={(e) => {
-                if (e.target.value === "") return;
+            <CoordinateInput
+              value={picker.point ? picker.point[axis] : null}
+              onCommit={(value) => {
                 const base = picker.point ?? { x: 50, y: 50 };
-                picker.onPick({ ...base, [axis]: clamp(Number(e.target.value)) });
+                picker.onPick({ ...base, [axis]: value });
               }}
             />
           </label>
