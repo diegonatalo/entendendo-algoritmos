@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Inter, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
+import { SkipLink } from "@/components/skip-link";
 import { openGraphBase } from "@/lib/metadata";
 import { LANDING_OG_SLUG, ogImagePath } from "@/lib/og";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
@@ -53,12 +54,7 @@ export default function RootLayout({
         <Script id="tema-inicial" strategy="beforeInteractive">
           {themeScript(THEME_KEY)}
         </Script>
-        <a
-          href="#conteudo"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-full focus:bg-emerald-400 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-emerald-950"
-        >
-          Pular para o conteúdo
-        </a>
+        <SkipLink className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-full focus:bg-emerald-400 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-emerald-950" />
         {children}
       </body>
     </html>
