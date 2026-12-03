@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { describe, expect, it, vi } from "vitest";
+import { metadata as chaptersPageMetadata } from "@/app/app/page";
 import { metadata as rootMetadata } from "@/app/layout";
-import { chapters } from "@/lib/chapters";
+import { CHAPTERS_PAGE, chapters } from "@/lib/chapters";
 import { pageMetadata } from "@/lib/metadata";
-import { ogImagePath, ogSlugs } from "@/lib/og";
+import { CHAPTERS_OG_SLUG, LANDING_OG_SLUG, ogImagePath, ogSlugs } from "@/lib/og";
+import { SITE_NAME } from "@/lib/site";
 
 // o layout carrega as fontes do Google, que só existem no build do Next
 vi.mock("next/font/google", () => {
@@ -32,11 +34,34 @@ describe("imagens de compartilhamento", () => {
     for (const image of images) expect(generated.has(image), image).toBe(true);
   });
 
+  it("a lista de capítulos (/app) aponta para uma imagem gerada, diferente da landing", () => {
+    const images = imagesOf(chaptersPageMetadata);
+    expect(images).toHaveLength(2);
+    for (const image of images) {
+      expect(generated.has(image), image).toBe(true);
+      expect(image).toBe(ogImagePath(CHAPTERS_OG_SLUG));
+      expect(image).not.toBe(ogImagePath(LANDING_OG_SLUG));
+    }
+  });
+
   it("cada página aponta para uma imagem gerada", () => {
     for (const { href } of chapters) {
       const images = imagesOf(pageMetadata(href));
       expect(images, href).toHaveLength(2);
       for (const image of images) expect(generated.has(image), `${href}: ${image}`).toBe(true);
     }
+  });
+});
+
+describe("metadata da lista de capítulos (/app)", () => {
+  it("tem título, descrição, canonical e og:url próprios, sem herdar os da landing", () => {
+    expect(chaptersPageMetadata.title).toBe(CHAPTERS_PAGE.title);
+    expect(chaptersPageMetadata.description).toBe(CHAPTERS_PAGE.description);
+    expect(chaptersPageMetadata.alternates?.canonical).toBe("/app");
+    expect(chaptersPageMetadata.openGraph?.url).toBe("/app");
+    expect(chaptersPageMetadata.openGraph?.title).toBe(`${CHAPTERS_PAGE.title} · ${SITE_NAME}`);
+    expect(chaptersPageMetadata.openGraph?.description).toBe(CHAPTERS_PAGE.description);
+    expect(chaptersPageMetadata.twitter?.title).toBe(`${CHAPTERS_PAGE.title} · ${SITE_NAME}`);
+    expect(chaptersPageMetadata.description).not.toBe(rootMetadata.description);
   });
 });

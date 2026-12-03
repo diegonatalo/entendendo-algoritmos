@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { ChaptersScreen } from "@/components/chapters-screen";
+import { chaptersMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = { title: "Capítulos", alternates: { canonical: "/app" } };
+export const metadata: Metadata = chaptersMetadata();
 
 export default function Page() {
   return <ChaptersScreen />;

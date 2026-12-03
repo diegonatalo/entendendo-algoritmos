@@ -5,6 +5,15 @@ export type Chapter = {
   description: string;
 };
 
+/** Textos da lista de capítulos (`/app`): título da aba, `<h1>`, descrição e cartão de compartilhamento. */
+export const CHAPTERS_PAGE = {
+  title: "Capítulos",
+  headingStart: "Escolha um algoritmo e ",
+  headingMarked: "mexa nele",
+  headingEnd: ".",
+  description: "Visualizações interativas, passo a passo, na ordem dos capítulos do livro.",
+};
+
 // um capítulo pode ter mais de uma página; as páginas ficam agrupadas pelo número
 export const chapters: Chapter[] = [
   {
