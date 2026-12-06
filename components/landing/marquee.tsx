@@ -35,7 +35,7 @@ export const Marquee = ({ titles }: Props) => {
           {[...titles, ...titles].map((title, i) => (
             <span key={i} className="inline-flex items-center gap-10 whitespace-nowrap font-mono text-sm text-zinc-500">
               {title}
-              <span className="h-1.5 w-1.5 rounded-sm bg-emerald-400" />
+              <span className="h-1.5 w-1.5 rounded-sm bg-primary-400" />
             </span>
           ))}
         </div>
@@ -45,7 +45,7 @@ export const Marquee = ({ titles }: Props) => {
           type="button"
           onClick={() => setPaused(!paused)}
           aria-label={paused ? "Continuar a faixa de capítulos" : "Pausar a faixa de capítulos"}
-          className="absolute right-2 top-1/2 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-zinc-700 bg-zinc-950 text-zinc-400 hover:border-zinc-500 hover:text-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400"
+          className="absolute right-2 top-1/2 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-zinc-700 bg-zinc-950 text-zinc-400 hover:border-zinc-500 hover:text-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
         >
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
             {paused ? (

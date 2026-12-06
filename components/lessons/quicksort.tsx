@@ -74,12 +74,12 @@ export const Quicksort = ({ explanation }: LessonProps) => {
             </option>
           </select>
         </label>
-        {error && <p className="text-sm text-red-400">{error}</p>}
+        {error && <p className="text-sm text-danger-ink-400">{error}</p>}
         <div className="flex gap-3">
           <button
             type="button"
             onClick={() => setText(randomNumbers(12))}
-            className="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full border border-zinc-700 px-5 text-zinc-300 transition-colors hover:border-zinc-500 hover:text-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400"
+            className="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full border border-zinc-700 px-5 text-zinc-300 transition-colors hover:border-zinc-500 hover:text-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
           >
             Gerar aleatório
           </button>
@@ -98,7 +98,7 @@ export const Quicksort = ({ explanation }: LessonProps) => {
             <Stat
               label="Comparações"
               value={String(result.comparisons)}
-              tone="text-amber-400"
+              tone="text-step-ink-400"
             />
             <Stat
               label="Profundidade"
@@ -113,9 +113,9 @@ export const Quicksort = ({ explanation }: LessonProps) => {
           </div>
 
           <div className="flex flex-wrap gap-4 text-xs text-zinc-400">
-            <Legend color="bg-amber-500" text="Pivô" />
-            <Legend color="bg-sky-500/30" text="Menores ou iguais (esquerda)" />
-            <Legend color="bg-violet-500/30" text="Maiores (direita)" />
+            <Legend color="bg-step-500" text="Pivô" />
+            <Legend color="bg-info-500/30" text="Menores ou iguais (esquerda)" />
+            <Legend color="bg-pointer-500/30" text="Maiores (direita)" />
             <Legend color="bg-zinc-800" text="Caso base" />
           </div>
 
@@ -125,13 +125,13 @@ export const Quicksort = ({ explanation }: LessonProps) => {
             </div>
           </div>
 
-          <div className="flex flex-col gap-3 rounded-2xl bg-emerald-400/10 p-4">
+          <div className="flex flex-col gap-3 rounded-2xl bg-primary-400/10 p-4">
             <div className="text-sm text-zinc-300">Resultado final</div>
             <div className="flex flex-wrap gap-1.5">
               {result.isSorted.map((n, i) => (
                 <div
                   key={i}
-                  className={`${cell} bg-emerald-500 font-semibold text-emerald-950`}
+                  className={`${cell} bg-primary-500 font-semibold text-primary-950`}
                 >
                   {n}
                 </div>
@@ -158,9 +158,9 @@ const Tree = ({
   const leaf = node.pivot === undefined;
   const sideColor =
     side === "smaller"
-      ? "border-sky-500/40 bg-sky-500/10"
+      ? "border-info-500/40 bg-info-500/10"
       : side === "larger"
-        ? "border-violet-500/40 bg-violet-500/10"
+        ? "border-pointer-500/40 bg-pointer-500/10"
         : "border-zinc-700 bg-zinc-900";
 
   return (
@@ -174,7 +174,7 @@ const Tree = ({
               key={i}
               className={`${cell} ${
                 i === node.pivotIndex
-                  ? "bg-amber-500 font-semibold text-amber-950"
+                  ? "bg-step-500 font-semibold text-step-950"
                   : "bg-zinc-800 text-zinc-300"
               }`}
             >

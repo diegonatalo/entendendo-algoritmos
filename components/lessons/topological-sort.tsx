@@ -58,10 +58,10 @@ export const TopologicalSort = ({ explanation }: LessonProps) => {
 
   function nodeStyle(name: string) {
     if (!executed) return "fill-zinc-800 stroke-zinc-600";
-    if (final && result.stuck.includes(name)) return "fill-red-950 stroke-red-500";
-    if (step.current === name) return "fill-amber-500 stroke-amber-300";
-    if (step.order.includes(name)) return "fill-sky-900 stroke-sky-500";
-    if (step.queue.includes(name)) return "fill-violet-950 stroke-violet-400";
+    if (final && result.stuck.includes(name)) return "fill-danger-surface stroke-danger-500";
+    if (step.current === name) return "fill-step-500 stroke-step-line-300";
+    if (step.order.includes(name)) return "fill-info-surface stroke-info-500";
+    if (step.queue.includes(name)) return "fill-pointer-surface stroke-pointer-line-400";
     return "fill-zinc-800 stroke-zinc-600";
   }
 
@@ -87,7 +87,7 @@ export const TopologicalSort = ({ explanation }: LessonProps) => {
               setExecuted(false);
               setCurrentStep(0);
             }}
-            className="mt-0.5 h-5 w-5 shrink-0 accent-emerald-400"
+            className="mt-0.5 h-5 w-5 shrink-0 accent-primary-400"
           />
           <span>
             Criar dependência circular: &quot;vestir&quot; passa a ser pré-requisito de
@@ -111,12 +111,12 @@ export const TopologicalSort = ({ explanation }: LessonProps) => {
             <Stat
               label="Resultado"
               value={final ? (result.hasCycle ? "Impossível" : "Ordem válida") : "Em andamento"}
-              tone={final && result.hasCycle ? "text-red-400" : "text-emerald-400"}
+              tone={final && result.hasCycle ? "text-danger-ink-400" : "text-primary-ink-400"}
             />
             <Stat
               label="Tarefas na ordem"
               value={`${step.order.length} / ${names.length}`}
-              tone="text-amber-400"
+              tone="text-step-ink-400"
             />
             <Stat
               label="Passo"
@@ -127,17 +127,17 @@ export const TopologicalSort = ({ explanation }: LessonProps) => {
         )}
 
         <div className="flex flex-wrap gap-4 text-xs text-zinc-400">
-          <Legend color="bg-amber-500" text="Tarefa feita agora" />
-          <Legend color="bg-sky-900 ring-1 ring-sky-500" text="Já na ordem" />
-          <Legend color="bg-violet-950 ring-1 ring-violet-400" text="Livre (na fila)" />
-          <Legend color="bg-red-950 ring-1 ring-red-500" text="Presa em ciclo" />
+          <Legend color="bg-step-500" text="Tarefa feita agora" />
+          <Legend color="bg-info-surface ring-1 ring-info-500" text="Já na ordem" />
+          <Legend color="bg-pointer-surface ring-1 ring-pointer-400" text="Livre (na fila)" />
+          <Legend color="bg-danger-surface ring-1 ring-danger-500" text="Presa em ciclo" />
         </div>
 
         <div className="flex flex-col gap-4 rounded-2xl border border-zinc-800 bg-zinc-950/60 p-4">
           {executed && (
             <div className="flex flex-wrap items-center justify-between gap-3">
               <StepDescription
-                className={`text-sm font-medium ${final && result.hasCycle ? "text-red-400" : "text-amber-400"}`}
+                className={`text-sm font-medium ${final && result.hasCycle ? "text-danger-ink-400" : "text-step-ink-400"}`}
               >
                 {step.description}
               </StepDescription>
@@ -203,7 +203,7 @@ export const TopologicalSort = ({ explanation }: LessonProps) => {
                   textAnchor="middle"
                   dominantBaseline="central"
                   fontSize={11}
-                  className={step.current === name && executed ? "fill-amber-950" : "fill-zinc-100"}
+                  className={step.current === name && executed ? "fill-step-950" : "fill-zinc-100"}
                 >
                   {name}
                 </text>

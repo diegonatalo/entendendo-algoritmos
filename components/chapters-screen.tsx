@@ -15,7 +15,7 @@ export const ChaptersScreen = () => {
   return (
     <main id="conteudo" className="mx-auto flex w-full max-w-6xl flex-col px-5 py-10 sm:px-12 sm:py-14">
       <section className="fade-up flex flex-col gap-5">
-        <p className="font-mono text-[13px] uppercase tracking-[0.08em] text-emerald-400">
+        <p className="font-mono text-[13px] uppercase tracking-[0.08em] text-primary-ink-400">
           {chapters.length} visualizações · {groups.length} capítulos
         </p>
         <h1 className="max-w-3xl text-5xl font-extrabold leading-[0.95] tracking-tighter text-balance sm:text-7xl">
@@ -30,10 +30,10 @@ export const ChaptersScreen = () => {
 
       <Link
         href={first.href}
-        className="fade-up group mt-10 grid items-center gap-8 rounded-[28px] border border-zinc-800 bg-zinc-900 p-6 transition-colors hover:border-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400 sm:p-8 md:grid-cols-[1fr_1.1fr]"
+        className="fade-up group mt-10 grid items-center gap-8 rounded-[28px] border border-zinc-800 bg-zinc-900 p-6 transition-colors hover:border-primary-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus sm:p-8 md:grid-cols-[1fr_1.1fr]"
       >
         <div className="flex flex-col gap-3">
-          <span className="font-mono text-xs uppercase tracking-[0.08em] text-emerald-400">
+          <span className="font-mono text-xs uppercase tracking-[0.08em] text-primary-ink-400">
             Comece por aqui · {pageCode(first)}
           </span>
           <span className="font-display text-4xl font-bold leading-none tracking-tight">{first.title}</span>
@@ -51,7 +51,7 @@ export const ChaptersScreen = () => {
                   "rounded-lg border py-3 text-center",
                   i < PREVIEW_START && "border-zinc-800 text-zinc-500 line-through opacity-35",
                   i >= PREVIEW_START && i !== PREVIEW_MIDDLE && "border-zinc-700 bg-zinc-800",
-                  i === PREVIEW_MIDDLE && "-translate-y-1 border-emerald-400 bg-emerald-400 font-bold text-emerald-950",
+                  i === PREVIEW_MIDDLE && "-translate-y-1 border-primary-400 bg-primary-400 font-bold text-primary-950",
                 )}
               >
                 {n}
@@ -88,12 +88,12 @@ export const ChaptersScreen = () => {
                 <Link
                   key={page.href}
                   href={page.href}
-                  className="group flex min-h-40 flex-col gap-2 rounded-[20px] border border-zinc-800 bg-zinc-900 p-5.5 transition hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 hover:border-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400"
+                  className="group flex min-h-40 flex-col gap-2 rounded-[20px] border border-zinc-800 bg-zinc-900 p-5.5 transition hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 hover:border-primary-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                 >
                   <span className="font-mono text-xs text-zinc-500">{pageCode(page)}</span>
                   <h3 className="text-[21px] font-bold leading-tight">{page.title}</h3>
                   <p className="text-sm text-zinc-400">{page.description}</p>
-                  <span className="mt-auto pt-2 text-sm font-semibold text-zinc-500 transition-colors group-hover:text-emerald-400">
+                  <span className="mt-auto pt-2 text-sm font-semibold text-zinc-500 transition-colors group-hover:text-primary-ink-400">
                     Abrir →
                   </span>
                 </Link>

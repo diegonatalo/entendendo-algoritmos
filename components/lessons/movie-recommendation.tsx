@@ -75,12 +75,12 @@ export const MovieRecommendation = ({ explanation }: LessonProps) => {
                     {f}
                   </th>
                 ))}
-                <th className="px-3 py-3 text-center font-medium text-emerald-400">{NEW_MOVIE}</th>
+                <th className="px-3 py-3 text-center font-medium text-primary-ink-400">{NEW_MOVIE}</th>
               </tr>
             </thead>
             <tbody className="font-mono">
-              <tr className="border-t border-zinc-800 bg-emerald-500/5">
-                <td className="px-4 py-3 font-sans font-medium text-emerald-300">Você</td>
+              <tr className="border-t border-zinc-800 bg-primary-500/5">
+                <td className="px-4 py-3 font-sans font-medium text-primary-ink-300">Você</td>
                 {VOCE.map((n, i) => (
                   <td key={i} className="px-3 py-3 text-center text-zinc-100">{n}</td>
                 ))}
@@ -92,7 +92,7 @@ export const MovieRecommendation = ({ explanation }: LessonProps) => {
                   {u.ratings.map((n, i) => (
                     <td key={i} className="px-3 py-3 text-center text-zinc-300">{n}</td>
                   ))}
-                  <td className="px-3 py-3 text-center text-emerald-400">{u.newRating}</td>
+                  <td className="px-3 py-3 text-center text-primary-ink-400">{u.newRating}</td>
                 </tr>
               ))}
             </tbody>
@@ -113,7 +113,7 @@ export const MovieRecommendation = ({ explanation }: LessonProps) => {
                 onClick={() => setMethod(m)}
                 className={`cursor-pointer rounded-xl border px-4 py-2 text-sm transition-colors ${
                   m === method
-                    ? "border-emerald-500/60 bg-emerald-500/10 text-emerald-300"
+                    ? "border-primary-500/60 bg-primary-500/10 text-primary-ink-300"
                     : "border-zinc-700 text-zinc-300 hover:border-zinc-500"
                 }`}
               >
@@ -125,7 +125,7 @@ export const MovieRecommendation = ({ explanation }: LessonProps) => {
           <label className="flex flex-col gap-1.5 text-sm text-zinc-300">
             <span className="flex items-center justify-between">
               Número de vizinhos (k)
-              <span className="font-display text-2xl font-bold tracking-tight text-emerald-400">{k}</span>
+              <span className="font-display text-2xl font-bold tracking-tight text-primary-ink-400">{k}</span>
             </span>
             <input
               type="range"
@@ -133,7 +133,7 @@ export const MovieRecommendation = ({ explanation }: LessonProps) => {
               max={OTHERS.length}
               value={k}
               onChange={(e) => setK(Number(e.target.value))}
-              className="w-full accent-emerald-400"
+              className="w-full accent-primary-400"
             />
           </label>
         </div>
@@ -149,7 +149,7 @@ export const MovieRecommendation = ({ explanation }: LessonProps) => {
                 <li
                   key={v.user.name}
                   className={`flex items-center gap-3 rounded-lg px-3 py-1.5 ${
-                    chosenOne ? "bg-emerald-500/10 text-zinc-100" : "bg-zinc-900 text-zinc-500"
+                    chosenOne ? "bg-primary-500/10 text-zinc-100" : "bg-zinc-900 text-zinc-500"
                   }`}
                 >
                   <span className="w-5 font-mono text-xs">{i + 1}.</span>
@@ -168,7 +168,7 @@ export const MovieRecommendation = ({ explanation }: LessonProps) => {
           <div className="text-sm text-zinc-400">
             Nota prevista para <span className="text-zinc-200">{NEW_MOVIE}</span>:
           </div>
-          <div className="mt-1 text-3xl font-semibold text-emerald-400">
+          <div className="mt-1 text-3xl font-semibold text-primary-ink-400">
             {num(result.prediction)}
           </div>
           <div className="mt-1 font-mono text-xs text-zinc-500">
@@ -190,7 +190,7 @@ export const MovieRecommendation = ({ explanation }: LessonProps) => {
                 <tr key={p.method} className="border-t border-zinc-800">
                   <td className="px-4 py-3 text-zinc-300">{METHODS[p.method].title}</td>
                   <td className="px-4 py-3 text-zinc-400">{p.neighbors.join(", ")}</td>
-                  <td className="px-4 py-3 text-right font-mono text-emerald-400">{num(p.prediction)}</td>
+                  <td className="px-4 py-3 text-right font-mono text-primary-ink-400">{num(p.prediction)}</td>
                 </tr>
               ))}
             </tbody>

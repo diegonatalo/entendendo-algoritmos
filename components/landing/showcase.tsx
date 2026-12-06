@@ -5,8 +5,8 @@ import { cn } from "@/lib/cn";
 
 // os preenchimentos usam o hex do esmeralda direto: as classes fill-emerald-* escurecem no
 // tema claro (para texto), e aqui são formas com texto escuro por cima
-const HL_FILL = "fill-[#34d399]";
-const HL_STROKE = "stroke-[#34d399]";
+const HL_FILL = "fill-brand";
+const HL_STROKE = "stroke-brand";
 
 const page = (href: string) => {
   const found = chapters.find((c) => c.href === href);
@@ -20,7 +20,7 @@ const Tile = ({ href, text, wide, children }: { href: string; text: string; wide
     <Link
       href={href}
       className={cn(
-        "group flex min-w-0 flex-col gap-4 rounded-3xl border border-zinc-800 bg-zinc-900 p-6 transition hover:-translate-y-1 motion-reduce:hover:translate-y-0 hover:border-zinc-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400 sm:p-7",
+        "group flex min-w-0 flex-col gap-4 rounded-3xl border border-zinc-800 bg-zinc-900 p-6 transition hover:-translate-y-1 motion-reduce:hover:translate-y-0 hover:border-zinc-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus sm:p-7",
         wide && "md:col-span-2",
       )}
     >
@@ -41,8 +41,8 @@ const Cell = ({ children, tone = "base" }: { children: ReactNode; tone?: "base" 
     className={cn(
       "rounded-lg py-2.5",
       tone === "base" && "bg-zinc-800",
-      tone === "hl" && "bg-[#34d399] font-bold text-emerald-950",
-      tone === "vi" && "bg-violet-400/15 font-semibold text-violet-400 outline-[1.5px] outline-violet-400 outline",
+      tone === "hl" && "bg-brand font-bold text-primary-950",
+      tone === "vi" && "bg-pointer-400/15 font-semibold text-pointer-ink-400 outline-[1.5px] outline-focus outline",
     )}
   >
     {children}
@@ -54,9 +54,9 @@ const Chip = ({ children, tone = "base" }: { children: ReactNode; tone?: "base" 
     className={cn(
       "rounded-lg px-2.5 py-1.5",
       tone === "base" && "bg-zinc-800",
-      tone === "hl" && "bg-[#34d399] text-emerald-950",
-      tone === "vi" && "bg-violet-400/15 text-violet-400",
-      tone === "pivot" && "border-[1.5px] border-emerald-400 font-bold text-emerald-400",
+      tone === "hl" && "bg-brand text-primary-950",
+      tone === "vi" && "bg-pointer-400/15 text-pointer-ink-400",
+      tone === "pivot" && "border-[1.5px] border-primary-400 font-bold text-primary-ink-400",
     )}
   >
     {children}
@@ -84,7 +84,7 @@ const Dijkstra = () => (
       ].map((edge) => (
         <g key={`${edge.x}-${edge.y}`}>
           <rect x={edge.x - 14} y={edge.y - 11} width="28" height="22" rx="6" className={edge.hl ? HL_FILL : "fill-zinc-900 stroke-zinc-700"} />
-          <text x={edge.x} y={edge.y + 5} className={edge.hl ? "fill-emerald-950" : "fill-zinc-400"}>
+          <text x={edge.x} y={edge.y + 5} className={edge.hl ? "fill-primary-950" : "fill-zinc-400"}>
             {edge.w}
           </text>
         </g>
@@ -104,11 +104,11 @@ const Dijkstra = () => (
         </g>
       ))}
       <circle cx="496" cy="120" r="30" className={HL_FILL} />
-      <text x="496" y="124" className="fill-emerald-950">
+      <text x="496" y="124" className="fill-primary-950">
         Fim
       </text>
     </g>
-    <g className="fill-violet-400 font-mono text-xs font-semibold">
+    <g className="fill-pointer-ink-400 font-mono text-xs font-semibold">
       <text x="64" y="172" textAnchor="middle">custo 0</text>
       <text x="336" y="40">custo 5</text>
       <text x="336" y="214">custo 2</text>
@@ -145,8 +145,8 @@ const Knapsack = () => (
 
 const Knn = () => (
   <svg viewBox="0 0 300 200" className="w-full" role="img" aria-label="Gráfico de pontos: o ponto novo é ligado aos três vizinhos mais próximos">
-    <circle cx="150" cy="104" r="56" className="fill-emerald-400/10 stroke-emerald-400" strokeWidth="1.5" strokeDasharray="5 5" />
-    <g className="stroke-emerald-400" strokeWidth="1.5">
+    <circle cx="150" cy="104" r="56" className="fill-primary-400/10 stroke-primary-line-400" strokeWidth="1.5" strokeDasharray="5 5" />
+    <g className="stroke-primary-line-400" strokeWidth="1.5">
       <path d="M150 104 L118 82" />
       <path d="M150 104 L126 136" />
       <path d="M150 104 L186 118" />
@@ -163,7 +163,7 @@ const Knn = () => (
         <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="8" />
       ))}
     </g>
-    <g className="fill-violet-400">
+    <g className="fill-pointer-ink-400">
       {[
         [186, 118],
         [226, 64],
@@ -197,7 +197,7 @@ const Hash = () => (
         ) : (
           bucket.items.map(([label, tone], j) => (
             <span key={label} className="flex items-center gap-2">
-              {j > 0 && <span className="text-violet-400">→</span>}
+              {j > 0 && <span className="text-pointer-ink-400">→</span>}
               <Chip tone={tone as "base" | "hl" | "vi"}>{label}</Chip>
             </span>
           ))
@@ -248,14 +248,14 @@ const BigO = () => (
       <path d="M30 192 L540 192" className="stroke-zinc-500" />
       <path d="M30 200 C 70 160, 220 150, 540 140" className={HL_STROKE} strokeWidth="5" />
       <path d="M30 200 L540 82" className="stroke-zinc-500" />
-      <path d="M30 200 C 240 170, 420 100, 540 34" className="stroke-violet-400" />
+      <path d="M30 200 C 240 170, 420 100, 540 34" className="stroke-pointer-line-400" />
       <path d="M30 200 C 220 196, 330 140, 400 14" className="stroke-zinc-400" strokeDasharray="2 6" />
     </g>
     <g className="font-mono text-[13px] font-semibold">
       <text x="550" y="196" className="fill-zinc-500">O(1)</text>
-      <text x="550" y="145" className="fill-emerald-400">O(log n)</text>
+      <text x="550" y="145" className="fill-primary-ink-400">O(log n)</text>
       <text x="550" y="86" className="fill-zinc-500">O(n)</text>
-      <text x="550" y="38" className="fill-violet-400">O(n log n)</text>
+      <text x="550" y="38" className="fill-pointer-ink-400">O(n log n)</text>
       <text x="410" y="18" className="fill-zinc-400">O(n²)</text>
     </g>
   </svg>
@@ -288,7 +288,7 @@ export const Showcase = () => {
       </Tile>
       <Link
         href="/app"
-        className="flex flex-col gap-4 rounded-3xl border border-dashed border-zinc-700 p-6 transition-colors hover:border-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400 sm:p-7"
+        className="flex flex-col gap-4 rounded-3xl border border-dashed border-zinc-700 p-6 transition-colors hover:border-primary-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus sm:p-7"
       >
         <h3 className="m-0 text-2xl font-bold leading-tight">E mais {others.length} visualizações</h3>
         <ul aria-hidden className="m-0 flex list-none flex-wrap gap-2 p-0">
@@ -298,7 +298,7 @@ export const Showcase = () => {
             </li>
           ))}
         </ul>
-        <span className="mt-auto font-semibold text-emerald-400">Ver todos os capítulos →</span>
+        <span className="mt-auto font-semibold text-primary-ink-400">Ver todos os capítulos →</span>
       </Link>
     </div>
   );

@@ -41,20 +41,20 @@ type GraphViewProps = {
 
 const STROKE: Record<EdgeTone, string> = {
   idle: "stroke-zinc-600",
-  path: "stroke-emerald-400",
-  current: "stroke-amber-400",
+  path: "stroke-primary-line-400",
+  current: "stroke-step-line-400",
 };
 
 const ARROW: Record<EdgeTone, string> = {
   idle: "fill-zinc-500",
-  path: "fill-emerald-400",
-  current: "fill-amber-400",
+  path: "fill-primary-ink-400",
+  current: "fill-step-ink-400",
 };
 
 const LABEL: Record<EdgeTone, string> = {
   idle: "fill-zinc-400",
-  path: "fill-emerald-300",
-  current: "fill-amber-300",
+  path: "fill-primary-ink-300",
+  current: "fill-step-ink-300",
 };
 
 const TONES = Object.keys(STROKE) as EdgeTone[];

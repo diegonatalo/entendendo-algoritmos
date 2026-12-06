@@ -17,8 +17,8 @@ export const ArrayVisual = ({ arr, middle, target }: ArrayProps) => {
             item !== middle && "border-zinc-700 bg-zinc-900 text-zinc-300",
             item === middle &&
               item === target &&
-              "-translate-y-1 border-emerald-400 bg-emerald-400 font-semibold text-emerald-950 shadow-[0_12px_30px_-12px_rgb(52_211_153/0.7)]",
-            item === middle && item !== target && "border-amber-400 bg-amber-400 font-semibold text-amber-950",
+              "-translate-y-1 border-primary-400 bg-primary-400 font-semibold text-primary-950 shadow-[0_12px_30px_-12px_rgb(52_211_153/0.7)]",
+            item === middle && item !== target && "border-step-400 bg-step-400 font-semibold text-step-950",
           )}
         >
           {item}

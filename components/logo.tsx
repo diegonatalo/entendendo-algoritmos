@@ -5,7 +5,7 @@ import { cn } from "@/lib/cn";
 export const LogoMark = ({ size = 28 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 30 30" aria-hidden className="shrink-0">
     <rect x="1.5" y="9" width="7" height="12" rx="2.5" className="fill-none stroke-zinc-500" strokeWidth="1.6" />
-    <rect x="11.5" y="3" width="7" height="24" rx="2.5" className="fill-emerald-400" />
+    <rect x="11.5" y="3" width="7" height="24" rx="2.5" className="fill-primary-ink-400" />
     <rect x="21.5" y="9" width="7" height="12" rx="2.5" className="fill-none stroke-zinc-500" strokeWidth="1.6" />
   </svg>
 );
@@ -23,7 +23,7 @@ export const Logo = ({ href = "/", size = 28, onClick, className }: LogoProps) =
     href={href}
     onClick={onClick}
     className={cn(
-      "flex shrink-0 items-center gap-3 whitespace-nowrap rounded-lg font-display text-lg font-bold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-400",
+      "flex shrink-0 items-center gap-3 whitespace-nowrap rounded-lg font-display text-lg font-bold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus",
       className,
     )}
   >

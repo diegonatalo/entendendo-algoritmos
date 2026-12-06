@@ -78,12 +78,12 @@ export const BinarySearch = ({ explanation }: LessonProps) => {
             <Stat
               label="Resultado"
               value={found ? "Encontrado" : "Não encontrado"}
-              tone={found ? "text-emerald-400" : "text-red-400"}
+              tone={found ? "text-primary-ink-400" : "text-danger-ink-400"}
             />
             <Stat
               label="Tentativas usadas"
               value={String(result.attempts)}
-              tone="text-amber-400"
+              tone="text-step-ink-400"
             />
             <Stat
               label="Máximo possível"
@@ -93,8 +93,8 @@ export const BinarySearch = ({ explanation }: LessonProps) => {
           </div>
 
           <div className="flex flex-wrap gap-4 text-xs text-zinc-400">
-            <Legend color="bg-amber-500" text="Elemento do meio" />
-            <Legend color="bg-emerald-500" text="Alvo encontrado" />
+            <Legend color="bg-step-500" text="Elemento do meio" />
+            <Legend color="bg-primary-500" text="Alvo encontrado" />
             <Legend color="bg-zinc-800" text="Ainda em jogo" />
           </div>
 
@@ -110,7 +110,7 @@ export const BinarySearch = ({ explanation }: LessonProps) => {
                   </span>
                   <span className="text-zinc-300">
                     Meio ={" "}
-                    <span className="font-mono text-amber-400">
+                    <span className="font-mono text-step-ink-400">
                       {item.middleValue}
                     </span>
                     {item.middleValue === target

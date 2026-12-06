@@ -24,16 +24,16 @@ const POINTS: KnnPoint[] = [
 
 const COLOR: Record<Category, { fill: string; stroke: string; text: string; bar: string }> = {
   laranja: {
-    fill: "fill-amber-500",
-    stroke: "stroke-amber-400",
-    text: "text-amber-400",
-    bar: "bg-amber-500",
+    fill: "fill-step-500",
+    stroke: "stroke-step-line-400",
+    text: "text-step-ink-400",
+    bar: "bg-step-500",
   },
   toranja: {
-    fill: "fill-rose-500",
-    stroke: "stroke-rose-400",
-    text: "text-rose-400",
-    bar: "bg-rose-500",
+    fill: "fill-alert-500",
+    stroke: "stroke-alert-line-400",
+    text: "text-alert-ink-400",
+    bar: "bg-alert-500",
   },
 };
 
@@ -73,10 +73,10 @@ export const Knn = ({ explanation }: LessonProps) => {
 
         <div className="flex flex-wrap gap-4 text-xs text-zinc-400">
           <span className="flex items-center gap-1.5">
-            <span className="h-3 w-3 rounded-full bg-amber-500" /> Laranja
+            <span className="h-3 w-3 rounded-full bg-step-500" /> Laranja
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="h-3 w-3 rounded-full bg-rose-500" /> Toranja
+            <span className="h-3 w-3 rounded-full bg-alert-500" /> Toranja
           </span>
           <span className="flex items-center gap-1.5">
             <span className="h-3 w-3 rounded-full ring-2 ring-zinc-100" /> Fruta

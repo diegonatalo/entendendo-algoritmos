@@ -16,7 +16,7 @@ import { SOURCE_URL } from "@/lib/site";
 
 const WRAP = "mx-auto w-full max-w-6xl px-5 sm:px-10";
 const SECTION = cn(WRAP, "pt-24 sm:pt-32");
-const EYEBROW = "font-mono text-[13px] uppercase tracking-[0.08em] text-emerald-400";
+const EYEBROW = "font-mono text-[13px] uppercase tracking-[0.08em] text-primary-ink-400";
 const H2 = "mt-3.5 text-4xl font-bold leading-none tracking-tight sm:text-6xl";
 
 const SectionTitle = ({ eyebrow, children }: { eyebrow: string; children: ReactNode }) => (
@@ -42,7 +42,7 @@ const Header = () => (
           <InPageLink
             key={href}
             href={href as `#${string}`}
-            className="rounded-full px-3 py-2.5 text-[15px] text-zinc-400 hover:text-zinc-50 focus-visible:outline-2 focus-visible:outline-violet-400"
+            className="rounded-full px-3 py-2.5 text-[15px] text-zinc-400 hover:text-zinc-50 focus-visible:outline-2 focus-visible:outline-focus"
           >
             {label}
           </InPageLink>
@@ -64,7 +64,7 @@ const Hero = () => (
     <div className={cn(WRAP, "grid items-center gap-12 py-12 sm:py-20 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:py-24")}>
       <div className="fade-up">
         <span className="inline-flex flex-wrap items-center gap-2.5 rounded-full border border-zinc-700 bg-zinc-900 py-1.5 pl-1.5 pr-4 font-mono text-xs text-zinc-400 sm:text-[13px]">
-          <b className="rounded-full bg-emerald-400 px-2.5 py-0.5 font-semibold text-emerald-950">{chapterCount()} capítulos</b>
+          <b className="rounded-full bg-primary-400 px-2.5 py-0.5 font-semibold text-primary-950">{chapterCount()} capítulos</b>
           {HERO.kicker}
         </span>
         <h1 className="mt-7 text-5xl font-extrabold leading-[0.95] tracking-tighter text-balance sm:text-7xl xl:text-[80px] xl:leading-[0.93]">
@@ -101,7 +101,7 @@ const Stats = () => (
           )}
         >
           <dt className="text-zinc-400">{stat.label}</dt>
-          <dd className={cn("m-0 font-display text-5xl font-bold leading-none tracking-tighter sm:text-6xl", i === 3 && "text-emerald-400")}>
+          <dd className={cn("m-0 font-display text-5xl font-bold leading-none tracking-tighter sm:text-6xl", i === 3 && "text-primary-ink-400")}>
             {stat.value}
           </dd>
         </div>
@@ -132,7 +132,7 @@ const HowItWorks = () => (
                     className={cn(
                       "rounded-full border px-3 py-1.5",
                       name === "Busca binária"
-                        ? "border-emerald-400 bg-emerald-400 font-semibold text-emerald-950"
+                        ? "border-primary-400 bg-primary-400 font-semibold text-primary-950"
                         : "border-zinc-700 bg-zinc-900 text-zinc-400",
                     )}
                   >
@@ -144,7 +144,7 @@ const HowItWorks = () => (
             {index === 1 && (
               <div className="flex flex-col gap-2.5">
                 <span className="text-[13px] text-zinc-500">Número alvo</span>
-                <span className="flex h-12 items-center rounded-xl border-[1.5px] border-emerald-400 px-3.5 font-mono text-lg ring-4 ring-emerald-400/15">
+                <span className="flex h-12 items-center rounded-xl border-[1.5px] border-primary-400 px-3.5 font-mono text-lg ring-4 ring-primary-400/15">
                   42
                   <span className="ml-1 h-5 w-0.5 animate-blink bg-zinc-50" />
                 </span>
@@ -155,7 +155,7 @@ const HowItWorks = () => (
                 <span className="rounded-full border border-zinc-700 px-3 py-1.5 text-[13px]">←</span>
                 <span className="flex flex-1 gap-1.5">
                   {[true, true, false, false].map((done, i) => (
-                    <span key={i} className={cn("h-1.5 flex-1 rounded-full", done ? "bg-emerald-400" : "bg-zinc-700")} />
+                    <span key={i} className={cn("h-1.5 flex-1 rounded-full", done ? "bg-primary-400" : "bg-zinc-700")} />
                   ))}
                 </span>
                 <span className="rounded-full border border-zinc-700 px-3 py-1.5 text-[13px]">→</span>
@@ -200,7 +200,7 @@ const LevelsSection = () => (
         <ul className="mt-9 list-none p-0">
           {PERKS.map((perk, i) => (
             <li key={perk.title} className="flex gap-4 border-t border-zinc-800 py-4.5">
-              <span className="font-mono text-emerald-400">0{i + 1}</span>
+              <span className="font-mono text-primary-ink-400">0{i + 1}</span>
               <span>
                 <b className="block text-[17px]">{perk.title}</b>
                 <span className="text-[15px] text-zinc-400">{perk.text}</span>
@@ -224,7 +224,7 @@ const TableOfContents = () => (
     <ol className="mt-12 grid list-none gap-x-16 p-0 md:grid-cols-2">
       {chapterGroups().map((group) => (
         <li key={group.number} className="group grid grid-cols-[64px_minmax(0,1fr)] gap-5 border-t border-zinc-800 py-6 sm:grid-cols-[96px_minmax(0,1fr)]">
-          <span aria-hidden className="outline-number font-display text-[40px] font-extrabold leading-[0.9] tracking-tighter transition-colors group-hover:[-webkit-text-stroke-color:var(--color-emerald-400)] sm:text-[56px]">
+          <span aria-hidden className="outline-number font-display text-[40px] font-extrabold leading-[0.9] tracking-tighter transition-colors group-hover:[-webkit-text-stroke-color:var(--color-primary-400)] sm:text-[56px]">
             {String(group.number).padStart(2, "0")}
           </span>
           <div>
@@ -236,11 +236,11 @@ const TableOfContents = () => (
                 <li key={page.href}>
                   <Link
                     href={page.href}
-                    className="group/link flex items-baseline gap-2.5 rounded py-1.5 font-medium hover:text-emerald-400 focus-visible:outline-2 focus-visible:outline-violet-400"
+                    className="group/link flex items-baseline gap-2.5 rounded py-1.5 font-medium hover:text-primary-ink-400 focus-visible:outline-2 focus-visible:outline-focus"
                   >
                     <span>{page.title}</span>
                     <span aria-hidden className="flex-1 translate-y-[-4px] border-b border-dotted border-zinc-700" />
-                    <span aria-hidden className="font-mono text-[13px] text-zinc-500 group-hover/link:text-emerald-400">
+                    <span aria-hidden className="font-mono text-[13px] text-zinc-500 group-hover/link:text-primary-ink-400">
                       {pageCode(page)}
                     </span>
                   </Link>
@@ -265,9 +265,9 @@ const Faq = () => (
       <div>
         {FAQ.map((item, i) => (
           <details key={item.question} open={i === 0} className="group border-t border-zinc-800 py-1.5 last:border-b">
-            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 rounded-lg py-4 text-lg font-semibold focus-visible:outline-2 focus-visible:outline-violet-400 sm:text-xl [&::-webkit-details-marker]:hidden">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 rounded-lg py-4 text-lg font-semibold focus-visible:outline-2 focus-visible:outline-focus sm:text-xl [&::-webkit-details-marker]:hidden">
               {item.question}
-              <span aria-hidden className="font-mono text-2xl text-zinc-500 transition-transform group-open:rotate-45 group-open:text-emerald-400">
+              <span aria-hidden className="font-mono text-2xl text-zinc-500 transition-transform group-open:rotate-45 group-open:text-primary-ink-400">
                 +
               </span>
             </summary>
@@ -281,7 +281,7 @@ const Faq = () => (
 
 const FinalCta = () => (
   <section aria-label="Pare de decorar. Veja acontecer." className={cn(SECTION, "pb-10")}>
-    <div className="relative grid items-end gap-10 overflow-hidden rounded-[28px] bg-[#34d399] px-7 py-12 text-emerald-950 sm:rounded-[36px] sm:px-16 sm:py-22 md:grid-cols-[minmax(0,1fr)_auto]">
+    <div className="relative grid items-end gap-10 overflow-hidden rounded-[28px] bg-brand px-7 py-12 text-primary-950 sm:rounded-[36px] sm:px-16 sm:py-22 md:grid-cols-[minmax(0,1fr)_auto]">
       <div className="relative">
         <p className="mb-5 font-mono text-sm uppercase tracking-[0.06em] opacity-70">{chapters.length} visualizações</p>
         <h2 className="m-0 text-5xl font-extrabold leading-[0.9] tracking-tighter sm:text-[88px]">
@@ -292,14 +292,14 @@ const FinalCta = () => (
       </div>
       <Link
         href="/app"
-        className="relative inline-flex min-h-15 items-center justify-center gap-2 rounded-full bg-[#0c0c10] px-8 text-[17px] font-semibold text-[#34d399] transition hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0c0c10]"
+        className="relative inline-flex min-h-15 items-center justify-center gap-2 rounded-full bg-ink px-8 text-[17px] font-semibold text-brand transition hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
       >
         Abrir o app <span aria-hidden>→</span>
       </Link>
       <svg aria-hidden width="320" height="320" viewBox="0 0 30 30" className="pointer-events-none absolute -right-16 -top-24 opacity-15">
-        <rect x="1.5" y="9" width="7" height="12" rx="2.5" className="fill-none stroke-emerald-950" strokeWidth="0.8" />
-        <rect x="11.5" y="3" width="7" height="24" rx="2.5" className="fill-emerald-950" />
-        <rect x="21.5" y="9" width="7" height="12" rx="2.5" className="fill-none stroke-emerald-950" strokeWidth="0.8" />
+        <rect x="1.5" y="9" width="7" height="12" rx="2.5" className="fill-none stroke-primary-950" strokeWidth="0.8" />
+        <rect x="11.5" y="3" width="7" height="24" rx="2.5" className="fill-primary-950" />
+        <rect x="21.5" y="9" width="7" height="12" rx="2.5" className="fill-none stroke-primary-950" strokeWidth="0.8" />
       </svg>
     </div>
   </section>

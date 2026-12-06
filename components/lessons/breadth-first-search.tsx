@@ -36,10 +36,10 @@ const names = Object.keys(GRAPH);
 
 const colorOfType = {
   start: "text-zinc-300",
-  visit: "text-amber-400",
+  visit: "text-step-ink-400",
   ignores: "text-zinc-500",
-  didFind: "text-emerald-400",
-  end: "text-red-400",
+  didFind: "text-primary-ink-400",
+  end: "text-danger-ink-400",
 };
 
 export const BreadthFirstSearch = ({ explanation }: LessonProps) => {
@@ -57,17 +57,17 @@ export const BreadthFirstSearch = ({ explanation }: LessonProps) => {
     step?.type === "didFind" && isPathEdge(result?.path, from, to);
 
   function nodeStyle(name: string) {
-    if (onPath(name)) return "fill-emerald-500 stroke-emerald-300";
-    if (step && step.current === name) return "fill-amber-500 stroke-amber-300";
-    if (step?.visitedSet.includes(name)) return "fill-sky-900 stroke-sky-500";
+    if (onPath(name)) return "fill-primary-500 stroke-primary-line-300";
+    if (step && step.current === name) return "fill-step-500 stroke-step-line-300";
+    if (step?.visitedSet.includes(name)) return "fill-info-surface stroke-info-500";
     if (step?.queue.includes(name))
-      return "fill-violet-950 stroke-violet-400";
+      return "fill-pointer-surface stroke-pointer-line-400";
     return "fill-zinc-800 stroke-zinc-600";
   }
 
   function nodeText(name: string) {
-    if (onPath(name)) return "fill-emerald-950";
-    if (step && step.current === name) return "fill-amber-950";
+    if (onPath(name)) return "fill-primary-950";
+    if (step && step.current === name) return "fill-step-950";
     return "fill-zinc-100";
   }
 
@@ -133,13 +133,13 @@ export const BreadthFirstSearch = ({ explanation }: LessonProps) => {
                   ? result.path.join(" → ")
                   : "Não existe"
               }
-              tone={result.path ? "text-emerald-400" : "text-red-400"}
+              tone={result.path ? "text-primary-ink-400" : "text-danger-ink-400"}
               small
             />
             <Stat
               label="Arestas no caminho"
               value={result.path ? String(result.path.length - 1) : "—"}
-              tone="text-amber-400"
+              tone="text-step-ink-400"
             />
             <Stat
               label="Passo"
@@ -149,10 +149,10 @@ export const BreadthFirstSearch = ({ explanation }: LessonProps) => {
           </div>
 
           <div className="flex flex-wrap gap-4 text-xs text-zinc-400">
-            <Legend color="bg-amber-500" text="Sendo verificado" />
-            <Legend color="bg-sky-900 ring-1 ring-sky-500" text="Já verificado" />
-            <Legend color="bg-violet-950 ring-1 ring-violet-400" text="Na fila" />
-            <Legend color="bg-emerald-500" text="Caminho" />
+            <Legend color="bg-step-500" text="Sendo verificado" />
+            <Legend color="bg-info-surface ring-1 ring-info-500" text="Já verificado" />
+            <Legend color="bg-pointer-surface ring-1 ring-pointer-400" text="Na fila" />
+            <Legend color="bg-primary-500" text="Caminho" />
           </div>
 
           <div className="flex flex-col gap-4 rounded-2xl border border-zinc-800 bg-zinc-950/60 p-4">

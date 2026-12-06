@@ -45,8 +45,8 @@ const EXAMPLES: Example[] = [
 
 const colorOfType = {
   start: "text-zinc-300",
-  choose: "text-amber-400",
-  end: "text-emerald-400",
+  choose: "text-step-ink-400",
+  end: "text-primary-ink-400",
 };
 
 const chip = "rounded-md px-2 py-1 font-mono text-xs";
@@ -87,7 +87,7 @@ export const GreedyAlgorithm = ({ explanation }: LessonProps) => {
               }}
               className={`cursor-pointer rounded-xl border px-4 py-2 text-sm transition-colors ${
                 i === index
-                  ? "border-emerald-500/60 bg-emerald-500/10 text-emerald-300"
+                  ? "border-primary-500/60 bg-primary-500/10 text-primary-ink-300"
                   : "border-zinc-700 text-zinc-300 hover:border-zinc-500"
               }`}
             >
@@ -125,12 +125,12 @@ export const GreedyAlgorithm = ({ explanation }: LessonProps) => {
             <Stat
               label="Conjuntos usados (guloso)"
               value={String(greedy)}
-              tone="text-amber-400"
+              tone="text-step-ink-400"
             />
             <Stat
               label="Mínimo possível"
               value={String(minimum)}
-              tone="text-emerald-400"
+              tone="text-primary-ink-400"
             />
             <Stat
               label="Passo"
@@ -140,9 +140,9 @@ export const GreedyAlgorithm = ({ explanation }: LessonProps) => {
           </div>
 
           <div className="flex flex-wrap gap-4 text-xs text-zinc-400">
-            <Legend color="bg-amber-500" text="Conjunto escolhido agora" />
-            <Legend color="bg-emerald-500/30" text="Já coberto" />
-            <Legend color="bg-red-500/20" text="Ainda falta cobrir" />
+            <Legend color="bg-step-500" text="Conjunto escolhido agora" />
+            <Legend color="bg-primary-500/30" text="Já coberto" />
+            <Legend color="bg-danger-500/20" text="Ainda falta cobrir" />
           </div>
 
           <div className="flex flex-col gap-4 rounded-2xl border border-zinc-800 bg-zinc-950/60 p-4">
@@ -165,8 +165,8 @@ export const GreedyAlgorithm = ({ explanation }: LessonProps) => {
                       key={item}
                       className={`${chip} ${
                         covered
-                          ? "bg-emerald-500/30 text-emerald-200"
-                          : "bg-red-500/20 text-red-300"
+                          ? "bg-primary-500/30 text-primary-ink-200"
+                          : "bg-danger-500/20 text-danger-ink-300"
                       }`}
                     >
                       {item}
@@ -185,14 +185,14 @@ export const GreedyAlgorithm = ({ explanation }: LessonProps) => {
                     key={name}
                     className={`flex flex-wrap items-center gap-3 rounded-xl border p-2.5 transition-colors ${
                       chosen
-                        ? "border-amber-500/60 bg-amber-500/10"
+                        ? "border-step-500/60 bg-step-500/10"
                         : used
-                          ? "border-emerald-500/30 bg-emerald-500/5"
+                          ? "border-primary-500/30 bg-primary-500/5"
                           : "border-zinc-800 bg-zinc-900/40"
                     }`}
                   >
                     <span
-                      className={`w-16 shrink-0 font-mono text-sm ${chosen ? "font-semibold text-amber-300" : "text-zinc-300"}`}
+                      className={`w-16 shrink-0 font-mono text-sm ${chosen ? "font-semibold text-step-ink-300" : "text-zinc-300"}`}
                     >
                       {name}
                     </span>
@@ -204,7 +204,7 @@ export const GreedyAlgorithm = ({ explanation }: LessonProps) => {
                             chosen && !step.coveredItems.includes(item)
                               ? "bg-zinc-800 text-zinc-300"
                               : chosen
-                                ? "bg-amber-500 font-semibold text-amber-950"
+                                ? "bg-step-500 font-semibold text-step-950"
                                 : step.coveredItems.includes(item)
                                   ? "bg-zinc-800 text-zinc-500"
                                   : "bg-zinc-800 text-zinc-300"
@@ -228,8 +228,8 @@ export const GreedyAlgorithm = ({ explanation }: LessonProps) => {
           <div
             className={`flex flex-col gap-2 rounded-2xl border p-4 text-sm ${
               greedy === minimum
-                ? "border-emerald-500/30 bg-emerald-500/5 text-zinc-300"
-                : "border-amber-500/40 bg-amber-500/10 text-zinc-200"
+                ? "border-primary-500/30 bg-primary-500/5 text-zinc-300"
+                : "border-step-500/40 bg-step-500/10 text-zinc-200"
             }`}
           >
             <div className="font-medium">

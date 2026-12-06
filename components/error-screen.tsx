@@ -33,7 +33,7 @@ export const ErrorScreen = ({ error, retry }: ErrorScreenProps) => {
               key={frame}
               className={
                 i === 0
-                  ? "rounded-xl border-[1.5px] border-rose-400 bg-rose-400/10 px-4 py-3 font-semibold text-rose-400"
+                  ? "rounded-xl border-[1.5px] border-alert-400 bg-alert-400/10 px-4 py-3 font-semibold text-alert-ink-400"
                   : "rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3 text-zinc-500"
               }
             >
@@ -41,7 +41,7 @@ export const ErrorScreen = ({ error, retry }: ErrorScreenProps) => {
             </li>
           ))}
         </ol>
-        <p className="font-mono text-sm text-rose-400">erro · algo saiu do esperado</p>
+        <p className="font-mono text-sm text-alert-ink-400">erro · algo saiu do esperado</p>
         <h1 className="text-5xl font-extrabold leading-[0.95] tracking-tighter text-balance sm:text-7xl">
           A página parou <span className="marker">no meio do passo</span>.
         </h1>

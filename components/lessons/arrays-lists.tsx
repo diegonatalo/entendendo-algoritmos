@@ -15,7 +15,7 @@ type Last = {
 };
 
 const button =
-  "cursor-pointer rounded-xl border border-zinc-700 px-4 py-2.5 text-sm text-zinc-200 transition-colors hover:border-emerald-500/60 hover:text-emerald-300";
+  "cursor-pointer rounded-xl border border-zinc-700 px-4 py-2.5 text-sm text-zinc-200 transition-colors hover:border-primary-500/60 hover:text-primary-ink-300";
 
 export const ArraysLists = ({ explanation }: LessonProps) => {
   const [values, setValues] = useState<number[]>([10, 20, 30, 40, 50]);
@@ -90,9 +90,9 @@ export const ArraysLists = ({ explanation }: LessonProps) => {
     m: { traversed: Set<number>; changed: Set<number> },
   ) =>
     m.changed.has(i)
-      ? "bg-amber-500 font-semibold text-amber-950"
+      ? "bg-step-500 font-semibold text-step-950"
       : m.traversed.has(i)
-        ? "bg-sky-900 text-sky-100 ring-1 ring-sky-500"
+        ? "bg-info-surface text-info-ink-100 ring-1 ring-info-500"
         : "bg-zinc-800 text-zinc-200";
 
   return (
@@ -131,7 +131,7 @@ export const ArraysLists = ({ explanation }: LessonProps) => {
             />
           </label>
         </div>
-        {error && <p className="text-sm text-red-400">{error}</p>}
+        {error && <p className="text-sm text-danger-ink-400">{error}</p>}
         <div className="flex flex-wrap gap-3">
           <button
             type="button"
@@ -156,7 +156,7 @@ export const ArraysLists = ({ explanation }: LessonProps) => {
           </button>
           <button
             type="button"
-            className="min-h-11 cursor-pointer rounded-full px-4 text-sm text-zinc-400 hover:text-zinc-50 focus-visible:outline-2 focus-visible:outline-violet-400"
+            className="min-h-11 cursor-pointer rounded-full px-4 text-sm text-zinc-400 hover:text-zinc-50 focus-visible:outline-2 focus-visible:outline-focus"
             onClick={() => {
               setValues([10, 20, 30, 40, 50]);
               setLast(null);
@@ -171,11 +171,11 @@ export const ArraysLists = ({ explanation }: LessonProps) => {
       <section className="fade-up flex flex-col gap-6">
         <div className="flex flex-wrap gap-4 text-xs text-zinc-400">
           <span className="flex items-center gap-1.5">
-            <span className="h-3 w-3 rounded bg-sky-900 ring-1 ring-sky-500" />
+            <span className="h-3 w-3 rounded bg-info-surface ring-1 ring-info-500" />
             Percorrido ou deslocado
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="h-3 w-3 rounded bg-amber-500" />
+            <span className="h-3 w-3 rounded bg-step-500" />
             Item lido, inserido ou ponto de alteração
           </span>
         </div>
@@ -184,7 +184,7 @@ export const ArraysLists = ({ explanation }: LessonProps) => {
           <div className="flex items-baseline justify-between">
             <h2 className="font-semibold">Array</h2>
             {last && (
-              <span className="font-mono text-lg text-amber-400">
+              <span className="font-mono text-lg text-step-ink-400">
                 {last.result.array.steps}{" "}
                 {last.result.array.steps === 1 ? "passo" : "passos"}
               </span>
@@ -218,7 +218,7 @@ export const ArraysLists = ({ explanation }: LessonProps) => {
           <div className="flex items-baseline justify-between">
             <h2 className="font-semibold">Lista encadeada</h2>
             {last && (
-              <span className="font-mono text-lg text-sky-400">
+              <span className="font-mono text-lg text-info-ink-400">
                 {last.result.list.steps}{" "}
                 {last.result.list.steps === 1 ? "passo" : "passos"}
               </span>
@@ -256,18 +256,18 @@ export const ArraysLists = ({ explanation }: LessonProps) => {
             <tbody className="font-mono text-zinc-300">
               <tr className="border-t border-zinc-800">
                 <td className="px-4 py-3 font-sans">Ler</td>
-                <td className="px-4 py-3 text-emerald-400">O(1)</td>
-                <td className="px-4 py-3 text-amber-400">O(n)</td>
+                <td className="px-4 py-3 text-primary-ink-400">O(1)</td>
+                <td className="px-4 py-3 text-step-ink-400">O(n)</td>
               </tr>
               <tr className="border-t border-zinc-800">
                 <td className="px-4 py-3 font-sans">Inserir</td>
-                <td className="px-4 py-3 text-amber-400">O(n)</td>
-                <td className="px-4 py-3 text-emerald-400">O(1)*</td>
+                <td className="px-4 py-3 text-step-ink-400">O(n)</td>
+                <td className="px-4 py-3 text-primary-ink-400">O(1)*</td>
               </tr>
               <tr className="border-t border-zinc-800">
                 <td className="px-4 py-3 font-sans">Remover</td>
-                <td className="px-4 py-3 text-amber-400">O(n)</td>
-                <td className="px-4 py-3 text-emerald-400">O(1)*</td>
+                <td className="px-4 py-3 text-step-ink-400">O(n)</td>
+                <td className="px-4 py-3 text-primary-ink-400">O(1)*</td>
               </tr>
             </tbody>
           </table>

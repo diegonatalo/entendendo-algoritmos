@@ -41,9 +41,9 @@ const Tree = ({ node }: { node: MergeNode }) => {
             {node.left && <Tree node={node.left} />}
             {node.right && <Tree node={node.right} />}
           </div>
-          <div className="flex flex-wrap justify-center gap-1 rounded-lg border border-emerald-500/40 bg-emerald-500/10 p-1.5">
+          <div className="flex flex-wrap justify-center gap-1 rounded-lg border border-primary-500/40 bg-primary-500/10 p-1.5">
             {node.sorted.map((n, i) => (
-              <div key={i} className={`${cell} bg-emerald-500/30 text-emerald-100`}>
+              <div key={i} className={`${cell} bg-primary-500/30 text-primary-ink-100`}>
                 {n}
               </div>
             ))}
@@ -108,7 +108,7 @@ export const QuicksortMergeSort = ({ explanation }: LessonProps) => {
         <div className="flex flex-col gap-3 rounded-3xl border border-zinc-800 bg-zinc-900 p-5 sm:p-6">
           <label className="flex items-center justify-between text-sm text-zinc-300">
             <span>Tamanho da lista (n)</span>
-            <span className="font-display text-2xl font-bold tracking-tight text-emerald-400">{n}</span>
+            <span className="font-display text-2xl font-bold tracking-tight text-primary-ink-400">{n}</span>
           </label>
           <input
             type="range"
@@ -117,7 +117,7 @@ export const QuicksortMergeSort = ({ explanation }: LessonProps) => {
             step={4}
             value={n}
             onChange={(e) => setN(Number(e.target.value))}
-            className="w-full accent-emerald-400"
+            className="w-full accent-primary-400"
             aria-label="Tamanho da lista (n)"
           />
         </div>
@@ -136,7 +136,7 @@ export const QuicksortMergeSort = ({ explanation }: LessonProps) => {
               {table.map((line) => {
                 const worst = Math.max(line.middle, line.first, line.mergeStep);
                 const cellValue = (v: number) =>
-                  `px-4 py-3 text-right ${v === worst && worst > 2 * Math.min(line.middle, line.first, line.mergeStep) ? "text-red-400" : "text-zinc-200"}`;
+                  `px-4 py-3 text-right ${v === worst && worst > 2 * Math.min(line.middle, line.first, line.mergeStep) ? "text-danger-ink-400" : "text-zinc-200"}`;
                 return (
                   <tr key={line.name} className="border-t border-zinc-800">
                     <td className="px-4 py-3 font-sans text-zinc-300">{line.name}</td>
@@ -154,12 +154,12 @@ export const QuicksortMergeSort = ({ explanation }: LessonProps) => {
           <Stat
             label="n × log₂ n (referência)"
             value={fmt(Math.round(deferredN * Math.log2(deferredN)))}
-            tone="text-emerald-400"
+            tone="text-primary-ink-400"
           />
           <Stat
             label="n² ÷ 2 (referência do pior caso)"
             value={fmt(Math.round((deferredN * deferredN) / 2))}
-            tone="text-amber-400"
+            tone="text-step-ink-400"
           />
         </div>
 
@@ -200,11 +200,11 @@ export const QuicksortMergeSort = ({ explanation }: LessonProps) => {
               placeholder="Ex.: 38, 27, 43, 3"
             />
           </label>
-          {error && <p className="text-sm text-red-400">{error}</p>}
+          {error && <p className="text-sm text-danger-ink-400">{error}</p>}
           <div className="flex gap-3">
             <button
               type="button"
-              className="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full border border-zinc-700 px-5 text-zinc-300 transition-colors hover:border-zinc-500 hover:text-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400"
+              className="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full border border-zinc-700 px-5 text-zinc-300 transition-colors hover:border-zinc-500 hover:text-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
               onClick={() => {
                 const randomValue = Array.from({ length: 10 }, () => Math.floor(Math.random() * 99 + 1));
                 setText(randomValue.join(", "));
@@ -221,7 +221,7 @@ export const QuicksortMergeSort = ({ explanation }: LessonProps) => {
         </form>
 
         <div className="grid gap-4 sm:grid-cols-3">
-          <Stat label="Comparações" value={String(result.comparisons)} tone="text-amber-400" />
+          <Stat label="Comparações" value={String(result.comparisons)} tone="text-step-ink-400" />
           <Stat label="Profundidade" value={String(result.depth)} tone="text-zinc-100" />
           <Stat label="Itens" value={String(list.length)} tone="text-zinc-100" />
         </div>

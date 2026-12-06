@@ -63,8 +63,8 @@ export const LessonCalendar = ({ explanation }: LessonProps) => {
   }
 
   const colors = {
-    current: "bg-amber-500 text-amber-950",
-    accepted: "bg-emerald-500 text-emerald-950",
+    current: "bg-step-500 text-step-950",
+    accepted: "bg-primary-500 text-primary-950",
     rejected: "bg-zinc-800 text-zinc-500 line-through",
     pending: "bg-zinc-800 text-zinc-300",
   };
@@ -95,7 +95,7 @@ export const LessonCalendar = ({ explanation }: LessonProps) => {
               }}
               className={`cursor-pointer rounded-xl border px-4 py-2 text-sm transition-colors ${
                 i === index
-                  ? "border-emerald-500/60 bg-emerald-500/10 text-emerald-300"
+                  ? "border-primary-500/60 bg-primary-500/10 text-primary-ink-300"
                   : "border-zinc-700 text-zinc-300 hover:border-zinc-500"
               }`}
             >
@@ -121,7 +121,7 @@ export const LessonCalendar = ({ explanation }: LessonProps) => {
             <Stat
               label="Aulas escolhidas"
               value={String(step.chosenItems.length)}
-              tone="text-emerald-400"
+              tone="text-primary-ink-400"
             />
             <Stat
               label="Escolhidas"
@@ -138,8 +138,8 @@ export const LessonCalendar = ({ explanation }: LessonProps) => {
         )}
 
         <div className="flex flex-wrap gap-4 text-xs text-zinc-400">
-          <Legend color="bg-amber-500" text="Sendo examinada" />
-          <Legend color="bg-emerald-500" text="Escolhida" />
+          <Legend color="bg-step-500" text="Sendo examinada" />
+          <Legend color="bg-primary-500" text="Escolhida" />
           <Legend color="bg-zinc-800" text="Recusada ou ainda não examinada" />
         </div>
 
@@ -147,7 +147,7 @@ export const LessonCalendar = ({ explanation }: LessonProps) => {
           {executed && (
             <div className="flex flex-wrap items-center justify-between gap-3">
               <StepDescription
-                className={`text-sm font-medium ${step.accepted ? "text-emerald-400" : "text-zinc-300"}`}
+                className={`text-sm font-medium ${step.accepted ? "text-primary-ink-400" : "text-zinc-300"}`}
               >
                 {step.description}
               </StepDescription>

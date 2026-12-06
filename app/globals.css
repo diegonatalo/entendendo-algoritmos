@@ -27,6 +27,60 @@
   --color-zinc-900: #131319;
   --color-zinc-950: #0c0c10;
 
+  /* Papéis de cor. O número segue a escala do Tailwind no tema escuro.
+     primary (esmeralda): marca-texto do que o algoritmo olha, caminho, acerto.
+     step (âmbar): o passo atual. pointer (violeta): ponteiros e arestas em teste.
+     danger (vermelho) e alert (rosa): erro, peso negativo, segunda classe do k-NN.
+     info (céu): visitados, na fila, segunda série. focus: o contorno de foco.
+     -ink-: texto e rótulos, que escurecem no tema claro; -mark-: rótulo de SVG com
+     tom próprio no claro; -line-: traços (stroke); -surface: preenchimento escuro de
+     nó e legenda, que vira tom claro. Sem sufixo: a mesma cor nos dois temas. */
+  --color-primary-300: var(--color-emerald-300);
+  --color-primary-400: var(--color-emerald-400);
+  --color-primary-500: var(--color-emerald-500);
+  --color-primary-950: var(--color-emerald-950);
+  --color-primary-ink-100: var(--color-emerald-100);
+  --color-primary-ink-200: var(--color-emerald-200);
+  --color-primary-ink-300: var(--color-emerald-300);
+  --color-primary-ink-400: var(--color-emerald-400);
+  --color-primary-line-300: var(--color-emerald-300);
+  --color-primary-line-400: var(--color-emerald-400);
+  --color-step-300: var(--color-amber-300);
+  --color-step-400: var(--color-amber-400);
+  --color-step-500: var(--color-amber-500);
+  --color-step-950: var(--color-amber-950);
+  --color-step-ink-200: var(--color-amber-200);
+  --color-step-ink-300: var(--color-amber-300);
+  --color-step-ink-400: var(--color-amber-400);
+  --color-step-line-300: var(--color-amber-300);
+  --color-step-line-400: var(--color-amber-400);
+  --color-pointer-400: var(--color-violet-400);
+  --color-pointer-500: var(--color-violet-500);
+  --color-pointer-ink-400: var(--color-violet-400);
+  --color-pointer-line-400: var(--color-violet-400);
+  --color-pointer-surface: var(--color-violet-950);
+  --color-danger-400: var(--color-red-400);
+  --color-danger-500: var(--color-red-500);
+  --color-danger-ink-200: var(--color-red-200);
+  --color-danger-ink-300: var(--color-red-300);
+  --color-danger-ink-400: var(--color-red-400);
+  --color-danger-mark-400: var(--color-red-400);
+  --color-danger-surface: var(--color-red-950);
+  --color-alert-400: var(--color-rose-400);
+  --color-alert-500: var(--color-rose-500);
+  --color-alert-ink-400: var(--color-rose-400);
+  --color-alert-line-400: var(--color-rose-400);
+  --color-info-400: var(--color-sky-400);
+  --color-info-500: var(--color-sky-500);
+  --color-info-ink-100: var(--color-sky-100);
+  --color-info-ink-400: var(--color-sky-400);
+  --color-info-surface: var(--color-sky-900);
+  --color-focus: var(--color-violet-400);
+  /* cores iguais nos dois temas: o verde da marca, a tinta e o giz (nó de partida do caixeiro) */
+  --color-brand: #34d399;
+  --color-ink: #0c0c10;
+  --color-chalk: #f3f2ee;
+
   --animate-marquee: marquee 70s linear infinite;
   --animate-blink: blink 1.6s ease-in-out infinite;
 }
@@ -53,8 +107,13 @@ body {
   font-family: var(--font-sans);
 }
 
+:root {
+  --selection: rgb(52 211 153 / 0.35);
+  --dot: rgb(255 255 255 / 0.07);
+}
+
 ::selection {
-  background-color: rgb(52 211 153 / 0.35);
+  background-color: var(--selection);
 }
 
 /* títulos de todas as páginas (lições incluídas) na fonte de display */
@@ -84,8 +143,8 @@ body {
 
 /* trecho destacado como se fosse com marca-texto */
 .marker {
-  background: linear-gradient(104deg, transparent 2%, var(--color-emerald-400) 4%, var(--color-emerald-400) 96%, transparent 98%);
-  color: var(--color-emerald-950);
+  background: linear-gradient(104deg, transparent 2%, var(--color-primary-400) 4%, var(--color-primary-400) 96%, transparent 98%);
+  color: var(--color-primary-950);
   padding: 0 0.14em;
   margin: 0 -0.04em;
   border-radius: 0.18em;
@@ -95,7 +154,7 @@ body {
 
 /* papel quadriculado em pontos, atrás do hero e das páginas de aviso */
 .dot-grid {
-  background-image: radial-gradient(rgb(255 255 255 / 0.07) 1.2px, transparent 1.3px);
+  background-image: radial-gradient(var(--dot) 1.2px, transparent 1.3px);
   background-size: 24px 24px;
 }
 
@@ -121,9 +180,9 @@ body {
 }
 
 /* ── tema claro ──────────────────────────────────────────────────────────────
-   A escala zinc é espelhada para o papel. O que não dá para espelhar (texto
-   colorido claro, que precisa escurecer, e preenchimentos escuros de nós e
-   legendas) é tratado nas regras abaixo, por propriedade. */
+   Só variáveis: a escala zinc é espelhada para o papel, e cada papel de cor recebe
+   o tom que tem contraste no fundo claro. Nenhuma classe é sobrescrita aqui; uma cor
+   nova entra como token no @theme, com o par claro neste bloco. */
 html:not(.dark) {
   color-scheme: light;
   --color-zinc-50: #121216;
@@ -137,58 +196,30 @@ html:not(.dark) {
   --color-zinc-800: #e2e1da;
   --color-zinc-900: #ffffff;
   --color-zinc-950: #f6f6f2;
+  --selection: rgb(16 185 129 / 0.25);
+  --dot: rgb(0 0 0 / 0.09);
+  --color-primary-ink-100: #064e3b;
+  --color-primary-ink-200: #065f46;
+  --color-primary-ink-300: #047857;
+  --color-primary-ink-400: #047857;
+  --color-primary-line-300: #059669;
+  --color-primary-line-400: #059669;
+  --color-step-ink-200: #92400e;
+  --color-step-ink-300: #b45309;
+  --color-step-ink-400: #b45309;
+  --color-step-line-300: #d97706;
+  --color-step-line-400: #d97706;
+  --color-pointer-ink-400: #5b21b6;
+  --color-pointer-line-400: #7c3aed;
+  --color-pointer-surface: #ede9fe;
+  --color-danger-ink-200: #991b1b;
+  --color-danger-ink-300: #b91c1c;
+  --color-danger-ink-400: #b91c1c;
+  --color-danger-mark-400: #dc2626;
+  --color-danger-surface: #fee2e2;
+  --color-alert-ink-400: #be123c;
+  --color-alert-line-400: #e11d48;
+  --color-info-ink-100: #0c4a6e;
+  --color-info-ink-400: #0369a1;
+  --color-info-surface: #e0f2fe;
 }
-
-html:not(.dark) .dot-grid {
-  background-image: radial-gradient(rgb(0 0 0 / 0.09) 1.2px, transparent 1.3px);
-}
-
-html:not(.dark) ::selection {
-  background-color: rgb(16 185 129 / 0.25);
-}
-
-/* texto colorido: tons claros viram tons escuros para ter contraste no fundo claro */
-html:not(.dark) .text-emerald-100 { color: #064e3b; }
-html:not(.dark) .text-emerald-200 { color: #065f46; }
-html:not(.dark) .text-emerald-300,
-html:not(.dark) .hover\:text-emerald-300:hover,
-html:not(.dark) .hover\:text-emerald-400:hover,
-html:not(.dark) .group:hover .group-hover\:text-emerald-400,
-html:not(.dark) .group\/link:hover .group-hover\/link\:text-emerald-400,
-html:not(.dark) .group[open] .group-open\:text-emerald-400 { color: #047857; }
-html:not(.dark) .text-emerald-400 { color: #047857; }
-html:not(.dark) .text-amber-200 { color: #92400e; }
-html:not(.dark) .text-amber-300 { color: #b45309; }
-html:not(.dark) .text-amber-400 { color: #b45309; }
-html:not(.dark) .text-red-200 { color: #991b1b; }
-html:not(.dark) .text-red-300 { color: #b91c1c; }
-html:not(.dark) .text-red-400 { color: #b91c1c; }
-html:not(.dark) .text-rose-300 { color: #be123c; }
-html:not(.dark) .text-rose-400 { color: #be123c; }
-html:not(.dark) .text-sky-100 { color: #0c4a6e; }
-html:not(.dark) .text-sky-400 { color: #0369a1; }
-html:not(.dark) .text-violet-300,
-html:not(.dark) .text-violet-400 { color: #5b21b6; }
-
-/* texto dentro de SVG (fill) e setas */
-html:not(.dark) .fill-emerald-300,
-html:not(.dark) .fill-emerald-400 { fill: #047857; }
-html:not(.dark) .fill-amber-300,
-html:not(.dark) .fill-amber-400 { fill: #b45309; }
-html:not(.dark) .fill-red-400 { fill: #dc2626; }
-html:not(.dark) .fill-violet-300,
-html:not(.dark) .fill-violet-400 { fill: #5b21b6; }
-html:not(.dark) .stroke-emerald-300,
-html:not(.dark) .stroke-emerald-400 { stroke: #059669; }
-html:not(.dark) .stroke-amber-300,
-html:not(.dark) .stroke-amber-400 { stroke: #d97706; }
-html:not(.dark) .stroke-rose-400 { stroke: #e11d48; }
-html:not(.dark) .stroke-violet-400 { stroke: #7c3aed; }
-
-/* preenchimentos escuros (nós visitados, na fila, presos) viram tons claros */
-html:not(.dark) .bg-sky-900 { background-color: #e0f2fe; }
-html:not(.dark) .fill-sky-900 { fill: #e0f2fe; }
-html:not(.dark) .bg-violet-950 { background-color: #ede9fe; }
-html:not(.dark) .fill-violet-950 { fill: #ede9fe; }
-html:not(.dark) .bg-red-950 { background-color: #fee2e2; }
-html:not(.dark) .fill-red-950 { fill: #fee2e2; }

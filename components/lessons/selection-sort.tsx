@@ -58,12 +58,12 @@ export const SelectionSort = ({ explanation }: LessonProps) => {
             required
           />
         </label>
-        {error && <p className="text-sm text-red-400">{error}</p>}
+        {error && <p className="text-sm text-danger-ink-400">{error}</p>}
         <div className="flex gap-3">
           <button
             type="button"
             onClick={() => setText(randomNumbers(10))}
-            className="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full border border-zinc-700 px-5 text-zinc-300 transition-colors hover:border-zinc-500 hover:text-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400"
+            className="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full border border-zinc-700 px-5 text-zinc-300 transition-colors hover:border-zinc-500 hover:text-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
           >
             Gerar aleatório
           </button>
@@ -83,7 +83,7 @@ export const SelectionSort = ({ explanation }: LessonProps) => {
               <div className="font-mono text-xs uppercase tracking-[0.08em] text-zinc-500">
                 Rodadas
               </div>
-              <div className="mt-1 text-2xl font-semibold text-amber-400">
+              <div className="mt-1 text-2xl font-semibold text-step-ink-400">
                 {result.steps.length}
               </div>
             </div>
@@ -98,9 +98,9 @@ export const SelectionSort = ({ explanation }: LessonProps) => {
           </div>
 
           <div className="flex flex-wrap gap-4 text-xs text-zinc-400">
-            <Legend color="bg-amber-500" text="Menor da rodada" />
+            <Legend color="bg-step-500" text="Menor da rodada" />
             <Legend color="bg-zinc-800" text="Ainda não ordenado" />
-            <Legend color="bg-emerald-500" text="Já ordenado" />
+            <Legend color="bg-primary-500" text="Já ordenado" />
           </div>
 
           <ol className="flex flex-col gap-4">
@@ -115,7 +115,7 @@ export const SelectionSort = ({ explanation }: LessonProps) => {
                   </span>
                   <span className="text-zinc-300">
                     Menor ={" "}
-                    <span className="font-mono text-amber-400">
+                    <span className="font-mono text-step-ink-400">
                       {step.remainingItems[step.smallestIndex]}
                     </span>
                     {" — vai para a posição "}
@@ -126,7 +126,7 @@ export const SelectionSort = ({ explanation }: LessonProps) => {
                   {step.sortedSet.map((n, i) => (
                     <div
                       key={`o${i}`}
-                      className={`${cell} bg-emerald-500/20 text-emerald-300`}
+                      className={`${cell} bg-primary-500/20 text-primary-ink-300`}
                     >
                       {n}
                     </div>
@@ -136,7 +136,7 @@ export const SelectionSort = ({ explanation }: LessonProps) => {
                       key={`r${i}`}
                       className={`${cell} ${
                         i === step.smallestIndex
-                          ? "bg-amber-500 font-semibold text-amber-950 ring-2 ring-amber-300"
+                          ? "bg-step-500 font-semibold text-step-950 ring-2 ring-step-300"
                           : "bg-zinc-800 text-zinc-400"
                       }`}
                     >
@@ -148,11 +148,11 @@ export const SelectionSort = ({ explanation }: LessonProps) => {
             ))}
           </ol>
 
-          <div className="flex flex-col gap-3 rounded-2xl bg-emerald-400/10 p-4">
+          <div className="flex flex-col gap-3 rounded-2xl bg-primary-400/10 p-4">
             <div className="text-sm text-zinc-300">Resultado final</div>
             <div className="flex flex-wrap gap-1.5">
               {result.isSorted.map((n, i) => (
-                <div key={i} className={`${cell} bg-emerald-500 font-semibold text-emerald-950`}>
+                <div key={i} className={`${cell} bg-primary-500 font-semibold text-primary-950`}>
                   {n}
                 </div>
               ))}

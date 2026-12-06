@@ -104,7 +104,7 @@ export const HashTableUses = ({ explanation }: LessonProps) => {
             </button>
             <button
               type="button"
-              className="min-h-11 cursor-pointer rounded-full px-4 text-sm text-zinc-400 hover:text-zinc-50 focus-visible:outline-2 focus-visible:outline-violet-400"
+              className="min-h-11 cursor-pointer rounded-full px-4 text-sm text-zinc-400 hover:text-zinc-50 focus-visible:outline-2 focus-visible:outline-focus"
               onClick={() => {
                 setVoters([]);
                 setVotes([]);
@@ -116,12 +116,12 @@ export const HashTableUses = ({ explanation }: LessonProps) => {
         </form>
 
         <div className="grid gap-4 sm:grid-cols-3">
-          <Stat label="Votos aceitos" value={String(voters.length)} tone="text-emerald-400" />
-          <Stat label="Duplicatas barradas" value={String(rejectedItems)} tone="text-red-400" />
+          <Stat label="Votos aceitos" value={String(voters.length)} tone="text-primary-ink-400" />
+          <Stat label="Duplicatas barradas" value={String(rejectedItems)} tone="text-danger-ink-400" />
           <Stat
             label="Comparações: lista × hash"
             value={`${listTotal} × ${votes.length}`}
-            tone="text-amber-400"
+            tone="text-step-ink-400"
           />
         </div>
 
@@ -133,7 +133,7 @@ export const HashTableUses = ({ explanation }: LessonProps) => {
                 className="flex items-center gap-3 rounded-lg bg-zinc-900 px-3 py-1.5"
               >
                 <span className="w-16 font-mono text-zinc-200">{v.name}</span>
-                <span className={v.isAccepted ? "text-emerald-400" : "text-red-400"}>
+                <span className={v.isAccepted ? "text-primary-ink-400" : "text-danger-ink-400"}>
                   {v.isAccepted ? "voto aceito" : "já votou: barrado"}
                 </span>
                 <span className="ml-auto font-mono text-xs text-zinc-500">
@@ -167,7 +167,7 @@ export const HashTableUses = ({ explanation }: LessonProps) => {
               </button>
             ))}
             <button
-              className="min-h-11 cursor-pointer rounded-full px-4 text-sm text-zinc-400 hover:text-zinc-50 focus-visible:outline-2 focus-visible:outline-violet-400"
+              className="min-h-11 cursor-pointer rounded-full px-4 text-sm text-zinc-400 hover:text-zinc-50 focus-visible:outline-2 focus-visible:outline-focus"
               onClick={() => {
                 setCache([]);
                 setAccesses([]);
@@ -182,10 +182,10 @@ export const HashTableUses = ({ explanation }: LessonProps) => {
           <Stat
             label="Acertos no cache"
             value={`${hits} de ${accesses.length}`}
-            tone="text-emerald-400"
+            tone="text-primary-ink-400"
           />
-          <Stat label="Tempo com cache" value={`${timeWithCache} ms`} tone="text-emerald-400" />
-          <Stat label="Tempo sem cache" value={`${timeWithoutCache} ms`} tone="text-amber-400" />
+          <Stat label="Tempo com cache" value={`${timeWithCache} ms`} tone="text-primary-ink-400" />
+          <Stat label="Tempo sem cache" value={`${timeWithoutCache} ms`} tone="text-step-ink-400" />
         </div>
 
         <div className="flex flex-col gap-2 rounded-2xl border border-zinc-800 bg-zinc-950/60 p-4">
@@ -213,7 +213,7 @@ export const HashTableUses = ({ explanation }: LessonProps) => {
                 className="flex items-center gap-3 rounded-lg bg-zinc-900 px-3 py-1.5"
               >
                 <span className="w-24 font-mono text-zinc-200">{a.url}</span>
-                <span className={a.hit ? "text-emerald-400" : "text-amber-400"}>
+                <span className={a.hit ? "text-primary-ink-400" : "text-step-ink-400"}>
                   {a.hit ? "acerto: veio do cache" : "falha: buscou no servidor e guardou"}
                 </span>
                 <span className="ml-auto font-mono text-xs text-zinc-500">{a.costMs} ms</span>

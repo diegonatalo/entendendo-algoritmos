@@ -101,7 +101,7 @@ export const LondonItinerary = ({ explanation }: LessonProps) => {
                 setWithExtra(e.target.checked);
                 reset();
               }}
-              className="mt-0.5 h-5 w-5 shrink-0 accent-emerald-400"
+              className="mt-0.5 h-5 w-5 shrink-0 accent-primary-400"
             />
             <span>
               Adicionar a Torre de Londres (1 dia, nota 10). Atração e nota
@@ -124,11 +124,11 @@ export const LondonItinerary = ({ explanation }: LessonProps) => {
       {executed && (
         <section className="fade-up flex flex-col gap-6">
           <div className="grid gap-4 sm:grid-cols-3">
-            <Stat label="Maior nota total" value={String(dp.totalValue)} tone="text-emerald-400" />
+            <Stat label="Maior nota total" value={String(dp.totalValue)} tone="text-primary-ink-400" />
             <Stat
               label="Tempo usado"
               value={`${days(timeUsed)} de ${days(capacity)}`}
-              tone="text-amber-400"
+              tone="text-step-ink-400"
               small
             />
             <Stat label="Célula" value={`${currentStep + 1} / ${total}`} tone="text-zinc-100" />
@@ -136,7 +136,7 @@ export const LondonItinerary = ({ explanation }: LessonProps) => {
 
           <div className="flex flex-col gap-4 rounded-2xl border border-zinc-800 bg-zinc-950/60 p-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <StepDescription className={`text-sm font-medium ${step.usedItem ? "text-amber-400" : "text-zinc-300"}`}>
+              <StepDescription className={`text-sm font-medium ${step.usedItem ? "text-step-ink-400" : "text-zinc-300"}`}>
                 {step.description}
               </StepDescription>
               <StepControls currentStep={currentStep} total={total} onChange={setCurrentStep} />
@@ -175,9 +175,9 @@ export const LondonItinerary = ({ explanation }: LessonProps) => {
                             key={c}
                             className={`rounded-lg px-2 py-2.5 font-mono text-xs tabular-nums transition-colors ${
                               chosen
-                                ? "bg-emerald-500 font-semibold text-emerald-950"
+                                ? "bg-primary-500 font-semibold text-primary-950"
                                 : current
-                                  ? "bg-amber-500 font-semibold text-amber-950"
+                                  ? "bg-step-500 font-semibold text-step-950"
                                   : filled
                                     ? "bg-zinc-800 text-zinc-200"
                                     : "bg-zinc-900 text-zinc-500"
@@ -195,7 +195,7 @@ export const LondonItinerary = ({ explanation }: LessonProps) => {
           </div>
 
           {final && (
-            <div className="flex flex-col gap-2 rounded-2xl bg-emerald-400/10 p-4 text-sm">
+            <div className="flex flex-col gap-2 rounded-2xl bg-primary-400/10 p-4 text-sm">
               <div className="font-medium text-zinc-200">Roteiro: {chosenNames.join(" + ")}</div>
               <div className="text-zinc-400">
                 Nota total {dp.totalValue} em {days(timeUsed)}.

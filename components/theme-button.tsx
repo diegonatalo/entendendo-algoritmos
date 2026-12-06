@@ -18,7 +18,7 @@ export const ThemeButton = ({ compact = false }: { compact?: boolean }) => {
       aria-label={`Mudar para o tema ${destination}`}
       title={`Tema ${destination}`}
       className={cn(
-        "flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-full border border-zinc-700 text-sm text-zinc-300 transition-colors hover:border-zinc-500 hover:text-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400",
+        "flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-full border border-zinc-700 text-sm text-zinc-300 transition-colors hover:border-zinc-500 hover:text-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
         compact ? "w-11 justify-center" : "px-4",
       )}
     >

@@ -28,11 +28,11 @@ const BoxVisual = ({
   const scanned = executed && step.scannedItems.includes(box.id);
 
   const style = atEnd
-    ? "border-emerald-500 bg-emerald-500/10"
+    ? "border-primary-500 bg-primary-500/10"
     : atStep && isOpen
-      ? "border-amber-500 bg-amber-500/10"
+      ? "border-step-500 bg-step-500/10"
       : isOpen
-        ? "border-sky-500/60 bg-sky-500/5"
+        ? "border-info-500/60 bg-info-500/5"
         : scanned
           ? "border-zinc-700 bg-zinc-900/60 opacity-60"
           : "border-zinc-800 bg-zinc-900/40";
@@ -46,7 +46,7 @@ const BoxVisual = ({
             key={item}
             className={`rounded-md px-2 py-0.5 font-mono text-xs ${
               item === TARGET
-                ? "bg-emerald-500 font-semibold text-emerald-950"
+                ? "bg-primary-500 font-semibold text-primary-950"
                 : "bg-zinc-800 text-zinc-400"
             }`}
           >
@@ -141,12 +141,12 @@ export const RecursionBoxes = ({ explanation }: LessonProps) => {
                     : "Não encontrada"
                   : "Procurando…"
               }
-              tone={final && !result.foundAt ? "text-red-400" : "text-emerald-400"}
+              tone={final && !result.foundAt ? "text-danger-ink-400" : "text-primary-ink-400"}
             />
             <Stat
               label="Caixas abertas agora"
               value={String(step.stack.length)}
-              tone="text-amber-400"
+              tone="text-step-ink-400"
             />
             <Stat
               label="Passo"
@@ -157,17 +157,17 @@ export const RecursionBoxes = ({ explanation }: LessonProps) => {
         )}
 
         <div className="flex flex-wrap gap-4 text-xs text-zinc-400">
-          <Legend color="bg-amber-500" text="Caixa sendo vasculhada" />
-          <Legend color="bg-sky-500/40" text="Aberta, esperando as de dentro" />
+          <Legend color="bg-step-500" text="Caixa sendo vasculhada" />
+          <Legend color="bg-info-500/40" text="Aberta, esperando as de dentro" />
           <Legend color="bg-zinc-700" text="Já vasculhada" />
-          <Legend color="bg-emerald-500" text="Achou" />
+          <Legend color="bg-primary-500" text="Achou" />
         </div>
 
         <div className="flex flex-col gap-4 rounded-2xl border border-zinc-800 bg-zinc-950/60 p-4">
           {executed && (
             <div className="flex flex-wrap items-center justify-between gap-3">
               <StepDescription
-                className={`text-sm font-medium ${step.type === "didFind" ? "text-emerald-400" : "text-amber-400"}`}
+                className={`text-sm font-medium ${step.type === "didFind" ? "text-primary-ink-400" : "text-step-ink-400"}`}
               >
                 {step.description}
               </StepDescription>
@@ -197,7 +197,7 @@ export const RecursionBoxes = ({ explanation }: LessonProps) => {
                       <span
                         className={`rounded-lg px-2.5 py-1.5 text-xs ${
                           i === step.stack.length - 1
-                            ? "bg-amber-500 font-semibold text-amber-950"
+                            ? "bg-step-500 font-semibold text-step-950"
                             : "bg-zinc-800 text-zinc-300"
                         }`}
                       >

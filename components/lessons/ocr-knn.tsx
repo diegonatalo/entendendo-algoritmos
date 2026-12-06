@@ -65,7 +65,7 @@ export const OcrKnn = ({ explanation }: LessonProps) => {
                 onClick={() => setPixels(pixels.map((v, j) => (j === i ? 1 - v : v)))}
                 className={`h-10 w-10 cursor-pointer rounded-md border transition-colors ${
                   p
-                    ? "border-emerald-400 bg-emerald-500"
+                    ? "border-primary-400 bg-primary-500"
                     : "border-zinc-700 bg-zinc-900 hover:border-zinc-500"
                 }`}
               />
@@ -98,7 +98,7 @@ export const OcrKnn = ({ explanation }: LessonProps) => {
           <label className="flex flex-col gap-1.5 text-sm text-zinc-300">
             <span className="flex items-center justify-between">
               Número de vizinhos (k)
-              <span className="font-display text-2xl font-bold tracking-tight text-emerald-400">{k}</span>
+              <span className="font-display text-2xl font-bold tracking-tight text-primary-ink-400">{k}</span>
             </span>
             <input
               type="range"
@@ -106,7 +106,7 @@ export const OcrKnn = ({ explanation }: LessonProps) => {
               max={9}
               value={k}
               onChange={(e) => setK(Number(e.target.value))}
-              className="w-full accent-emerald-400"
+              className="w-full accent-primary-400"
             />
           </label>
         </div>
@@ -118,12 +118,12 @@ export const OcrKnn = ({ explanation }: LessonProps) => {
                 <Stat
                   label="Dígito reconhecido"
                   value={String(result.digit)}
-                  tone="text-emerald-400"
+                  tone="text-primary-ink-400"
                 />
                 <Stat
                   label="Pixels diferentes do vizinho mais próximo"
                   value={String(result.neighbors[0].distance)}
-                  tone="text-amber-400"
+                  tone="text-step-ink-400"
                 />
               </div>
 
@@ -137,7 +137,7 @@ export const OcrKnn = ({ explanation }: LessonProps) => {
                       <span className="w-4 font-mono text-zinc-300">{d}</span>
                       <div className="h-3 flex-1 overflow-hidden rounded-full bg-zinc-800">
                         <div
-                          className={`h-full transition-all ${d === result.digit ? "bg-emerald-500" : "bg-zinc-500"}`}
+                          className={`h-full transition-all ${d === result.digit ? "bg-primary-500" : "bg-zinc-500"}`}
                           style={{ width: `${(v / maxVotes) * 100}%` }}
                         />
                       </div>
