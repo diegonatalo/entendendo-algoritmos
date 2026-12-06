@@ -6,13 +6,16 @@ app/
 ├── sitemap.ts           sitemap.xml: a home e as páginas de lib/chapters.ts
 ├── robots.ts            robots.txt: libera tudo e aponta para o sitemap
 ├── not-found.tsx        página 404 com sugestão de páginas parecidas
+├── globals.css          tokens de cor dos dois temas (@theme e o bloco do tema claro)
 └── icon.svg, favicon.ico, apple-icon.png
 components/              menu lateral, explicação Simples/Técnica, bloco de código, botão de tema
+└── lessons/             uma aula por página, com o desenho de cada passo
+hooks/                   tema (use-theme) e preferência por menos movimento
 lib/
 ├── <algoritmo>.ts       algoritmos puros em TypeScript (devolvem o resultado e cada passo)
 ├── chapters.ts          lista única de páginas: menu, home, títulos e sitemap leem daqui
 ├── codes/               trechos de código mostrados nas páginas, um arquivo por capítulo
-├── explanations/         textos Simples e Técnico de cada página, um arquivo por capítulo
+├── explanations/        textos Simples e Técnico de cada página, um arquivo por capítulo
 ├── metadata.ts          título, descrição e tags Open Graph de cada rota
 ├── site.ts              endereço público e nome do site
 └── input.ts             leitura e geração das listas de números dos formulários

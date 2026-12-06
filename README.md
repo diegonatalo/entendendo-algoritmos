@@ -47,8 +47,8 @@ Visualizações interativas, passo a passo, com explicação simples ou técnica
   desenvolvimento. Esses scripts **não estão no repositório**. Se achar um erro, abra uma *issue*.
 
 > [!NOTE]
-> Limitações conhecidas: o capítulo 11 é só texto, os grafos das páginas são fixos e não há testes
-> automatizados nem exercícios com correção.
+> Limitações conhecidas: o capítulo 11 é só texto, os grafos das páginas são fixos e não há exercícios
+> com correção.
 
 <br />
 
@@ -171,9 +171,9 @@ NEXT_PUBLIC_SITE_URL=https://seu-dominio.com
 pnpm test
 ```
 
-Usa [Vitest](https://vitest.dev). Os testes cobrem a lógica de todos os capítulos em `lib/` (ordenação, grafos, recursão, tabela hash, programação dinâmica), a lista de capítulos (rotas e metadados) e os trechos de código mostrados nas páginas, que são executados e comparados com as funções reais.
+Usa [Vitest](https://vitest.dev). Os testes cobrem a lógica de todos os capítulos em `lib/` (ordenação, grafos, recursão, tabela hash, programação dinâmica), a lista de capítulos (rotas e metadados), os trechos de código mostrados nas páginas, que são executados e comparados com as funções reais, e os componentes das aulas, do menu e da landing (Testing Library). `app/theme-tokens.test.ts` garante que os componentes só usam os tokens de cor de `app/globals.css` e que cada token tem o tom do tema claro.
 
-Para reexecutar ao salvar: `pnpm test:watch`.
+Para reexecutar ao salvar: `pnpm test:watch`. Com cobertura: `pnpm test:coverage`.
 
 <br />
 
@@ -191,13 +191,16 @@ app/
 ├── sitemap.ts           sitemap.xml: a home e as páginas de lib/chapters.ts
 ├── robots.ts            robots.txt: libera tudo e aponta para o sitemap
 ├── not-found.tsx        página 404 com sugestão de páginas parecidas
+├── globals.css          tokens de cor dos dois temas (@theme e o bloco do tema claro)
 └── icon.svg, favicon.ico, apple-icon.png
 components/              menu lateral, explicação Simples/Técnica, bloco de código, botão de tema
+└── lessons/             uma aula por página, com o desenho de cada passo
+hooks/                   tema (use-theme) e preferência por menos movimento
 lib/
 ├── <algoritmo>.ts       algoritmos puros em TypeScript (devolvem o resultado e cada passo)
 ├── chapters.ts          lista única de páginas: menu, home, títulos e sitemap leem daqui
 ├── codes/               trechos de código mostrados nas páginas, um arquivo por capítulo
-├── explanations/         textos Simples e Técnico de cada página, um arquivo por capítulo
+├── explanations/        textos Simples e Técnico de cada página, um arquivo por capítulo
 ├── metadata.ts          título, descrição e tags Open Graph de cada rota
 ├── site.ts              endereço público e nome do site
 └── input.ts             leitura e geração das listas de números dos formulários
@@ -218,14 +221,14 @@ docs/img/                banner e capturas de tela deste README
 1. **Função:** crie `lib/meu-algoritmo.ts`, uma função pura que devolve o resultado e uma lista de passos, e os tipos em `types/meu-algoritmo.ts`.
 2. **Página:** crie a aula em `components/lessons/meu-algoritmo.tsx`, com `LessonPage` e `LessonHeader` (`components/lesson-layout.tsx`), e a rota `app/app/meu-algoritmo/page.tsx` (use uma aula parecida como modelo) para desenhar os passos.
 3. **Registro:** acrescente a página em `lib/chapters.ts` com número do capítulo, título, rota (`/app/meu-algoritmo`) e descrição. Menu, home, sitemap e imagem de compartilhamento saem dessa lista.
-4. **Título da aba:** crie `app/meu-algoritmo/layout.tsx` copiando o de uma página existente (ele lê o título de `chapters.ts`).
+4. **Título da aba:** no `page.tsx`, exporte `metadata = pageMetadata("/app/meu-algoritmo")` (`lib/metadata.ts`), que lê título e descrição de `chapters.ts`.
 5. **Conteúdo:** acrescente os textos Simples e Técnico em `lib/explanations/chNN.ts` e o trecho de código em `lib/codes/chNN.ts` (do capítulo da página), e passe `<LessonExplanation id="..." code="..." />` para a aula no `page.tsx`. A explicação é lida no servidor, então vai no HTML e não pesa no JavaScript das outras páginas.
-6. **Confira:** rode `pnpm lint`, `npx tsc --noEmit` e `pnpm build`.
+6. **Confira:** rode `pnpm lint`, `npx tsc --noEmit`, `pnpm test` e `pnpm build`.
 
 ### 🔒 Seus dados
 
 Não há backend, banco de dados nem conta de usuário. O que você digita fica na página e some ao
-recarregar. A única coisa guardada no navegador é a escolha do tema (`localStorage`, chave `tema`).
+recarregar. A única coisa guardada no navegador é a escolha do tema (`localStorage`, chave `entendendo-algoritmos:theme:v1`).
 
 <br />
 
@@ -264,7 +267,8 @@ recarregar. A única coisa guardada no navegador é a escolha do tema (`localSto
 ### 🌐 Deploy
 
 O app é publicado na Vercel, em <https://entendendo-algoritmos.vercel.app>. Como é um projeto
-Next.js sem backend, não precisa de `vercel.json`: todas as páginas saem estáticas no build.
+Next.js sem backend, todas as páginas saem estáticas no build. O `vercel.json` só limita o deploy
+automático à `main`; os PRs passam pelo CI (lint, testes e build) no GitHub Actions.
 
 > [!NOTE]
 > Ao mudar de domínio, defina `NEXT_PUBLIC_SITE_URL` antes do build. Sem isso, os cartões de
@@ -275,7 +279,6 @@ Next.js sem backend, não precisa de `vercel.json`: todas as páginas saem está
 ### 🧭 Próximos passos
 
 - [ ] Páginas interativas para os assuntos do capítulo 11 (árvore binária de busca, índice invertido, filtro de Bloom).
-- [ ] CI no GitHub Actions rodando lint, tipos e build a cada push.
 - [ ] Editar nós e arestas dos grafos, hoje fixos.
 - [ ] Capturas do README também no tema claro.
 

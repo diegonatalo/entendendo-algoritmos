@@ -16,5 +16,5 @@ Visualizações interativas, passo a passo, com explicação simples ou técnica
   desenvolvimento. Esses scripts **não estão no repositório**. Se achar um erro, abra uma *issue*.
 
 > [!NOTE]
-> Limitações conhecidas: o capítulo 11 é só texto, os grafos das páginas são fixos e não há testes
-> automatizados nem exercícios com correção.
+> Limitações conhecidas: o capítulo 11 é só texto, os grafos das páginas são fixos e não há exercícios
+> com correção.
