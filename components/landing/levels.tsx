@@ -14,7 +14,7 @@ const LEVELS: { id: Level; label: string }[] = [
 
 /** O código com os comentários (`// ...`) apagados, como no bloco de código das lições. */
 const Code = ({ code }: { code: string }) => (
-  <pre tabIndex={0} className="m-0 overflow-x-auto font-mono text-[13px] leading-7 text-zinc-300 focus-visible:outline-2 focus-visible:outline-violet-400">
+  <pre tabIndex={0} className="m-0 overflow-x-auto font-mono text-[13px] leading-7 text-zinc-300 focus-visible:outline-2 focus-visible:outline-focus">
     <code>
       {code.split("\n").map((line, i) => {
         const comment = line.indexOf("//");
@@ -45,8 +45,8 @@ export const Levels = () => {
             aria-controls={panelId}
             onClick={() => setLevel(l.id)}
             className={cn(
-              "min-h-11 flex-1 cursor-pointer rounded-full text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400",
-              level === l.id ? "bg-emerald-400 text-emerald-950" : "text-zinc-400 hover:text-zinc-50",
+              "min-h-11 flex-1 cursor-pointer rounded-full text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+              level === l.id ? "bg-primary-400 text-primary-950" : "text-zinc-400 hover:text-zinc-50",
             )}
           >
             {l.label}
@@ -59,7 +59,7 @@ export const Levels = () => {
           <div className="flex flex-col gap-4">
             <p className="m-0 font-display text-3xl font-semibold tracking-tight">{LEVEL_EXAMPLE.simple.lead}</p>
             <p className="m-0 text-lg text-zinc-400">{LEVEL_EXAMPLE.simple.text}</p>
-            <p className="m-0 rounded-2xl bg-emerald-400/10 px-4 py-3.5">{LEVEL_EXAMPLE.simple.note}</p>
+            <p className="m-0 rounded-2xl bg-primary-400/10 px-4 py-3.5">{LEVEL_EXAMPLE.simple.note}</p>
           </div>
         )}
         {level === "technique" && (
@@ -72,7 +72,7 @@ export const Levels = () => {
                   key={sample.label}
                   className={cn(
                     "rounded-2xl px-2 py-3",
-                    i === all.length - 1 ? "bg-emerald-400 text-emerald-950" : "bg-zinc-800",
+                    i === all.length - 1 ? "bg-primary-400 text-primary-950" : "bg-zinc-800",
                   )}
                 >
                   <dt>{sample.label}</dt>

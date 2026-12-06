@@ -91,7 +91,7 @@ export const NextSteps = ({ explanation }: LessonProps) => {
               ) : (
                 <Link
                   href={t.connection.href}
-                  className="text-emerald-400 underline-offset-2 hover:underline"
+                  className="text-primary-ink-400 underline-offset-2 hover:underline"
                 >
                   {t.connection.text}
                 </Link>

@@ -54,7 +54,7 @@ export default function RootLayout({
         <Script id="tema-inicial" strategy="beforeInteractive">
           {themeScript(THEME_KEY)}
         </Script>
-        <SkipLink className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-full focus:bg-emerald-400 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-emerald-950" />
+        <SkipLink className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-full focus:bg-primary-400 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-950" />
         {children}
       </body>
     </html>

@@ -65,7 +65,7 @@ const MapView = ({
               cx={c.x}
               cy={c.y}
               r={4.2}
-              className={i === 0 ? "fill-[#f3f2ee]" : "fill-zinc-800"}
+              className={i === 0 ? "fill-chalk" : "fill-zinc-800"}
               stroke={color}
               strokeWidth={0.8}
             />
@@ -75,7 +75,7 @@ const MapView = ({
               textAnchor="middle"
               dominantBaseline="central"
               fontSize={4.5}
-              className={`font-mono font-semibold ${i === 0 ? "fill-[#0c0c10]" : "fill-zinc-100"}`}
+              className={`font-mono font-semibold ${i === 0 ? "fill-ink" : "fill-zinc-100"}`}
             >
               {c.name}
             </text>
@@ -117,7 +117,7 @@ export const TravelingSalesman = ({ explanation }: LessonProps) => {
       <section className="fade-up flex flex-col gap-4 rounded-3xl border border-zinc-800 bg-zinc-900 p-5 sm:p-6">
         <label className="flex items-center justify-between text-sm text-zinc-300">
           <span>Número de cidades</span>
-          <span className="font-display text-2xl font-bold tracking-tight text-emerald-400">{n}</span>
+          <span className="font-display text-2xl font-bold tracking-tight text-primary-ink-400">{n}</span>
         </label>
         <input
           type="range"
@@ -125,7 +125,7 @@ export const TravelingSalesman = ({ explanation }: LessonProps) => {
           max={CITIES.length}
           value={n}
           onChange={(e) => setN(Number(e.target.value))}
-          className="w-full accent-emerald-400"
+          className="w-full accent-primary-400"
           aria-label="Número de cidades"
         />
       </section>
@@ -135,19 +135,19 @@ export const TravelingSalesman = ({ explanation }: LessonProps) => {
           <Stat
             label="Rotas testadas (força bruta)"
             value={optimal.permutations.toLocaleString("pt-BR")}
-            tone="text-amber-400"
+            tone="text-step-ink-400"
           />
           <Stat
             label="Rotas testadas (guloso)"
             value="1"
-            tone="text-emerald-400"
+            tone="text-primary-ink-400"
           />
           <Stat
             label="Guloso é mais longo em"
             value={
               excess < 0.05 ? "0%" : `${excess.toFixed(1).replace(".", ",")}%`
             }
-            tone={excess < 0.05 ? "text-emerald-400" : "text-rose-400"}
+            tone={excess < 0.05 ? "text-primary-ink-400" : "text-alert-ink-400"}
           />
         </div>
 
@@ -213,7 +213,7 @@ export const TravelingSalesman = ({ explanation }: LessonProps) => {
               key={hint.title}
               className="flex flex-col gap-1.5 rounded-2xl border border-zinc-800 bg-zinc-950/60 p-4"
             >
-              <span className="font-mono text-xs text-emerald-400">Pista {i + 1}</span>
+              <span className="font-mono text-xs text-primary-ink-400">Pista {i + 1}</span>
               <h3 className="text-sm font-semibold text-zinc-100">{hint.title}</h3>
               <p className="text-sm text-zinc-400">{hint.text}</p>
             </li>
@@ -227,7 +227,7 @@ export const TravelingSalesman = ({ explanation }: LessonProps) => {
           próximo aqui e a escolha gulosa das estações na página do{" "}
           <Link
             href="/app/algoritmo-guloso"
-            className="text-emerald-400 underline-offset-2 hover:underline"
+            className="text-primary-ink-400 underline-offset-2 hover:underline"
           >
             algoritmo guloso
           </Link>

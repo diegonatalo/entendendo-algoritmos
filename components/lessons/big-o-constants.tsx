@@ -85,7 +85,7 @@ export const BigOConstants = ({ explanation }: LessonProps) => {
         <label className="flex flex-col gap-1.5 text-sm text-zinc-300">
           <span className="flex items-center justify-between">
             Tamanho da lista
-            <span className="font-display text-2xl font-bold tracking-tight text-emerald-400">{fmtN(n)}</span>
+            <span className="font-display text-2xl font-bold tracking-tight text-primary-ink-400">{fmtN(n)}</span>
           </span>
           <input
             type="range"
@@ -93,7 +93,7 @@ export const BigOConstants = ({ explanation }: LessonProps) => {
             max={10}
             value={exponent}
             onChange={(e) => setExponent(Number(e.target.value))}
-            className="w-full accent-emerald-400"
+            className="w-full accent-primary-400"
           />
           <span className="text-xs text-zinc-500">de 10 até 10 bilhões de itens</span>
         </label>
@@ -104,17 +104,17 @@ export const BigOConstants = ({ explanation }: LessonProps) => {
           <Stat
             label="Busca simples"
             value={formatDuration(tLinear)}
-            tone={winner === "linear" ? "text-emerald-400" : "text-zinc-300"}
+            tone={winner === "linear" ? "text-primary-ink-400" : "text-zinc-300"}
           />
           <Stat
             label="Busca binária"
             value={formatDuration(tLog)}
-            tone={winner === "log" ? "text-emerald-400" : "text-zinc-300"}
+            tone={winner === "log" ? "text-primary-ink-400" : "text-zinc-300"}
           />
           <Stat
             label="Mais rápida aqui"
             value={winner === "linear" ? "Busca simples" : "Busca binária"}
-            tone="text-amber-400"
+            tone="text-step-ink-400"
             small
           />
         </div>
@@ -127,11 +127,11 @@ export const BigOConstants = ({ explanation }: LessonProps) => {
 
         <div className="flex flex-col gap-3 rounded-2xl border border-zinc-800 bg-zinc-950/60 p-4">
           <div className="flex flex-wrap gap-4 text-xs">
-            <span className="flex items-center gap-1.5 text-sky-400">
-              <span className="h-0.5 w-4 rounded bg-sky-400" /> Busca simples
+            <span className="flex items-center gap-1.5 text-info-ink-400">
+              <span className="h-0.5 w-4 rounded bg-info-400" /> Busca simples
             </span>
-            <span className="flex items-center gap-1.5 text-emerald-400">
-              <span className="h-0.5 w-4 rounded bg-emerald-400" /> Busca binária
+            <span className="flex items-center gap-1.5 text-primary-ink-400">
+              <span className="h-0.5 w-4 rounded bg-primary-400" /> Busca binária
             </span>
             <span className="text-zinc-500">eixo vertical em escala logarítmica</span>
           </div>

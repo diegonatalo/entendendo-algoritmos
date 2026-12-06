@@ -34,8 +34,8 @@ const names = Object.keys(SWAPS);
 
 const colorOfType = {
   start: "text-zinc-300",
-  process: "text-amber-400",
-  end: "text-emerald-400",
+  process: "text-step-ink-400",
+  end: "text-primary-ink-400",
 };
 
 const fmt = (cost: number) => (cost === Infinity ? "∞" : `R$ ${cost}`);
@@ -60,9 +60,9 @@ export const DijkstraSwaps = ({ explanation }: LessonProps) => {
 
   function nodeStyle(name: string) {
     if (!executed) return "fill-zinc-800 stroke-zinc-600";
-    if (onPath(name)) return "fill-emerald-500 stroke-emerald-300";
-    if (step.current === name) return "fill-amber-500 stroke-amber-300";
-    if (step.processed.includes(name)) return "fill-sky-900 stroke-sky-500";
+    if (onPath(name)) return "fill-primary-500 stroke-primary-line-300";
+    if (step.current === name) return "fill-step-500 stroke-step-line-300";
+    if (step.processed.includes(name)) return "fill-info-surface stroke-info-500";
     return "fill-zinc-800 stroke-zinc-600";
   }
 
@@ -88,7 +88,7 @@ export const DijkstraSwaps = ({ explanation }: LessonProps) => {
               setExecuted(false);
               setCurrentStep(0);
             }}
-            className="mt-0.5 h-5 w-5 shrink-0 accent-emerald-400"
+            className="mt-0.5 h-5 w-5 shrink-0 accent-primary-400"
           />
           <span>
             Criar um ciclo: permitir trocar o baixo de volta por um LP (R$ 2).
@@ -113,7 +113,7 @@ export const DijkstraSwaps = ({ explanation }: LessonProps) => {
             <Stat
               label="Custo mínimo"
               value={result.totalCost !== null ? `R$ ${result.totalCost}` : "—"}
-              tone="text-emerald-400"
+              tone="text-primary-ink-400"
             />
             <Stat
               label="Trocas"
@@ -129,9 +129,9 @@ export const DijkstraSwaps = ({ explanation }: LessonProps) => {
           </div>
 
           <div className="flex flex-wrap gap-4 text-xs text-zinc-400">
-            <Legend color="bg-amber-500" text="Item mais barato agora" />
-            <Legend color="bg-sky-900 ring-1 ring-sky-500" text="Já processado" />
-            <Legend color="bg-emerald-500" text="Trocas escolhidas" />
+            <Legend color="bg-step-500" text="Item mais barato agora" />
+            <Legend color="bg-info-surface ring-1 ring-info-500" text="Já processado" />
+            <Legend color="bg-primary-500" text="Trocas escolhidas" />
           </div>
 
           <div className="flex flex-col gap-4 rounded-2xl border border-zinc-800 bg-zinc-950/60 p-4">
@@ -157,7 +157,7 @@ export const DijkstraSwaps = ({ explanation }: LessonProps) => {
                   textClassName: dark ? "fill-black" : "fill-zinc-100",
                   value: {
                     text: fmt(step.costs[name]),
-                    className: dark ? "fill-black" : "fill-amber-400",
+                    className: dark ? "fill-black" : "fill-step-ink-400",
                   },
                 };
               })}
@@ -191,7 +191,7 @@ export const DijkstraSwaps = ({ explanation }: LessonProps) => {
                   {names.map((name) => (
                     <tr key={name} className="border-t border-zinc-800">
                       <td className="py-2 pr-4 text-zinc-300">{name}</td>
-                      <td className={`py-2 pr-4 ${step.costs[name] === Infinity ? "text-zinc-500" : "text-amber-400"}`}>
+                      <td className={`py-2 pr-4 ${step.costs[name] === Infinity ? "text-zinc-500" : "text-step-ink-400"}`}>
                         {fmt(step.costs[name])}
                       </td>
                       <td className="py-2 pr-4 text-zinc-400">{step.parents[name] ?? "—"}</td>

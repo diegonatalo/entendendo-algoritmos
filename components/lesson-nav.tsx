@@ -9,7 +9,7 @@ const Item = ({ page, direction }: { page: Chapter; direction: "previous" | "nex
   <Link
     href={page.href}
     className={cn(
-      "flex min-w-0 flex-1 basis-60 flex-col gap-0.5 rounded-2xl border border-zinc-800 px-5 py-4 transition-colors hover:border-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400",
+      "flex min-w-0 flex-1 basis-60 flex-col gap-0.5 rounded-2xl border border-zinc-800 px-5 py-4 transition-colors hover:border-primary-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
       direction === "next" && "text-right",
     )}
   >

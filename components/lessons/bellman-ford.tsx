@@ -70,7 +70,7 @@ export const BellmanFord = ({ explanation }: LessonProps) => {
               setExecuted(false);
               setCurrentStep(0);
             }}
-            className="mt-0.5 h-5 w-5 shrink-0 accent-emerald-400"
+            className="mt-0.5 h-5 w-5 shrink-0 accent-primary-400"
           />
           <span>
             Adicionar a aresta a → b (peso 1). Com b → a (−2), o ciclo a → b →
@@ -98,7 +98,7 @@ export const BellmanFord = ({ explanation }: LessonProps) => {
                   ? `${dj.totalCost} (${dj.path.join(" → ")})`
                   : "sem caminho"
               }
-              tone="text-amber-400"
+              tone="text-step-ink-400"
               small
             />
             <Stat
@@ -110,13 +110,13 @@ export const BellmanFord = ({ explanation }: LessonProps) => {
                     ? `${bf.costs[END]} (${bf.path.join(" → ")})`
                     : "sem caminho"
               }
-              tone={bf.negativeCycle ? "text-red-400" : "text-emerald-400"}
+              tone={bf.negativeCycle ? "text-danger-ink-400" : "text-primary-ink-400"}
               small
             />
           </div>
 
           {!bf.negativeCycle && dj.totalCost !== null && dj.totalCost !== bf.costs[END] && (
-            <p className="rounded-2xl border border-amber-400/40 bg-amber-400/10 px-4 py-3 text-sm text-amber-200">
+            <p className="rounded-2xl border border-step-400/40 bg-step-400/10 px-4 py-3 text-sm text-step-ink-200">
               O Dijkstra errou: tratou o custo de &quot;a&quot; como final ao processá-lo e nunca
               reviu esse valor, então perdeu o caminho inicio → b → a → fim, mais barato
               por causa da aresta negativa.
@@ -124,15 +124,15 @@ export const BellmanFord = ({ explanation }: LessonProps) => {
           )}
 
           <div className="flex flex-wrap gap-4 text-xs text-zinc-400">
-            <Legend color="bg-amber-500" text="Aresta sendo relaxada" />
-            <Legend color="bg-emerald-500" text="Caminho final" />
-            <Legend color="bg-red-400" text="Peso negativo" />
+            <Legend color="bg-step-500" text="Aresta sendo relaxada" />
+            <Legend color="bg-primary-500" text="Caminho final" />
+            <Legend color="bg-danger-400" text="Peso negativo" />
           </div>
 
           <div className="flex flex-col gap-4 rounded-2xl border border-zinc-800 bg-zinc-950/60 p-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <StepDescription
-                className={`text-sm font-medium ${step.improved ? "text-emerald-400" : "text-zinc-300"}`}
+                className={`text-sm font-medium ${step.improved ? "text-primary-ink-400" : "text-zinc-300"}`}
               >
                 {step.description}
               </StepDescription>
@@ -153,12 +153,12 @@ export const BellmanFord = ({ explanation }: LessonProps) => {
                 return {
                   name,
                   className: inPath
-                    ? "fill-emerald-500 stroke-emerald-300"
+                    ? "fill-primary-500 stroke-primary-line-300"
                     : "fill-zinc-800 stroke-zinc-600",
-                  textClassName: inPath ? "fill-emerald-950" : "fill-zinc-100",
+                  textClassName: inPath ? "fill-primary-950" : "fill-zinc-100",
                   value: {
                     text: fmt(step.costs[name]),
-                    className: inPath ? "fill-emerald-950" : "fill-amber-400",
+                    className: inPath ? "fill-primary-950" : "fill-step-ink-400",
                   },
                 };
               })}
@@ -173,7 +173,7 @@ export const BellmanFord = ({ explanation }: LessonProps) => {
                       ? "path"
                       : "idle",
                   labelClassName:
-                    edge.weight < 0 ? "fill-red-400" : "fill-zinc-400",
+                    edge.weight < 0 ? "fill-danger-mark-400" : "fill-zinc-400",
                 }),
               )}
             />

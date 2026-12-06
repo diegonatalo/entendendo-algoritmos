@@ -76,7 +76,7 @@ export const DynamicProgramming = ({ explanation }: LessonProps) => {
               }}
               className={`cursor-pointer rounded-xl border px-4 py-2 text-sm transition-colors ${
                 i === index
-                  ? "border-emerald-500/60 bg-emerald-500/10 text-emerald-300"
+                  ? "border-primary-500/60 bg-primary-500/10 text-primary-ink-300"
                   : "border-zinc-700 text-zinc-300 hover:border-zinc-500"
               }`}
             >
@@ -115,12 +115,12 @@ export const DynamicProgramming = ({ explanation }: LessonProps) => {
             <Stat
               label="Melhor valor (dinâmica)"
               value={money(dp.totalValue)}
-              tone="text-emerald-400"
+              tone="text-primary-ink-400"
             />
             <Stat
               label="Guloso (maior valor)"
               value={money(greedyResult.totalValue)}
-              tone="text-amber-400"
+              tone="text-step-ink-400"
             />
             <Stat
               label="Célula"
@@ -132,7 +132,7 @@ export const DynamicProgramming = ({ explanation }: LessonProps) => {
           <div className="flex flex-col gap-4 rounded-2xl border border-zinc-800 bg-zinc-950/60 p-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <StepDescription
-                className={`text-sm font-medium ${step.usedItem ? "text-amber-400" : "text-zinc-300"}`}
+                className={`text-sm font-medium ${step.usedItem ? "text-step-ink-400" : "text-zinc-300"}`}
               >
                 {step.description}
               </StepDescription>
@@ -171,9 +171,9 @@ export const DynamicProgramming = ({ explanation }: LessonProps) => {
                             key={c}
                             className={`rounded-lg px-2 py-2.5 font-mono text-xs tabular-nums transition-colors ${
                               chosen
-                                ? "bg-emerald-500 font-semibold text-emerald-950"
+                                ? "bg-primary-500 font-semibold text-primary-950"
                                 : current
-                                  ? "bg-amber-500 font-semibold text-amber-950"
+                                  ? "bg-step-500 font-semibold text-step-950"
                                   : filled
                                     ? "bg-zinc-800 text-zinc-200"
                                     : "bg-zinc-900 text-zinc-700"
@@ -199,8 +199,8 @@ export const DynamicProgramming = ({ explanation }: LessonProps) => {
             <div
               className={`flex flex-col gap-2 rounded-2xl border p-4 text-sm ${
                 dp.totalValue > greedyResult.totalValue
-                  ? "border-amber-500/40 bg-amber-500/10 text-zinc-200"
-                  : "border-emerald-500/30 bg-emerald-500/5 text-zinc-300"
+                  ? "border-step-500/40 bg-step-500/10 text-zinc-200"
+                  : "border-primary-500/30 bg-primary-500/5 text-zinc-300"
               }`}
             >
               <div className="font-medium">

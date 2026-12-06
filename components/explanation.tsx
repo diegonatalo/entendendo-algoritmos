@@ -18,7 +18,7 @@ const Blocks = ({ blocks }: { blocks: Block[] }) => {
       {blocks.map((b, i) => {
         if (b.type === "title") {
           return (
-            <h3 key={i} className="mt-2 font-mono text-xs font-semibold uppercase tracking-[0.08em] text-emerald-400">
+            <h3 key={i} className="mt-2 font-mono text-xs font-semibold uppercase tracking-[0.08em] text-primary-ink-400">
               {b.text}
             </h3>
           );
@@ -36,7 +36,7 @@ const Blocks = ({ blocks }: { blocks: Block[] }) => {
           return (
             <p
               key={i}
-              className="rounded-xl bg-emerald-400/10 px-4 py-3 text-sm text-zinc-100"
+              className="rounded-xl bg-primary-400/10 px-4 py-3 text-sm text-zinc-100"
             >
               {b.text}
             </p>
@@ -83,8 +83,8 @@ export const Explanation = ({
                 aria-controls={panelId(n.id)}
                 onClick={() => setLevel(active ? null : n.id)}
                 className={cn(
-                  "flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-2 rounded-full px-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400",
-                  active ? "bg-emerald-400 text-emerald-950" : "text-zinc-400 hover:bg-zinc-900 hover:text-zinc-50",
+                  "flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-2 rounded-full px-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+                  active ? "bg-primary-400 text-primary-950" : "text-zinc-400 hover:bg-zinc-900 hover:text-zinc-50",
                 )}
               >
                 <span>{n.label}</span>

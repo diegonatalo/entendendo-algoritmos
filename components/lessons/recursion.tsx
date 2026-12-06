@@ -6,9 +6,9 @@ import { factorial } from "@/lib/factorial";
 import { useState } from "react";
 
 const colorOfType = {
-  push: "text-amber-400",
-  base: "text-sky-400",
-  returns: "text-emerald-400",
+  push: "text-step-ink-400",
+  base: "text-info-ink-400",
+  returns: "text-primary-ink-400",
 };
 
 export const Recursion = ({ explanation }: LessonProps) => {
@@ -66,12 +66,12 @@ export const Recursion = ({ explanation }: LessonProps) => {
             <Stat
               label="Resultado"
               value={result.result.toLocaleString("pt-BR")}
-              tone="text-emerald-400"
+              tone="text-primary-ink-400"
             />
             <Stat
               label="Chamadas"
               value={String(n)}
-              tone="text-amber-400"
+              tone="text-step-ink-400"
             />
             <Stat
               label="Passo"
@@ -96,7 +96,7 @@ export const Recursion = ({ explanation }: LessonProps) => {
                     key={i}
                     className={`flex items-center justify-between rounded-lg px-4 py-2 font-mono text-sm ${
                       top
-                        ? "bg-amber-500 font-semibold text-amber-950 ring-2 ring-amber-300"
+                        ? "bg-step-500 font-semibold text-step-950 ring-2 ring-step-300"
                         : "bg-zinc-800 text-zinc-300"
                     }`}
                   >

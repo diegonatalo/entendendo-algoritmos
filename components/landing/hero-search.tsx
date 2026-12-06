@@ -36,7 +36,7 @@ export const HeroSearch = () => {
   return (
     <figure className="m-0 flex flex-col gap-6 rounded-3xl border border-zinc-800 bg-zinc-900 p-5 shadow-[0_40px_90px_-40px_rgb(0_0_0/0.6)] sm:p-7">
       <div className="flex flex-wrap items-center gap-3">
-        <span aria-hidden className={cn("h-2 w-2 rounded-full bg-emerald-400", playing && "animate-blink")} />
+        <span aria-hidden className={cn("h-2 w-2 rounded-full bg-primary-400", playing && "animate-blink")} />
         <span className="font-mono text-sm font-semibold">buscaBinaria(lista, {DEMO_TARGET})</span>
         <span className="ml-auto font-mono text-xs text-zinc-500">
           passo {current + 1} de {STEPS.length}
@@ -45,7 +45,7 @@ export const HeroSearch = () => {
           type="button"
           onClick={() => setChoice(!playing)}
           aria-label={playing ? "Pausar a animação" : "Continuar a animação"}
-          className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-zinc-700 hover:border-zinc-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400"
+          className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-zinc-700 hover:border-zinc-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
         >
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
             {playing ? (
@@ -76,12 +76,12 @@ export const HeroSearch = () => {
                   out && "border-zinc-800 text-zinc-500 line-through opacity-35",
                   !out && !middle && "border-zinc-700 bg-zinc-800 text-zinc-100",
                   middle &&
-                    "-translate-y-1.5 border-emerald-400 bg-emerald-400 font-bold text-emerald-950 shadow-[0_14px_34px_-12px_rgb(52_211_153/0.7)]",
+                    "-translate-y-1.5 border-primary-400 bg-primary-400 font-bold text-primary-950 shadow-[0_14px_34px_-12px_rgb(52_211_153/0.7)]",
                 )}
               >
                 {value}
               </span>
-              <span className="h-4 font-mono text-[9px] font-semibold text-violet-400 sm:text-[11px]">
+              <span className="h-4 font-mono text-[9px] font-semibold text-pointer-ink-400 sm:text-[11px]">
                 {pointer(index, step)}
               </span>
             </div>
@@ -89,7 +89,7 @@ export const HeroSearch = () => {
         })}
       </div>
 
-      <p className="m-0 rounded-xl bg-emerald-400/10 px-4 py-3.5 font-mono text-sm">{step.verdict}</p>
+      <p className="m-0 rounded-xl bg-primary-400/10 px-4 py-3.5 font-mono text-sm">{step.verdict}</p>
 
       <ol className="m-0 flex list-none flex-col gap-0.5 p-0">
         {STEPS.map((s, i) => (
@@ -116,7 +116,7 @@ export const HeroSearch = () => {
           {DEMO_LIST.length} itens → no máximo <b className="text-zinc-100">{maxAttempts(DEMO_LIST.length)} passos</b>
         </span>
         <span>
-          1 bilhão → no máximo <b className="text-emerald-400">{maxAttempts(1_000_000_000)} passos</b>
+          1 bilhão → no máximo <b className="text-primary-ink-400">{maxAttempts(1_000_000_000)} passos</b>
         </span>
       </figcaption>
     </figure>

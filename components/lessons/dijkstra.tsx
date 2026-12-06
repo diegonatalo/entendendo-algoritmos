@@ -32,8 +32,8 @@ const names = Object.keys(GRAPH);
 
 const colorOfType = {
   start: "text-zinc-300",
-  process: "text-amber-400",
-  end: "text-emerald-400",
+  process: "text-step-ink-400",
+  end: "text-primary-ink-400",
 };
 
 export const Dijkstra = ({ explanation }: LessonProps) => {
@@ -49,16 +49,16 @@ export const Dijkstra = ({ explanation }: LessonProps) => {
   const edgeOnPath = (from: string, to: string) => !!final && isPathEdge(result.path, from, to);
 
   function nodeStyle(name: string) {
-    if (onPath(name)) return "fill-emerald-500 stroke-emerald-300";
-    if (step?.current === name) return "fill-amber-500 stroke-amber-300";
+    if (onPath(name)) return "fill-primary-500 stroke-primary-line-300";
+    if (step?.current === name) return "fill-step-500 stroke-step-line-300";
     if (step?.processed.includes(name))
-      return "fill-sky-900 stroke-sky-500";
+      return "fill-info-surface stroke-info-500";
     return "fill-zinc-800 stroke-zinc-600";
   }
 
   function nodeText(name: string) {
-    if (onPath(name)) return "fill-emerald-950";
-    if (step?.current === name) return "fill-amber-950";
+    if (onPath(name)) return "fill-primary-950";
+    if (step?.current === name) return "fill-step-950";
     return "fill-zinc-100";
   }
 
@@ -98,7 +98,7 @@ export const Dijkstra = ({ explanation }: LessonProps) => {
                   ? String(result.totalCost)
                   : "—"
               }
-              tone="text-emerald-400"
+              tone="text-primary-ink-400"
             />
             <Stat
               label="Caminho"
@@ -114,9 +114,9 @@ export const Dijkstra = ({ explanation }: LessonProps) => {
           </div>
 
           <div className="flex flex-wrap gap-4 text-xs text-zinc-400">
-            <Legend color="bg-amber-500" text="Nó mais barato (atual)" />
-            <Legend color="bg-sky-900 ring-1 ring-sky-500" text="Já processado" />
-            <Legend color="bg-emerald-500" text="Caminho final" />
+            <Legend color="bg-step-500" text="Nó mais barato (atual)" />
+            <Legend color="bg-info-surface ring-1 ring-info-500" text="Já processado" />
+            <Legend color="bg-primary-500" text="Caminho final" />
           </div>
 
           <div className="flex flex-col gap-4 rounded-2xl border border-zinc-800 bg-zinc-950/60 p-4">
@@ -166,7 +166,7 @@ export const Dijkstra = ({ explanation }: LessonProps) => {
                     <tr key={name} className="border-t border-zinc-800">
                       <td className="py-2 pr-4 text-zinc-300">{name}</td>
                       <td
-                        className={`py-2 pr-4 ${step.costs[name] === Infinity ? "text-zinc-500" : "text-amber-400"}`}
+                        className={`py-2 pr-4 ${step.costs[name] === Infinity ? "text-zinc-500" : "text-step-ink-400"}`}
                       >
                         {format(step.costs[name])}
                       </td>

@@ -84,7 +84,7 @@ export const KnnRegressionPage = ({ explanation }: LessonProps) => {
                     cx={plotX(p.x)}
                     cy={plotY(p.y)}
                     r={4.2}
-                    className={`fill-amber-500 ${neighbor ? "stroke-zinc-100" : "stroke-transparent"}`}
+                    className={`fill-step-500 ${neighbor ? "stroke-zinc-100" : "stroke-transparent"}`}
                     fillOpacity={opacity(p.value)}
                     strokeWidth={0.8}
                   />
@@ -109,7 +109,7 @@ export const KnnRegressionPage = ({ explanation }: LessonProps) => {
                   cx={plotX(created.x)}
                   cy={plotY(created.y)}
                   r={5}
-                  className="fill-emerald-500 stroke-zinc-100"
+                  className="fill-primary-500 stroke-zinc-100"
                   strokeWidth={1}
                 />
                 <text
@@ -118,7 +118,7 @@ export const KnnRegressionPage = ({ explanation }: LessonProps) => {
                   textAnchor="middle"
                   dominantBaseline="central"
                   fontSize={3.6}
-                  className="fill-emerald-950 font-mono font-semibold"
+                  className="fill-primary-950 font-mono font-semibold"
                 >
                   {Math.round(result.average)}
                 </text>
@@ -133,7 +133,7 @@ export const KnnRegressionPage = ({ explanation }: LessonProps) => {
               <span className="text-sm text-zinc-400">
                 Previsão para o dia (movimento {created.x}, temperatura {created.y}):
               </span>
-              <span className="text-xl font-semibold text-emerald-400">
+              <span className="text-xl font-semibold text-primary-ink-400">
                 {Math.round(result.average)} pães
               </span>
             </div>
@@ -152,7 +152,7 @@ export const KnnRegressionPage = ({ explanation }: LessonProps) => {
                   <span className="w-5 font-mono text-xs text-zinc-500">
                     {i + 1}.
                   </span>
-                  <span className="w-20 text-amber-400">
+                  <span className="w-20 text-step-ink-400">
                     {point.value} pães
                   </span>
                   <span className="font-mono text-xs text-zinc-500">

@@ -34,7 +34,7 @@ export const BigO = ({ explanation }: LessonProps) => {
       <section className="fade-up flex flex-col gap-4 rounded-3xl border border-zinc-800 bg-zinc-900 p-5 sm:p-6">
         <label className="flex items-center justify-between text-sm text-zinc-300">
           <span>Tamanho da entrada (n)</span>
-          <span className="font-display text-2xl font-bold tracking-tight text-emerald-400">{n}</span>
+          <span className="font-display text-2xl font-bold tracking-tight text-primary-ink-400">{n}</span>
         </label>
         <input
           type="range"
@@ -42,7 +42,7 @@ export const BigO = ({ explanation }: LessonProps) => {
           max={100}
           value={n}
           onChange={(e) => setN(Number(e.target.value))}
-          className="w-full accent-emerald-400"
+          className="w-full accent-primary-400"
           aria-label="Tamanho da entrada (n)"
         />
       </section>

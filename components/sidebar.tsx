@@ -11,7 +11,7 @@ import { cn } from "@/lib/cn";
 const groups = chapterGroups();
 
 const focusRing =
-  "focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-violet-400";
+  "focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus";
 
 const List = ({ onNavigate }: { onNavigate?: () => void }) => {
   const pathname = usePathname();
@@ -33,7 +33,7 @@ const List = ({ onNavigate }: { onNavigate?: () => void }) => {
       "flex min-h-10 items-center gap-2.5 rounded-xl px-3 text-sm transition-colors",
       focusRing,
       active
-        ? "bg-emerald-400/10 font-semibold text-zinc-50 before:h-1.5 before:w-1.5 before:shrink-0 before:rounded-sm before:bg-emerald-400"
+        ? "bg-primary-400/10 font-semibold text-zinc-50 before:h-1.5 before:w-1.5 before:shrink-0 before:rounded-sm before:bg-primary-400"
         : "text-zinc-400 hover:bg-zinc-900 hover:text-zinc-50",
     );
 
@@ -74,7 +74,7 @@ const List = ({ onNavigate }: { onNavigate?: () => void }) => {
                     : cn("cursor-pointer hover:bg-zinc-900 hover:text-zinc-50", isOpen ? "font-semibold text-zinc-50" : "text-zinc-400"),
                 )}
               >
-                <span aria-hidden className={cn("w-5 font-mono text-xs", isOpen ? "text-emerald-400" : "text-zinc-500")}>
+                <span aria-hidden className={cn("w-5 font-mono text-xs", isOpen ? "text-primary-ink-400" : "text-zinc-500")}>
                   {String(group.number).padStart(2, "0")}
                 </span>
                 <span className="flex-1">

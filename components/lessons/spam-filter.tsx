@@ -59,7 +59,7 @@ export const SpamFilter = ({ explanation }: LessonProps) => {
         <label className="flex flex-col gap-1.5 text-sm text-zinc-300">
           Mensagem a classificar
           <textarea
-            className="min-h-24 w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-zinc-100 outline-none transition-colors focus:border-emerald-400 focus:ring-4 focus:ring-emerald-400/20"
+            className="min-h-24 w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-zinc-100 outline-none transition-colors focus:border-primary-400 focus:ring-4 focus:ring-primary-400/20"
             value={text}
             onChange={(e) => setText(e.target.value)}
             maxLength={300}
@@ -70,7 +70,7 @@ export const SpamFilter = ({ explanation }: LessonProps) => {
             <button
               key={e}
               onClick={() => setText(e)}
-              className="min-h-11 cursor-pointer rounded-full border border-zinc-700 px-4 text-xs text-zinc-300 transition-colors hover:border-zinc-500 hover:text-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400"
+              className="min-h-11 cursor-pointer rounded-full border border-zinc-700 px-4 text-xs text-zinc-300 transition-colors hover:border-zinc-500 hover:text-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
             >
               {e}
             </button>
@@ -84,10 +84,10 @@ export const SpamFilter = ({ explanation }: LessonProps) => {
             <Stat
               label="Classificação"
               value={knownItems === 0 ? "Sem palavras conhecidas" : spam ? "Spam" : "Mensagem normal"}
-              tone={knownItems === 0 ? "text-zinc-400" : spam ? "text-red-400" : "text-emerald-400"}
+              tone={knownItems === 0 ? "text-zinc-400" : spam ? "text-danger-ink-400" : "text-primary-ink-400"}
               small={knownItems === 0}
             />
-            <Stat label="Chance de spam" value={pct(result.spamProbability)} tone="text-amber-400" />
+            <Stat label="Chance de spam" value={pct(result.spamProbability)} tone="text-step-ink-400" />
             <Stat
               label="Palavras conhecidas"
               value={`${knownItems} de ${result.words.length}`}
@@ -100,9 +100,9 @@ export const SpamFilter = ({ explanation }: LessonProps) => {
               <span>Normal</span>
               <span>Spam</span>
             </div>
-            <div className="h-3 overflow-hidden rounded-full bg-emerald-500/30">
+            <div className="h-3 overflow-hidden rounded-full bg-primary-500/30">
               <div
-                className="h-full bg-red-500 transition-all"
+                className="h-full bg-danger-500 transition-all"
                 style={{ width: `${result.spamProbability * 100}%` }}
               />
             </div>
@@ -134,7 +134,7 @@ export const SpamFilter = ({ explanation }: LessonProps) => {
                           <td className="px-4 py-2.5 text-right text-zinc-400">{num(p.pNormal)}</td>
                           <td
                             className={`px-4 py-2.5 font-sans ${
-                              ratio > 1.01 ? "text-red-400" : ratio < 0.99 ? "text-emerald-400" : "text-zinc-500"
+                              ratio > 1.01 ? "text-danger-ink-400" : ratio < 0.99 ? "text-primary-ink-400" : "text-zinc-500"
                             }`}
                           >
                             {ratio > 1.01 ? "spam" : ratio < 0.99 ? "normal" : "neutra"}
@@ -168,7 +168,7 @@ export const SpamFilter = ({ explanation }: LessonProps) => {
               key={String(isSpam)}
               className="flex flex-col gap-2 rounded-2xl border border-zinc-800 bg-zinc-950/60 p-4"
             >
-              <div className={`text-xs font-medium uppercase tracking-wider ${isSpam ? "text-red-400" : "text-emerald-400"}`}>
+              <div className={`text-xs font-medium uppercase tracking-wider ${isSpam ? "text-danger-ink-400" : "text-primary-ink-400"}`}>
                 {isSpam ? "Spam" : "Normal"}
               </div>
               <ul className="flex flex-col gap-1 text-sm text-zinc-400">

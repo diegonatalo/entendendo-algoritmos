@@ -21,7 +21,7 @@ export const curves: BigOCurve[] = [
     name: "Logarítmico",
     example: "Busca binária",
     color: "#34d399",
-    textColor: "text-emerald-400",
+    textColor: "text-primary-ink-400",
     steps: (n) => Math.log2(n),
   },
   {
@@ -30,7 +30,7 @@ export const curves: BigOCurve[] = [
     name: "Linear",
     example: "Busca simples",
     color: "#38bdf8",
-    textColor: "text-sky-400",
+    textColor: "text-info-ink-400",
     steps: (n) => n,
   },
   {
@@ -39,7 +39,7 @@ export const curves: BigOCurve[] = [
     name: "Linearítmico",
     example: "Quicksort (caso médio)",
     color: "#a78bfa",
-    textColor: "text-violet-400",
+    textColor: "text-pointer-ink-400",
     steps: (n) => n * Math.log2(n),
   },
   {
@@ -48,7 +48,7 @@ export const curves: BigOCurve[] = [
     name: "Quadrático",
     example: "Ordenação por seleção",
     color: "#fbbf24",
-    textColor: "text-amber-400",
+    textColor: "text-step-ink-400",
     steps: (n) => n * n,
   },
   {
@@ -57,7 +57,7 @@ export const curves: BigOCurve[] = [
     name: "Fatorial",
     example: "Caixeiro-viajante (força bruta)",
     color: "#fb7185",
-    textColor: "text-rose-400",
+    textColor: "text-alert-ink-400",
     steps: (n) => factorialNumber(n),
   },
 ];

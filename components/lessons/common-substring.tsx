@@ -77,7 +77,7 @@ export const CommonSubstring = ({ explanation }: LessonProps) => {
               onClick={() => setMode(m)}
               className={`cursor-pointer rounded-xl border px-4 py-2 text-sm transition-colors ${
                 m === mode
-                  ? "border-emerald-500/60 bg-emerald-500/10 text-emerald-300"
+                  ? "border-primary-500/60 bg-primary-500/10 text-primary-ink-300"
                   : "border-zinc-700 text-zinc-300 hover:border-zinc-500"
               }`}
             >
@@ -106,7 +106,7 @@ export const CommonSubstring = ({ explanation }: LessonProps) => {
             />
           </label>
         </div>
-        {error && <p className="text-sm text-red-400">{error}</p>}
+        {error && <p className="text-sm text-danger-ink-400">{error}</p>}
         <button
           className={primaryButton}
           type="submit"
@@ -125,12 +125,12 @@ export const CommonSubstring = ({ explanation }: LessonProps) => {
                   : "Maior subsequência"
               }
               value={data.result ? `"${data.result}"` : "nenhuma"}
-              tone="text-emerald-400"
+              tone="text-primary-ink-400"
             />
             <Stat
               label="Tamanho"
               value={String(data.result.length)}
-              tone="text-amber-400"
+              tone="text-step-ink-400"
             />
             <Stat
               label="Célula"
@@ -142,7 +142,7 @@ export const CommonSubstring = ({ explanation }: LessonProps) => {
           <div className="flex flex-col gap-4 rounded-2xl border border-zinc-800 bg-zinc-950/60 p-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <StepDescription
-                className={`font-mono text-sm ${step.equal ? "text-amber-400" : "text-zinc-300"}`}
+                className={`font-mono text-sm ${step.equal ? "text-step-ink-400" : "text-zinc-300"}`}
               >
                 {step.description}
               </StepDescription>
@@ -184,9 +184,9 @@ export const CommonSubstring = ({ explanation }: LessonProps) => {
                             key={j}
                             className={`h-10 w-10 rounded-lg font-mono text-sm tabular-nums transition-colors ${
                               ofResult
-                                ? "bg-emerald-500 font-semibold text-emerald-950"
+                                ? "bg-primary-500 font-semibold text-primary-950"
                                 : current
-                                  ? "bg-amber-500 font-semibold text-amber-950"
+                                  ? "bg-step-500 font-semibold text-step-950"
                                   : filled
                                     ? "bg-zinc-800 text-zinc-200"
                                     : "bg-zinc-900 text-zinc-700"

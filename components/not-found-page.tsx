@@ -61,7 +61,7 @@ export const NotFoundPage = () => {
               className={cn(
                 "flex h-10 flex-1 items-center justify-center rounded-md border font-mono text-[11px] sm:h-14 sm:rounded-[11px] sm:text-sm",
                 n === null
-                  ? "border-[1.5px] border-dashed border-violet-400 font-bold text-violet-400"
+                  ? "border-[1.5px] border-dashed border-pointer-400 font-bold text-pointer-ink-400"
                   : "border-zinc-800 text-zinc-500 line-through opacity-40",
               )}
             >
@@ -69,7 +69,7 @@ export const NotFoundPage = () => {
             </span>
           ))}
         </div>
-        <p className="font-mono text-sm text-emerald-400">404 · página não encontrada</p>
+        <p className="font-mono text-sm text-primary-ink-400">404 · página não encontrada</p>
         <h1 className="text-5xl font-extrabold leading-[0.95] tracking-tighter text-balance sm:text-7xl">
           Procuramos na lista inteira e <span className="marker">não achamos</span>.
         </h1>
@@ -101,13 +101,13 @@ export const NotFoundPage = () => {
                 <li key={c.href}>
                   <Link
                     href={c.href}
-                    className="flex items-center justify-between gap-4 rounded-2xl border border-zinc-800 bg-zinc-900 px-5 py-4 transition-colors hover:border-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400"
+                    className="flex items-center justify-between gap-4 rounded-2xl border border-zinc-800 bg-zinc-900 px-5 py-4 transition-colors hover:border-primary-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                   >
                     <span className="flex flex-col">
                       <span className="font-semibold">{c.title}</span>
                       <span className="font-mono text-xs text-zinc-500">{c.href}</span>
                     </span>
-                    <span aria-hidden className="text-emerald-400">
+                    <span aria-hidden className="text-primary-ink-400">
                       →
                     </span>
                   </Link>

@@ -102,7 +102,7 @@ export const DivideAndConquer = ({ explanation }: LessonProps) => {
               />
             </label>
           </div>
-          {error && <p className="text-sm text-red-400">{error}</p>}
+          {error && <p className="text-sm text-danger-ink-400">{error}</p>}
           <button className={primaryButton} type="submit">
             Dividir o terreno
           </button>
@@ -114,12 +114,12 @@ export const DivideAndConquer = ({ explanation }: LessonProps) => {
               <Stat
                 label="MDC"
                 value={String(result.gcd)}
-                tone="text-emerald-400"
+                tone="text-primary-ink-400"
               />
               <Stat
                 label="Quadrados no fim"
                 value={String(result.squares.length)}
-                tone="text-amber-400"
+                tone="text-step-ink-400"
               />
               <Stat
                 label="Passo"
@@ -130,7 +130,7 @@ export const DivideAndConquer = ({ explanation }: LessonProps) => {
 
             <div className="flex flex-col gap-4 rounded-2xl border border-zinc-800 bg-zinc-950/60 p-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <StepDescription className="text-sm font-medium text-amber-400">{step.description}</StepDescription>
+                <StepDescription className="text-sm font-medium text-step-ink-400">{step.description}</StepDescription>
                 <StepControls currentStep={currentStep} total={result.steps.length} onChange={setCurrentStep} />
               </div>
 
@@ -188,7 +188,7 @@ export const DivideAndConquer = ({ explanation }: LessonProps) => {
               placeholder="Ex.: 2, 4, 6"
             />
           </label>
-          {listError && <p className="text-sm text-red-400">{listError}</p>}
+          {listError && <p className="text-sm text-danger-ink-400">{listError}</p>}
           <button className={primaryButton} type="submit">
             Somar recursivamente
           </button>
@@ -202,7 +202,7 @@ export const DivideAndConquer = ({ explanation }: LessonProps) => {
               <li
                 key={c.depth}
                 style={{ paddingLeft: `${c.depth * 1.25}rem` }}
-                className={base ? "text-sky-400" : "text-zinc-300"}
+                className={base ? "text-info-ink-400" : "text-zinc-300"}
               >
                 soma([{c.list.join(", ")}]) ={" "}
                 {base ? (
@@ -210,7 +210,7 @@ export const DivideAndConquer = ({ explanation }: LessonProps) => {
                 ) : (
                   <span>
                     {first} + soma([{remainder.join(", ")}]) ={" "}
-                    <span className="text-emerald-400">{c.result}</span>
+                    <span className="text-primary-ink-400">{c.result}</span>
                   </span>
                 )}
               </li>

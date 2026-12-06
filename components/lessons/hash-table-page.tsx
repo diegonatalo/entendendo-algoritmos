@@ -195,11 +195,11 @@ export const HashTablePage = ({ explanation }: LessonProps) => {
           <Stat
             label="Fator de carga"
             value={load.toFixed(2)}
-            tone={load > 0.75 ? "text-red-400" : "text-emerald-400"}
+            tone={load > 0.75 ? "text-danger-ink-400" : "text-primary-ink-400"}
           />
         </div>
         {load > 0.75 && (
-          <p className="text-sm text-red-400">
+          <p className="text-sm text-danger-ink-400">
             Fator de carga alto: aumentam as colisões. Experimente dobrar o
             tamanho da tabela.
           </p>
@@ -209,10 +209,10 @@ export const HashTablePage = ({ explanation }: LessonProps) => {
           <p
             className={`rounded-xl border px-4 py-3 text-sm ${
               highlight.tone === "ok"
-                ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-200"
+                ? "border-primary-500/40 bg-primary-500/10 text-primary-ink-200"
                 : highlight.tone === "collision"
-                  ? "border-amber-500/40 bg-amber-500/10 text-amber-200"
-                  : "border-red-500/40 bg-red-500/10 text-red-200"
+                  ? "border-step-500/40 bg-step-500/10 text-step-ink-200"
+                  : "border-danger-500/40 bg-danger-500/10 text-danger-ink-200"
             }`}
           >
             {highlight.message}
@@ -227,7 +227,7 @@ export const HashTablePage = ({ explanation }: LessonProps) => {
                 key={i}
                 className={`flex items-center gap-3 rounded-xl border p-2 transition-colors ${
                   active
-                    ? "border-amber-500/60 bg-amber-500/5"
+                    ? "border-step-500/60 bg-step-500/5"
                     : "border-zinc-800 bg-zinc-900/40"
                 }`}
               >
@@ -244,7 +244,7 @@ export const HashTablePage = ({ explanation }: LessonProps) => {
                         <span
                           className={`rounded-lg px-3 py-1.5 font-mono text-xs ${
                             active && input.key === highlight?.key
-                              ? "bg-amber-500 font-semibold text-amber-950"
+                              ? "bg-step-500 font-semibold text-step-950"
                               : "bg-zinc-800 text-zinc-300"
                           }`}
                         >
