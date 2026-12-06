@@ -39,6 +39,28 @@
       "color": "10b981"
     }
   ],
+  "highlights": [
+    {
+      "title": "Algoritmos como funções puras",
+      "desc": "Cada algoritmo em `lib/` devolve o resultado e a lista de passos; a página só desenha o que a função devolveu."
+    },
+    {
+      "title": "Código testado de verdade",
+      "desc": "Os trechos mostrados nas páginas são executados nos testes e comparados com as funções reais."
+    },
+    {
+      "title": "Uma lista única de páginas",
+      "desc": "`lib/chapters.ts` alimenta o menu, a home, os títulos, o sitemap e as imagens de compartilhamento."
+    },
+    {
+      "title": "Texto lido no servidor",
+      "desc": "As explicações vão no HTML e cada página leva só o próprio texto, sem pesar no JavaScript das outras."
+    },
+    {
+      "title": "Estático e sem backend",
+      "desc": "Sem banco nem conta: todas as páginas saem estáticas no build, e só a escolha do tema fica no navegador."
+    }
+  ],
   "features": [
     {
       "title": "Passo a passo",
@@ -121,7 +143,6 @@
   "footer": "Feito com 💚 para quem aprende melhor vendo as coisas acontecerem.",
   "credits": [
     "Inspirado no livro *Entendendo Algoritmos* (*Grokking Algorithms*), de Aditya Bhargava.",
-    "Tipografia [Geist](https://vercel.com/font), da Vercel, carregada com `next/font`.",
-    "Distribuído sob a licença **MIT**. Veja o arquivo [LICENSE](LICENSE)."
+    "Tipografia [Geist](https://vercel.com/font), da Vercel, carregada com `next/font`."
   ]
 }

@@ -1,4 +1,4 @@
-### 🧩 Adicionando um algoritmo novo
+### Adicionando um algoritmo novo
 
 1. **Função:** crie `lib/meu-algoritmo.ts`, uma função pura que devolve o resultado e uma lista de passos, e os tipos em `types/meu-algoritmo.ts`.
 2. **Página:** crie a aula em `components/lessons/meu-algoritmo.tsx`, com `LessonPage` e `LessonHeader` (`components/lesson-layout.tsx`), e a rota `app/app/meu-algoritmo/page.tsx` (use uma aula parecida como modelo) para desenhar os passos.

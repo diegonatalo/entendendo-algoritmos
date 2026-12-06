@@ -15,7 +15,7 @@ pnpm dev        # http://localhost:3000
 | `pnpm lint` | Roda o ESLint |
 | `npx tsc --noEmit` | Confere os tipos do TypeScript |
 
-### 🔑 Variáveis de ambiente
+### Variáveis de ambiente
 
 Nenhuma é obrigatória.
 

@@ -5,7 +5,7 @@ Visualizações interativas, passo a passo, com explicação simples ou técnica
 > Aditya Bhargava. Não tem vínculo com o livro nem com o autor e não reproduz o texto dele.
 > Os capítulos 1 a 11 servem só de roteiro: explicações, exemplos e dados foram escritos para o app.
 
-### 📚 Sobre o conteúdo
+### Sobre o conteúdo
 
 - **Os dados dos exemplos são inventados.** As frutas, os pães da padaria, as notas dos filmes, as
   mensagens do filtro de spam e as cidades do caixeiro-viajante foram criados para ilustrar.
