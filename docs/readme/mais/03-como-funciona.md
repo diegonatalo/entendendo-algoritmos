@@ -1,4 +1,4 @@
-### 🧠 Como funciona
+### Como funciona
 
 | Conceito | Regra |
 |---|---|
@@ -27,5 +27,3 @@
 | **11** | Próximos passos | Resumo dos assuntos para estudar depois (só texto) |
 
 </details>
-
-<br />
