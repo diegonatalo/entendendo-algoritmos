@@ -194,6 +194,8 @@ lib/
 ├── site.ts              endereço público e nome do site
 └── input.ts             leitura e geração das listas de números dos formulários
 types/                   tipos dos resultados de cada algoritmo
+docs/readme/             fontes deste README (o README.md é gerado a partir delas)
+docs/assets/             SVGs gerados para o README (banner claro e escuro, capturas, botão)
 docs/img/                banner e capturas de tela deste README
 ```
 
@@ -227,7 +229,7 @@ automático à `main`; os PRs passam pelo CI (lint, testes e build) no GitHub Ac
 
 - [ ] Páginas interativas para os assuntos do capítulo 11 (árvore binária de busca, índice invertido, filtro de Bloom).
 - [ ] Editar nós e arestas dos grafos, hoje fixos.
-- [ ] Capturas do README também no tema claro.
+- [ ] Capturas das páginas também no tema claro (o banner claro já existe).
 
 ## Créditos e licença
 
