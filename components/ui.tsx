@@ -1,3 +1,4 @@
+import { useAnnounceText, useHasAnnouncer } from "@/components/announcer";
 import { cn } from "@/lib/cn";
 
 export const Stat = ({
@@ -63,7 +64,7 @@ export const ScrollableChart = ({
 };
 
 export const navigationButton =
-  "inline-flex min-h-11 cursor-pointer items-center justify-center whitespace-nowrap rounded-full border border-zinc-700 px-5 text-sm font-medium text-zinc-300 transition-colors hover:border-zinc-500 hover:text-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-zinc-700 disabled:hover:text-zinc-300";
+  "inline-flex min-h-11 cursor-pointer items-center justify-center whitespace-nowrap rounded-full border border-zinc-700 px-5 text-sm font-medium text-zinc-300 transition-colors hover:border-zinc-500 hover:text-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-zinc-700 disabled:hover:text-zinc-300 aria-disabled:cursor-not-allowed aria-disabled:opacity-40 aria-disabled:hover:border-zinc-700 aria-disabled:hover:text-zinc-300";
 
 export const primaryButton =
   "inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full bg-primary-400 px-6 font-semibold text-primary-950 transition hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 hover:bg-primary-300 hover:shadow-[0_14px_34px_-12px_rgb(52_211_153/0.6)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus active:translate-y-0 active:bg-primary-500";
@@ -73,8 +74,10 @@ export const secondaryButton =
   "inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full border border-zinc-700 px-6 font-semibold text-zinc-100 transition-colors hover:border-zinc-500 hover:bg-zinc-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus";
 
 /**
- * Descrição do passo atual. É uma região `aria-live`: quando a pessoa avança, volta ou pula
- * para outro passo, o leitor de tela lê o novo texto sem ela precisar procurá-lo.
+ * Descrição do passo atual. Quando a pessoa avança, volta ou pula para outro passo, o leitor de
+ * tela lê o novo texto sem ela precisar procurá-lo. Dentro do layout das aulas o texto vai para a
+ * região de anúncios do `Announcer`, que já existe antes do resultado aparecer (uma região viva
+ * montada junto com o texto em geral não é lida); fora dele, o próprio parágrafo é a região viva.
  */
 export const StepDescription = ({
   className,
@@ -83,12 +86,43 @@ export const StepDescription = ({
   className?: string;
   children: React.ReactNode;
 }) => {
-  return (
-    <p role="status" aria-live="polite" aria-atomic="true" className={className}>
+  const ref = useAnnounceText<HTMLParagraphElement>();
+  const hasAnnouncer = useHasAnnouncer();
+  return hasAnnouncer ? (
+    <p ref={ref} className={className}>
+      {children}
+    </p>
+  ) : (
+    <p ref={ref} role="status" aria-live="polite" aria-atomic="true" className={className}>
       {children}
     </p>
   );
 };
+
+/**
+ * Botão que não pode ser `disabled` porque pode estar com o foco quando deixa de valer (fim da
+ * lista de passos): com `disabled` o foco cairia no `<body>`. Fica `aria-disabled` e ignora o clique.
+ */
+const StepButton = ({
+  unavailable,
+  onClick,
+  children,
+}: {
+  unavailable: boolean;
+  onClick: () => void;
+  children: React.ReactNode;
+}) => (
+  <button
+    type="button"
+    className={navigationButton}
+    aria-disabled={unavailable || undefined}
+    onClick={() => {
+      if (!unavailable) onClick();
+    }}
+  >
+    {children}
+  </button>
+);
 
 export const StepControls = ({
   currentStep,
@@ -104,34 +138,33 @@ export const StepControls = ({
   const final = currentStep >= total - 1;
   return (
     <div className="flex flex-wrap gap-2">
-      <button
-        className={navigationButton}
-        disabled={currentStep === 0}
-        onClick={() => onChange(currentStep - 1)}
-      >
+      <StepButton unavailable={currentStep === 0} onClick={() => onChange(currentStep - 1)}>
         ← Anterior
-      </button>
-      <button
-        className={navigationButton}
-        disabled={final}
-        onClick={() => onChange(currentStep + 1)}
-      >
+      </StepButton>
+      <StepButton unavailable={final} onClick={() => onChange(currentStep + 1)}>
         Próximo →
-      </button>
+      </StepButton>
       {goToEnd && (
-        <button
-          className={navigationButton}
-          disabled={final}
-          onClick={() => onChange(total - 1)}
-        >
+        <StepButton unavailable={final} onClick={() => onChange(total - 1)}>
           Ir ao fim
-        </button>
+        </StepButton>
       )}
     </div>
   );
 };
 
+/**
+ * Mensagem de erro de um formulário. A região `role="alert"` fica sempre montada (vazia e
+ * escondida quando não há erro), para o leitor de tela ler o erro assim que ele aparece.
+ */
+export const ErrorMessage = ({ message }: { message: string }) => (
+  <p role="alert" className={message ? "text-sm text-danger-ink-400" : "sr-only"}>
+    {message}
+  </p>
+);
+
+/** Campo de texto: borda `field` com 3:1 nos dois temas e, no foco, o mesmo contorno dos botões. */
 export const inputClass =
-  "w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-zinc-100 placeholder:text-zinc-600 outline-none transition-colors focus:border-primary-400 focus:ring-4 focus:ring-primary-400/20";
+  "w-full rounded-xl border border-field bg-zinc-950 px-4 py-3 text-zinc-100 placeholder:text-zinc-600 transition-colors focus:border-primary-400 focus:outline-2 focus:outline-offset-2 focus:outline-focus";
 
 export const inputMono = inputClass.replace("text-zinc-100", "font-mono text-zinc-100");

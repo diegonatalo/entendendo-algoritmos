@@ -1,7 +1,7 @@
 "use client";
 
 import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-layout";
-import { inputClass } from "@/components/ui";
+import { inputClass, ErrorMessage } from "@/components/ui";
 import { insertCost, readCost, removeCost } from "@/lib/structures";
 import { Operation, OperationResult } from "@/types/structures";
 import { useState } from "react";
@@ -131,7 +131,7 @@ export const ArraysLists = ({ explanation }: LessonProps) => {
             />
           </label>
         </div>
-        {error && <p className="text-sm text-danger-ink-400">{error}</p>}
+        <ErrorMessage message={error} />
         <div className="flex flex-wrap gap-3">
           <button
             type="button"

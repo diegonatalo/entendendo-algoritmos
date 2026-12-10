@@ -4,7 +4,7 @@ import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-
 import { classify, train } from "@/lib/naive-bayes";
 import { Message } from "@/types/naive-bayes";
 import { useState } from "react";
-import { Stat } from "@/components/ui";
+import { Stat, inputClass } from "@/components/ui";
 
 const TRAINING: Message[] = [
   { text: "ganhe dinheiro rápido agora", spam: true },
@@ -59,7 +59,7 @@ export const SpamFilter = ({ explanation }: LessonProps) => {
         <label className="flex flex-col gap-1.5 text-sm text-zinc-300">
           Mensagem a classificar
           <textarea
-            className="min-h-24 w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-zinc-100 outline-none transition-colors focus:border-primary-400 focus:ring-4 focus:ring-primary-400/20"
+            className={`min-h-24 ${inputClass}`}
             value={text}
             onChange={(e) => setText(e.target.value)}
             maxLength={300}

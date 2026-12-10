@@ -15,10 +15,21 @@ type LogoProps = {
   size?: number;
   onClick?: () => void;
   className?: string;
+  /** Classes do nome; o padrão o esconde da tela (só para leitor de tela) abaixo de 360 px. */
+  nameClassName?: string;
 };
 
-/** Marca com o nome, como link para a landing. */
-export const Logo = ({ href = "/", size = 28, onClick, className }: LogoProps) => (
+/**
+ * Marca com o nome, como link para a landing. Em tela estreita (ou com zoom alto) o nome some da
+ * tela e fica só para o leitor de tela: assim o cabeçalho cabe sem rolar para os lados.
+ */
+export const Logo = ({
+  href = "/",
+  size = 28,
+  onClick,
+  className,
+  nameClassName = "max-[359px]:sr-only",
+}: LogoProps) => (
   <Link
     href={href}
     onClick={onClick}
@@ -28,6 +39,6 @@ export const Logo = ({ href = "/", size = 28, onClick, className }: LogoProps) =
     )}
   >
     <LogoMark size={size} />
-    Entendendo Algoritmos
+    <span className={nameClassName}>Entendendo Algoritmos</span>
   </Link>
 );

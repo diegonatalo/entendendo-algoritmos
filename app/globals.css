@@ -76,6 +76,8 @@
   --color-info-ink-400: var(--color-sky-400);
   --color-info-surface: var(--color-sky-900);
   --color-focus: var(--color-violet-400);
+  /* borda dos campos de texto: 3:1 contra o cartão e contra o fundo do campo, nos dois temas */
+  --color-field: #6a6975;
   /* cores iguais nos dois temas: o verde da marca, a tinta e o giz (nó de partida do caixeiro) */
   --color-brand: #34d399;
   --color-ink: #0c0c10;
@@ -83,6 +85,8 @@
 
   --animate-marquee: marquee 70s linear infinite;
   --animate-blink: blink 1.6s ease-in-out infinite;
+  /* pisca poucas vezes e para: um cursor piscando sem fim ao lado do texto distrai (WCAG 2.2.2) */
+  --animate-blink-few: blink 1.6s ease-in-out 3;
 }
 
 @keyframes marquee {
@@ -99,6 +103,12 @@
   50% {
     opacity: 0.35;
   }
+}
+
+/* os cabeçalhos fixos (landing e, abaixo de lg, o do app) têm ~73 px: ao tabular, o navegador
+   rola o elemento focado para baixo deles, e ele nunca fica escondido */
+html {
+  scroll-padding-top: 5rem;
 }
 
 body {
@@ -167,7 +177,8 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .fade-up,
   .animate-marquee,
-  .animate-blink {
+  .animate-blink,
+  .animate-blink-few {
     animation: none;
   }
 
@@ -222,4 +233,5 @@ html:not(.dark) {
   --color-info-ink-100: #0c4a6e;
   --color-info-ink-400: #0369a1;
   --color-info-surface: #e0f2fe;
+  --color-field: #85848e;
 }

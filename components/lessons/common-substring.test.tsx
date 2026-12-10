@@ -21,18 +21,18 @@ describe("CommonSubstring", () => {
 
     const previous = screen.getByRole("button", { name: "← Anterior" });
     const next = screen.getByRole("button", { name: "Próximo →" });
-    expect(previous).toBeDisabled();
+    expect(previous).toHaveAttribute("aria-disabled", "true");
 
     await user.click(next);
-    expect(previous).toBeEnabled();
+    expect(previous).not.toHaveAttribute("aria-disabled");
 
     await user.click(screen.getByRole("button", { name: "Ir ao fim" }));
-    expect(next).toBeDisabled();
+    expect(next).toHaveAttribute("aria-disabled", "true");
 
     await user.clear(screen.getByLabelText("Segunda palavra (colunas)"));
     await user.type(screen.getByLabelText("Segunda palavra (colunas)"), "vista");
     await user.click(fill);
-    expect(screen.getByRole("button", { name: "← Anterior" })).toBeDisabled();
-    expect(screen.getByRole("button", { name: "Próximo →" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "← Anterior" })).toHaveAttribute("aria-disabled", "true");
+    expect(screen.getByRole("button", { name: "Próximo →" })).not.toHaveAttribute("aria-disabled");
   });
 });

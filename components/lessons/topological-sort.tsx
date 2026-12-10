@@ -5,6 +5,7 @@ import { topologicalSort } from "@/lib/topological-sort";
 import { DependencyGraph } from "@/types/topological";
 import { useState } from "react";
 import { StepControls, StepDescription, ScrollableChart, Legend, Stat, primaryButton } from "@/components/ui";
+import { GraphDetails } from "@/components/graph-view";
 
 // "a: [b]" significa que a precisa acontecer antes de b
 const ROUTINE: DependencyGraph = {
@@ -231,6 +232,23 @@ export const TopologicalSort = ({ explanation }: LessonProps) => {
             ))}
           </svg>
           </ScrollableChart>
+          <GraphDetails>
+            <p>
+              Grafo de dependências da rotina da manhã: {names.length} tarefas. Cada tarefa só pode
+              ser feita depois das que ela depende.
+            </p>
+            <ul className="flex list-disc flex-col gap-0.5 pl-5">
+              {names.map((name) => {
+                const before = names.filter((from) => graph[from].includes(name));
+                return (
+                  <li key={name}>
+                    {before.length === 0 ? `${name} não depende de nenhuma tarefa` : `${name} depende de: ${before.join(", ")}`}
+                    {executed && `; faltam ${step.inDegrees[name]}`}
+                  </li>
+                );
+              })}
+            </ul>
+          </GraphDetails>
           {executed && (
             <p className="text-xs text-zinc-500">
               O número no canto de cada tarefa é quantas dependências ainda

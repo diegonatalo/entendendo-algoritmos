@@ -12,11 +12,13 @@ import {
 } from "@/lib/hash-table";
 import { HashTable } from "@/types/hash";
 import { useState } from "react";
+import { useAnnounce } from "@/components/announcer";
 
 const INITIAL_SIZE = 8;
+const MAX_SIZE = 64;
 
 const secondaryButton =
-  "cursor-pointer rounded-xl border border-zinc-700 px-4 py-2.5 text-sm text-zinc-300 transition-colors hover:border-zinc-500 hover:text-zinc-100";
+  "cursor-pointer rounded-xl border border-zinc-700 px-4 py-2.5 text-sm text-zinc-300 transition-colors hover:border-zinc-500 hover:text-zinc-100 aria-disabled:cursor-not-allowed aria-disabled:opacity-40";
 
 const EXAMPLE: [string, string][] = [
   ["maca", "R$ 0,67"],
@@ -41,6 +43,7 @@ export const HashTablePage = ({ explanation }: LessonProps) => {
     createTable(INITIAL_SIZE),
   );
   const [highlight, setHighlight] = useState<Highlight | null>(null);
+  const announce = useAnnounce();
 
   const total = table.flat().length;
   const load = loadFactor(table);
@@ -48,6 +51,12 @@ export const HashTablePage = ({ explanation }: LessonProps) => {
   function explainHash(key: string) {
     const { sum, index } = hashFunction(key, table.length);
     return `hash("${key}") = ${sum} % ${table.length} = ${index}`;
+  }
+
+  // o resultado aparece sem trocar de tela: vai também para a região de anúncios
+  function showHighlight(next: Highlight) {
+    setHighlight(next);
+    announce(`Balde ${next.index}: ${next.message}`);
   }
 
   function handleInsert(e: React.FormEvent<HTMLFormElement>) {
@@ -59,7 +68,7 @@ export const HashTablePage = ({ explanation }: LessonProps) => {
 
     const r = insert(table, key, value);
     setTable(r.table);
-    setHighlight({
+    showHighlight({
       index: r.index,
       tone: r.collision ? "collision" : "ok",
       key,
@@ -81,7 +90,7 @@ export const HashTablePage = ({ explanation }: LessonProps) => {
 
     const r = search(table, key);
     const didFind = r.value !== undefined;
-    setHighlight({
+    showHighlight({
       index: r.index,
       tone: didFind ? "ok" : "failure",
       key,
@@ -102,6 +111,7 @@ export const HashTablePage = ({ explanation }: LessonProps) => {
     }
     setTable(next);
     setHighlight(null);
+    announce(`Exemplo carregado: ${next.flat().length} itens em ${next.length} baldes.`);
   }
 
   return (
@@ -128,12 +138,14 @@ export const HashTablePage = ({ explanation }: LessonProps) => {
             <input
               className={inputClass}
               name="key"
+              aria-label="Chave"
               placeholder="Chave (ex.: maca)"
               required
             />
             <input
               className={inputClass}
               name="value"
+              aria-label="Valor"
               placeholder="Valor (ex.: R$ 0,67)"
             />
           </div>
@@ -150,6 +162,7 @@ export const HashTablePage = ({ explanation }: LessonProps) => {
           <input
             className={inputClass}
             name="busca"
+            aria-label="Chave a buscar"
             placeholder="Chave a buscar"
             required
           />
@@ -166,10 +179,12 @@ export const HashTablePage = ({ explanation }: LessonProps) => {
         <button
           className={secondaryButton}
           onClick={() => {
+            if (table.length >= MAX_SIZE) return;
             setTable(resize(table, table.length * 2));
             setHighlight(null);
+            announce(`Tabela com ${table.length * 2} baldes.`);
           }}
-          disabled={table.length >= 64}
+          aria-disabled={table.length >= MAX_SIZE || undefined}
         >
           Dobrar tamanho da tabela
         </button>
@@ -178,6 +193,7 @@ export const HashTablePage = ({ explanation }: LessonProps) => {
           onClick={() => {
             setTable(createTable(INITIAL_SIZE));
             setHighlight(null);
+            announce("Tabela limpa.");
           }}
         >
           Limpar

@@ -23,12 +23,12 @@ describe("DivideAndConquer", () => {
 
     const previous = screen.getByRole("button", { name: "← Anterior" });
     const next = screen.getByRole("button", { name: "Próximo →" });
-    expect(previous).toBeDisabled();
-    expect(next).toBeEnabled();
+    expect(previous).toHaveAttribute("aria-disabled", "true");
+    expect(next).not.toHaveAttribute("aria-disabled");
 
     await user.click(screen.getByRole("button", { name: "Ir ao fim" }));
-    expect(next).toBeDisabled();
-    expect(previous).toBeEnabled();
+    expect(next).toHaveAttribute("aria-disabled", "true");
+    expect(previous).not.toHaveAttribute("aria-disabled");
     const passo = screen.getByText("Passo").nextSibling?.textContent ?? "";
     const [current, total] = passo.split(" / ");
     expect(current).toBe(total);

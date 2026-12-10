@@ -3,9 +3,10 @@
 import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-layout";
 import { cn } from "@/lib/cn";
 import { readNumbers, randomNumbers } from "@/lib/input";
-import { Legend, inputClass, primaryButton } from "@/components/ui";
+import { Legend, inputClass, primaryButton, ErrorMessage } from "@/components/ui";
 import { selectionSort } from "@/lib/selection-sort";
 import { useState } from "react";
+import { useAnnounce } from "@/components/announcer";
 
 const cell =
   "flex h-10 min-w-10 items-center justify-center rounded-lg px-2 font-mono text-sm tabular-nums";
@@ -16,6 +17,7 @@ export const SelectionSort = ({ explanation }: LessonProps) => {
     typeof selectionSort
   > | null>(null);
   const [error, setError] = useState("");
+  const announce = useAnnounce();
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -32,7 +34,11 @@ export const SelectionSort = ({ explanation }: LessonProps) => {
       return;
     }
     setError("");
-    setResult(selectionSort(numbers));
+    const r = selectionSort(numbers);
+    setResult(r);
+    announce(
+      `Lista ordenada: ${r.isSorted.join(", ")}. ${r.steps.length} rodadas e ${r.comparisons} comparações.`,
+    );
   }
 
   return (
@@ -58,7 +64,7 @@ export const SelectionSort = ({ explanation }: LessonProps) => {
             required
           />
         </label>
-        {error && <p className="text-sm text-danger-ink-400">{error}</p>}
+        <ErrorMessage message={error} />
         <div className="flex gap-3">
           <button
             type="button"

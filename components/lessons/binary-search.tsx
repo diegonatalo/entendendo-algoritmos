@@ -5,17 +5,26 @@ import { Legend, Stat, inputClass, primaryButton } from "@/components/ui";
 import { binarySearch } from "@/lib/binary-search";
 import { ArrayVisual } from "@/components/array";
 import { useState } from "react";
+import { useAnnounce } from "@/components/announcer";
 
 export const BinarySearch = ({ explanation }: LessonProps) => {
   const [result, setResult] = useState<ReturnType<
     typeof binarySearch
   > | null>(null);
   const [target, setTarget] = useState(0);
+  const announce = useAnnounce();
 
   function handleSearch(size: number, target: number) {
     const array = Array.from({ length: size }, (_, i) => i + 1);
     setTarget(target);
-    setResult(binarySearch(array, target));
+    const r = binarySearch(array, target);
+    setResult(r);
+    const tries = `${r.attempts} ${r.attempts === 1 ? "tentativa" : "tentativas"}`;
+    announce(
+      r.index !== -1
+        ? `Encontrado em ${tries}, de no máximo ${r.maxAttempts}.`
+        : `Não encontrado, depois de ${tries}.`,
+    );
   }
 
   const found = result !== null && result.index !== -1;

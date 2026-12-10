@@ -33,7 +33,7 @@ describe("KnnControls", () => {
     render(
       <KnnControls k={1} onKChange={() => {}} randomLabel="Sortear" onRandom={() => {}} />,
     );
-    expect(screen.getByRole("button", { name: "Limpar" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Limpar" })).toHaveAttribute("aria-disabled", "true");
   });
 });
 

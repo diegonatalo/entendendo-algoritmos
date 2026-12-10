@@ -3,10 +3,11 @@
 import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-layout";
 import { cn } from "@/lib/cn";
 import { readNumbers, randomNumbers } from "@/lib/input";
-import { Legend, Stat, inputClass, primaryButton } from "@/components/ui";
+import { Legend, Stat, inputClass, primaryButton, ErrorMessage } from "@/components/ui";
 import { quicksort } from "@/lib/quicksort";
 import { PivotStrategy, QuicksortNode } from "@/types/quicksort";
 import { useState } from "react";
+import { useAnnounce } from "@/components/announcer";
 
 const cell =
   "flex h-8 min-w-8 items-center justify-center rounded-md px-1.5 font-mono text-xs tabular-nums";
@@ -18,6 +19,7 @@ export const Quicksort = ({ explanation }: LessonProps) => {
     typeof quicksort
   > | null>(null);
   const [error, setError] = useState("");
+  const announce = useAnnounce();
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -34,7 +36,11 @@ export const Quicksort = ({ explanation }: LessonProps) => {
       return;
     }
     setError("");
-    setResult(quicksort(numbers, strategy));
+    const r = quicksort(numbers, strategy);
+    setResult(r);
+    announce(
+      `Lista ordenada: ${r.isSorted.join(", ")}. ${r.comparisons} comparações e ${r.depth} níveis de recursão.`,
+    );
   }
 
   return (
@@ -74,7 +80,7 @@ export const Quicksort = ({ explanation }: LessonProps) => {
             </option>
           </select>
         </label>
-        {error && <p className="text-sm text-danger-ink-400">{error}</p>}
+        <ErrorMessage message={error} />
         <div className="flex gap-3">
           <button
             type="button"

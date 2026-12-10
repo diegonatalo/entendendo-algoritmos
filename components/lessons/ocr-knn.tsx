@@ -53,6 +53,8 @@ export const OcrKnn = ({ explanation }: LessonProps) => {
         <div className="flex flex-col gap-4 rounded-3xl border border-zinc-800 bg-zinc-900 p-5 sm:p-6">
           <div className="text-sm text-zinc-300">Clique nos quadrados para desenhar</div>
           <div
+            role="group"
+            aria-label={`Desenho: grade de ${HEIGHT} linhas por ${WIDTH} colunas`}
             className="mx-auto grid gap-1"
             style={{ gridTemplateColumns: `repeat(${WIDTH}, 2.5rem)` }}
           >
@@ -60,7 +62,7 @@ export const OcrKnn = ({ explanation }: LessonProps) => {
               <button
                 key={i}
                 type="button"
-                aria-label={`Pixel ${i + 1}: ${p ? "aceso" : "apagado"}`}
+                aria-label={`Linha ${Math.floor(i / WIDTH) + 1}, coluna ${(i % WIDTH) + 1}`}
                 aria-pressed={p === 1}
                 onClick={() => setPixels(pixels.map((v, j) => (j === i ? 1 - v : v)))}
                 className={`h-10 w-10 cursor-pointer rounded-md border transition-colors ${

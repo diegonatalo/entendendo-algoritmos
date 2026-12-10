@@ -61,13 +61,14 @@ const Header = () => (
 
 const Hero = () => (
   <section aria-label={`${HERO.titleStart} ${HERO.titleMarked}${HERO.titleEnd}`} className="dot-grid border-b border-zinc-800">
-    <div className={cn(WRAP, "grid items-center gap-12 py-12 sm:py-20 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:py-24")}>
+    {/* min-w-0 nos filhos: sem ele a coluna cresce até a largura mínima do cartão e a página rola de lado em 320 px */}
+    <div className={cn(WRAP, "grid items-center gap-12 py-12 sm:py-20 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:py-24 [&>*]:min-w-0")}>
       <div className="fade-up">
         <span className="inline-flex flex-wrap items-center gap-2.5 rounded-full border border-zinc-700 bg-zinc-900 py-1.5 pl-1.5 pr-4 font-mono text-xs text-zinc-400 sm:text-[13px]">
           <b className="rounded-full bg-primary-400 px-2.5 py-0.5 font-semibold text-primary-950">{chapterCount()} capítulos</b>
           {HERO.kicker}
         </span>
-        <h1 className="mt-7 text-5xl font-extrabold leading-[0.95] tracking-tighter text-balance sm:text-7xl xl:text-[80px] xl:leading-[0.93]">
+        <h1 className="mt-7 text-5xl font-extrabold leading-[0.95] tracking-tighter text-balance max-[359px]:text-[2.5rem] sm:text-7xl xl:text-[80px] xl:leading-[0.93]">
           {HERO.titleStart} <span className="marker">{HERO.titleMarked}</span>
           {HERO.titleEnd}
         </h1>
@@ -146,7 +147,7 @@ const HowItWorks = () => (
                 <span className="text-[13px] text-zinc-500">Número alvo</span>
                 <span className="flex h-12 items-center rounded-xl border-[1.5px] border-primary-400 px-3.5 font-mono text-lg ring-4 ring-primary-400/15">
                   42
-                  <span className="ml-1 h-5 w-0.5 animate-blink bg-zinc-50" />
+                  <span className="ml-1 h-5 w-0.5 animate-blink-few bg-zinc-50" />
                 </span>
               </div>
             )}
