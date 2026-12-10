@@ -4,7 +4,7 @@ import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-
 import { readNumbers } from "@/lib/input";
 import { euclid, recursiveSum } from "@/lib/euclid";
 import { useState } from "react";
-import { StepControls, StepDescription, Stat, primaryButton, inputClass } from "@/components/ui";
+import { StepControls, StepDescription, Stat, primaryButton, inputClass, ErrorMessage } from "@/components/ui";
 
 const MAX_MEASURE = 2000;
 
@@ -102,7 +102,7 @@ export const DivideAndConquer = ({ explanation }: LessonProps) => {
               />
             </label>
           </div>
-          {error && <p className="text-sm text-danger-ink-400">{error}</p>}
+          <ErrorMessage message={error} />
           <button className={primaryButton} type="submit">
             Dividir o terreno
           </button>
@@ -188,7 +188,7 @@ export const DivideAndConquer = ({ explanation }: LessonProps) => {
               placeholder="Ex.: 2, 4, 6"
             />
           </label>
-          {listError && <p className="text-sm text-danger-ink-400">{listError}</p>}
+          <ErrorMessage message={listError} />
           <button className={primaryButton} type="submit">
             Somar recursivamente
           </button>

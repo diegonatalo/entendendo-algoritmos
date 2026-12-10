@@ -63,7 +63,7 @@ export const HeroSearch = () => {
       <div
         role="img"
         aria-label={`Lista de ${DEMO_LIST.length} números ordenados. No passo ${current + 1}, o meio é ${step.value}.`}
-        className="flex gap-[3px] sm:gap-1.5"
+        className="flex gap-[2px] min-[400px]:gap-[3px] sm:gap-1.5"
       >
         {DEMO_LIST.map((value, index) => {
           const out = index < step.start || index > step.end;
@@ -72,7 +72,8 @@ export const HeroSearch = () => {
             <div key={value} className="flex min-w-0 flex-1 flex-col items-center gap-2">
               <span
                 className={cn(
-                  "flex h-10 w-full items-center justify-center rounded-md border font-mono text-[11px] transition-all duration-500 sm:h-13 sm:rounded-[10px] sm:text-[15px]",
+                  // abaixo de 400 px (320 px ou zoom alto) a fonte encolhe para os 16 números caberem
+                  "flex h-10 w-full items-center justify-center rounded-md border font-mono text-[11px] tracking-tighter transition-all duration-500 max-[399px]:text-[9px] sm:h-13 sm:rounded-[10px] sm:text-[15px] sm:tracking-normal",
                   out && "border-zinc-800 text-zinc-500 line-through opacity-35",
                   !out && !middle && "border-zinc-700 bg-zinc-800 text-zinc-100",
                   middle &&

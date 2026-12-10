@@ -1,7 +1,7 @@
 "use client";
 
 import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-layout";
-import { Stat, StepControls, StepDescription, inputMono, primaryButton } from "@/components/ui";
+import { Stat, StepControls, StepDescription, inputMono, primaryButton, ErrorMessage } from "@/components/ui";
 import { commonSubstring } from "@/lib/common-substring";
 import { SubstringMode } from "@/types/substring";
 import { useState } from "react";
@@ -106,7 +106,7 @@ export const CommonSubstring = ({ explanation }: LessonProps) => {
             />
           </label>
         </div>
-        {error && <p className="text-sm text-danger-ink-400">{error}</p>}
+        <ErrorMessage message={error} />
         <button
           className={primaryButton}
           type="submit"

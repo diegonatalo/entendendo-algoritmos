@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { Logo } from "@/components/logo";
 import { primaryButton, secondaryButton } from "@/components/ui";
@@ -13,10 +13,20 @@ type ErrorScreenProps = {
 // a pilha de chamadas que parou: o quadro de cima é o que falhou
 const FRAMES = ["passo(3) · parou aqui", "passo(2)", "passo(1)"];
 
+/**
+ * Tela de erro. O elemento que tinha o foco some junto com a tela que quebrou, então o foco
+ * vai para o título: o leitor de tela lê o título e o Tab segue para os botões.
+ */
 export const ErrorScreen = ({ error, retry }: ErrorScreenProps) => {
+  const headingRef = useRef<HTMLHeadingElement>(null);
+
   useEffect(() => {
     console.error(error);
   }, [error]);
+
+  useEffect(() => {
+    headingRef.current?.focus();
+  }, []);
 
   return (
     <div className="dot-grid flex min-h-full flex-1 flex-col">
@@ -42,7 +52,7 @@ export const ErrorScreen = ({ error, retry }: ErrorScreenProps) => {
           ))}
         </ol>
         <p className="font-mono text-sm text-alert-ink-400">erro · algo saiu do esperado</p>
-        <h1 className="text-5xl font-extrabold leading-[0.95] tracking-tighter text-balance sm:text-7xl">
+        <h1 ref={headingRef} tabIndex={-1} className="text-5xl font-extrabold leading-[0.95] tracking-tighter text-balance sm:text-7xl focus:outline-none">
           A página parou <span className="marker">no meio do passo</span>.
         </h1>
         <p className="max-w-xl text-lg text-zinc-400 sm:text-xl">

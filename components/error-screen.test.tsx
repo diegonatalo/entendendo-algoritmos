@@ -24,6 +24,11 @@ describe("ErrorScreen", () => {
     expect(retry).toHaveBeenCalledOnce();
   });
 
+  it("leva o foco ao título", () => {
+    render(<ErrorScreen error={new Error("falhou")} retry={() => {}} />);
+    expect(screen.getByRole("heading", { level: 1, name: /A página parou/ })).toHaveFocus();
+  });
+
   it("leva de volta para os capítulos", () => {
     render(<ErrorScreen error={new Error("falhou")} retry={() => {}} />);
     const hrefs = screen.getAllByRole("link").map((link) => link.getAttribute("href"));

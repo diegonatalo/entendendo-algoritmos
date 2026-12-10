@@ -46,3 +46,16 @@ describe("GraphView", () => {
     expect(ab.getAttribute("y1")).not.toBe(ba.getAttribute("y2"));
   });
 });
+
+describe("GraphView em texto", () => {
+  it("lista os nós e as arestas com peso e destaque", () => {
+    renderGraph([
+      { from: "a", to: "b", label: 6, tone: "path" },
+      { from: "b", to: "a", label: -2 },
+    ]);
+    expect(screen.getByText("Ver o grafo em texto")).toBeInTheDocument();
+    expect(screen.getByText("Grafo de teste: 2 nós e 2 arestas.")).toBeInTheDocument();
+    expect(screen.getByText("a → b, peso 6, no caminho")).toBeInTheDocument();
+    expect(screen.getByText("b → a, peso -2")).toBeInTheDocument();
+  });
+});

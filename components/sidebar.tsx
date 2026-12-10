@@ -18,6 +18,8 @@ const List = ({ onNavigate }: { onNavigate?: () => void }) => {
   const idPrefix = useId();
   const activeRef = useRef<HTMLAnchorElement>(null);
   const [manuallyOpened, setManuallyOpened] = useState<Record<number, boolean>>({});
+  // o capítulo da página atual vem aberto, mas também recolhe; ao trocar de página, volta a abrir
+  const [activeClosedAt, setActiveClosedAt] = useState<string | null>(null);
 
   const activeChapter = groups.find((g) =>
     g.pages.some((p) => p.href === pathname),
@@ -52,8 +54,9 @@ const List = ({ onNavigate }: { onNavigate?: () => void }) => {
       <div className="mt-3 flex flex-col gap-0.5">
         {groups.map((group) => {
           const isActive = group.number === activeChapter;
-          // o capítulo da página atual fica sempre aberto
-          const isOpen = isActive || manuallyOpened[group.number] === true;
+          const isOpen = isActive
+            ? activeClosedAt !== pathname
+            : manuallyOpened[group.number] === true;
           const listId = `${idPrefix}-capitulo-${group.number}`;
 
           return (
@@ -63,15 +66,15 @@ const List = ({ onNavigate }: { onNavigate?: () => void }) => {
                 aria-expanded={isOpen}
                 aria-controls={listId}
                 onClick={() =>
-                  !isActive &&
-                  setManuallyOpened((m) => ({ ...m, [group.number]: !isOpen }))
+                  isActive
+                    ? setActiveClosedAt(isOpen ? pathname : null)
+                    : setManuallyOpened((m) => ({ ...m, [group.number]: !isOpen }))
                 }
                 className={cn(
                   "flex min-h-10 w-full items-center gap-2.5 rounded-xl px-3 text-left text-[13px] transition-colors",
                   focusRing,
-                  isActive
-                    ? "cursor-default font-semibold text-zinc-50"
-                    : cn("cursor-pointer hover:bg-zinc-900 hover:text-zinc-50", isOpen ? "font-semibold text-zinc-50" : "text-zinc-400"),
+                  "cursor-pointer hover:bg-zinc-900 hover:text-zinc-50",
+                  isActive || isOpen ? "font-semibold text-zinc-50" : "text-zinc-400",
                 )}
               >
                 <span aria-hidden className={cn("w-5 font-mono text-xs", isOpen ? "text-primary-ink-400" : "text-zinc-500")}>
@@ -182,7 +185,8 @@ export const Sidebar = () => {
 
       {/* celular e tablet: barra superior com menu em gaveta */}
       <header className="sticky top-0 z-20 flex items-center justify-between gap-3 border-b border-zinc-800 bg-zinc-950/85 px-4 py-3 backdrop-blur lg:hidden">
-        <Logo size={24} className="min-w-0 text-base" />
+        {/* o nome só cabe ao lado do tema e de "Capítulos" a partir de 440 px */}
+        <Logo size={24} className="min-w-0 text-base" nameClassName="max-[439px]:sr-only" />
         <div className="flex items-center gap-2">
           <ThemeButton compact />
           <button

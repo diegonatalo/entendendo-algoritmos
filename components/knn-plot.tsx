@@ -13,7 +13,7 @@ export const plotY = (y: number) => BASE_Y - y;
 const clamp = (value: number) => Math.round(Math.min(100, Math.max(0, value)));
 
 const smallButton =
-  "cursor-pointer rounded-xl border border-zinc-700 px-4 py-2 text-sm text-zinc-300 transition-colors hover:border-zinc-500 hover:text-zinc-100 disabled:cursor-not-allowed disabled:opacity-40";
+  "cursor-pointer rounded-xl border border-zinc-700 px-4 py-2 text-sm text-zinc-300 transition-colors hover:border-zinc-500 hover:text-zinc-100 disabled:cursor-not-allowed disabled:opacity-40 aria-disabled:cursor-not-allowed aria-disabled:opacity-40";
 
 type KnnControlsProps = {
   k: number;
@@ -31,7 +31,7 @@ type KnnControlsProps = {
 };
 
 const fieldClass =
-  "w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2 font-mono text-zinc-100 focus-visible:border-primary-500 focus-visible:outline-none";
+  "w-full rounded-xl border border-field bg-zinc-950 px-3 py-2 font-mono text-zinc-100 focus-visible:border-primary-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus";
 
 type CoordinateInputProps = {
   value: number | null;
@@ -121,7 +121,13 @@ export const KnnControls = ({
       <button className={smallButton} onClick={onRandom}>
         {randomLabel}
       </button>
-      <button className={smallButton} disabled={!onClear} onClick={onClear}>
+      {/* aria-disabled, e não disabled: Limpar está com o foco quando deixa de valer */}
+      <button
+        type="button"
+        className={smallButton}
+        aria-disabled={!onClear || undefined}
+        onClick={() => onClear?.()}
+      >
         Limpar
       </button>
     </div>

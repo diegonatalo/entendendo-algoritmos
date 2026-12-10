@@ -8,6 +8,7 @@ import {
   vote,
 } from "@/lib/hash-uses";
 import { useState } from "react";
+import { useAnnounce } from "@/components/announcer";
 import { Stat, primaryButton, inputClass } from "@/components/ui";
 
 const secondaryButton =
@@ -27,20 +28,26 @@ export const HashTableUses = ({ explanation }: LessonProps) => {
   const [votes, setVotes] = useState<VoteEntry[]>([]);
   const [cache, setCache] = useState<string[]>([]);
   const [accesses, setAccesses] = useState<CacheEntry[]>([]);
+  const announce = useAnnounce();
 
-  function registerVote(name: string, base: string[]): string[] {
+  function registerVote(name: string, base: string[]) {
     const r = vote(base, name);
     setVotes((v) => [
       { name: name.trim().toLowerCase(), isAccepted: r.isAccepted, listComparisons: r.listComparisons },
       ...v,
     ]);
-    return r.voters;
+    return r;
   }
 
   function access(url: string) {
     const r = queryCache(cache, url);
     setCache(r.cache);
     setAccesses((a) => [{ url, hit: r.hit, costMs: r.costMs }, ...a]);
+    announce(
+      r.hit
+        ? `${url}: estava no cache, ${r.costMs} ms.`
+        : `${url}: não estava no cache, buscou no servidor em ${r.costMs} ms e guardou.`,
+    );
   }
 
   const listTotal = votes.reduce((s, v) => s + v.listComparisons, 0);
@@ -77,7 +84,13 @@ export const HashTableUses = ({ explanation }: LessonProps) => {
             e.preventDefault();
             const name = e.currentTarget.userName.value.trim();
             if (!name) return;
-            setVoters(registerVote(name, voters));
+            const r = registerVote(name, voters);
+            setVoters(r.voters);
+            announce(
+              r.isAccepted
+                ? `Voto de ${name} aceito. ${r.voters.length} votos aceitos.`
+                : `${name} já votou: voto barrado.`,
+            );
             e.currentTarget.reset();
           }}
         >
@@ -95,9 +108,10 @@ export const HashTableUses = ({ explanation }: LessonProps) => {
               onClick={() => {
                 let current = voters;
                 for (const name of [...EXAMPLE_NAMES, "ana", "carla", "joao"]) {
-                  current = registerVote(name, current);
+                  current = registerVote(name, current).voters;
                 }
                 setVoters(current);
+                announce(`Votos de exemplo carregados: ${current.length} votos aceitos.`);
               }}
             >
               Carregar votos de exemplo
@@ -108,6 +122,7 @@ export const HashTableUses = ({ explanation }: LessonProps) => {
               onClick={() => {
                 setVoters([]);
                 setVotes([]);
+                announce("Votos apagados.");
               }}
             >
               Limpar
@@ -171,6 +186,7 @@ export const HashTableUses = ({ explanation }: LessonProps) => {
               onClick={() => {
                 setCache([]);
                 setAccesses([]);
+                announce("Cache limpo.");
               }}
             >
               Limpar

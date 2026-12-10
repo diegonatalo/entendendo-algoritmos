@@ -36,6 +36,16 @@ describe("Sidebar: capítulos", () => {
     await userEvent.click(chapter2);
     expect(chapter2).toHaveAttribute("aria-expanded", "false");
   });
+
+  it("o capítulo da página atual também recolhe e abre de novo", async () => {
+    render(<Sidebar />);
+    const chapter1 = chapterButton(1);
+    await userEvent.click(chapter1);
+    expect(chapter1).toHaveAttribute("aria-expanded", "false");
+    expect(within(fixed()).queryByRole("link", { name: /Busca binária/ })).not.toBeInTheDocument();
+    await userEvent.click(chapter1);
+    expect(chapter1).toHaveAttribute("aria-expanded", "true");
+  });
 });
 
 describe("Sidebar: gaveta do celular", () => {

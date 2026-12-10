@@ -11,7 +11,7 @@ import {
 } from "@/lib/generators";
 import { MergeNode } from "@/types/merge-sort";
 import { useDeferredValue, useMemo, useState } from "react";
-import { Stat, primaryButton, inputClass } from "@/components/ui";
+import { Stat, primaryButton, inputClass, ErrorMessage } from "@/components/ui";
 
 const cell =
   "flex h-8 min-w-8 items-center justify-center rounded-md px-1.5 font-mono text-xs tabular-nums";
@@ -200,7 +200,7 @@ export const QuicksortMergeSort = ({ explanation }: LessonProps) => {
               placeholder="Ex.: 38, 27, 43, 3"
             />
           </label>
-          {error && <p className="text-sm text-danger-ink-400">{error}</p>}
+          <ErrorMessage message={error} />
           <div className="flex gap-3">
             <button
               type="button"
