@@ -74,7 +74,7 @@ export const HeroSearch = () => {
                 className={cn(
                   // abaixo de 400 px (320 px ou zoom alto) a fonte encolhe para os 16 números caberem
                   "flex h-10 w-full items-center justify-center rounded-md border font-mono text-[11px] tracking-tighter transition-all duration-500 max-[399px]:text-[9px] sm:h-13 sm:rounded-[10px] sm:text-[15px] sm:tracking-normal",
-                  out && "border-zinc-800 text-zinc-500 line-through opacity-35",
+                  out && "border-zinc-800 text-zinc-500 line-through",
                   !out && !middle && "border-zinc-700 bg-zinc-800 text-zinc-100",
                   middle &&
                     "-translate-y-1.5 border-primary-400 bg-primary-400 font-bold text-primary-950 shadow-[0_14px_34px_-12px_rgb(52_211_153/0.7)]",
@@ -98,14 +98,15 @@ export const HeroSearch = () => {
             key={s.value}
             className={cn(
               "flex gap-3 rounded-lg px-3 py-1.5 font-mono text-xs transition-opacity sm:text-[13px]",
+              // sem opacity: o passo apagado ainda precisa de 4,5:1 (WCAG 1.4.3)
               i === current && "bg-zinc-800",
-              i > current && "opacity-30",
-              i < current && "opacity-70",
+              i < current && "text-zinc-400",
+              i > current && "text-zinc-500",
             )}
           >
-            <span className="w-4 text-zinc-500">{i + 1}</span>
+            <span className={cn("w-4", i === current && "text-zinc-400")}>{i + 1}</span>
             <span className="flex-1">meio = {s.value}</span>
-            <span className="text-zinc-500">
+            <span className={cn(i === current && "text-zinc-400")}>
               {s.found ? "achou" : s.value < DEMO_TARGET ? "descarta a esquerda" : "descarta a direita"}
             </span>
           </li>

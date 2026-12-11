@@ -13,7 +13,9 @@ pnpm dev        # http://localhost:3000
 | `pnpm build` | Gera o build de produção (todas as páginas saem estáticas) |
 | `pnpm start` | Serve o build de produção |
 | `pnpm lint` | Roda o ESLint |
-| `npx tsc --noEmit` | Confere os tipos do TypeScript |
+| `pnpm exec tsc --noEmit` | Confere os tipos do TypeScript |
+| `pnpm test` | Testes unitários (Vitest) |
+| `pnpm test:e2e` | Testes de ponta a ponta (Playwright) contra o build de produção |
 
 ### Variáveis de ambiente
 

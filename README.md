@@ -143,7 +143,9 @@ pnpm dev        # http://localhost:3000
 | `pnpm build` | Gera o build de produção (todas as páginas saem estáticas) |
 | `pnpm start` | Serve o build de produção |
 | `pnpm lint` | Roda o ESLint |
-| `npx tsc --noEmit` | Confere os tipos do TypeScript |
+| `pnpm exec tsc --noEmit` | Confere os tipos do TypeScript |
+| `pnpm test` | Testes unitários (Vitest) |
+| `pnpm test:e2e` | Testes de ponta a ponta (Playwright) contra o build de produção |
 
 ### Variáveis de ambiente
 
@@ -166,6 +168,17 @@ pnpm test
 Usa [Vitest](https://vitest.dev). Os testes cobrem a lógica de todos os capítulos em `lib/` (ordenação, grafos, recursão, tabela hash, programação dinâmica), a lista de capítulos (rotas e metadados), os trechos de código mostrados nas páginas, que são executados e comparados com as funções reais, e os componentes das aulas, do menu e da landing (Testing Library). `app/theme-tokens.test.ts` garante que os componentes só usam os tokens de cor de `app/globals.css` e que cada token tem o tom do tema claro.
 
 Para reexecutar ao salvar: `pnpm test:watch`. Com cobertura: `pnpm test:coverage`.
+
+Os testes de ponta a ponta (`e2e/`) usam [Playwright](https://playwright.dev), só no Chromium e contra o build de produção:
+
+```bash
+pnpm exec playwright install chromium
+pnpm test:e2e
+```
+
+Eles abrem a landing, a lista de capítulos e todas as aulas sem erros no console, seguem a lista até uma aula, conferem o redirecionamento dos endereços antigos, o tema depois de recarregar, a 404 com a sugestão de página parecida e as imagens `/og/<slug>` (PNG). Pelo teclado, rodam a busca binária (as tentativas e o resultado, achando e não achando o alvo) e avançam e voltam os passos da recursão.
+
+Também passam o [axe](https://github.com/dequelabs/axe-core) (WCAG 2.1, níveis A e AA) na landing, na lista, em quatro aulas (busca binária, recursão, Dijkstra e KNN), na busca binária com o resultado na tela e na 404, nos temas claro e escuro, e conferem essas telas a 320 px sem rolagem lateral e o skip link.
 
 ## Estrutura
 
@@ -195,6 +208,7 @@ lib/
 ├── site.ts              endereço público e nome do site
 └── input.ts             leitura e geração das listas de números dos formulários
 types/                   tipos dos resultados de cada algoritmo
+e2e/                     testes Playwright: navegação, aulas pelo teclado e acessibilidade (axe)
 docs/readme/             fontes deste README (o README.md é gerado a partir delas)
 docs/assets/             SVGs gerados para o README (banner claro e escuro, capturas, botão)
 docs/img/                banner e capturas de tela deste README
