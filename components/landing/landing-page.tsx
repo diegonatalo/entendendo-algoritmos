@@ -284,7 +284,7 @@ const FinalCta = () => (
   <section aria-label="Pare de decorar. Veja acontecer." className={cn(SECTION, "pb-10")}>
     <div className="relative grid items-end gap-10 overflow-hidden rounded-[28px] bg-brand px-7 py-12 text-primary-950 sm:rounded-[36px] sm:px-16 sm:py-22 md:grid-cols-[minmax(0,1fr)_auto]">
       <div className="relative">
-        <p className="mb-5 font-mono text-sm uppercase tracking-[0.06em] opacity-70">{chapters.length} visualizações</p>
+        <p className="mb-5 font-mono text-sm uppercase tracking-[0.06em]">{chapters.length} visualizações</p>
         <h2 className="m-0 text-5xl font-extrabold leading-[0.9] tracking-tighter sm:text-[88px]">
           Pare de decorar.
           <br />

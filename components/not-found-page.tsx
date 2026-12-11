@@ -62,7 +62,7 @@ export const NotFoundPage = () => {
                 "flex h-10 flex-1 items-center justify-center rounded-md border font-mono text-[11px] sm:h-14 sm:rounded-[11px] sm:text-sm",
                 n === null
                   ? "border-[1.5px] border-dashed border-pointer-400 font-bold text-pointer-ink-400"
-                  : "border-zinc-800 text-zinc-500 line-through opacity-40",
+                  : "border-zinc-800 text-zinc-500 line-through",
               )}
             >
               {n ?? "?"}

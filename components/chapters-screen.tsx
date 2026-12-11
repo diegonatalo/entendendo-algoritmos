@@ -49,7 +49,7 @@ export const ChaptersScreen = () => {
                 key={n}
                 className={cn(
                   "rounded-lg border py-3 text-center",
-                  i < PREVIEW_START && "border-zinc-800 text-zinc-500 line-through opacity-35",
+                  i < PREVIEW_START && "border-zinc-800 text-zinc-500 line-through",
                   i >= PREVIEW_START && i !== PREVIEW_MIDDLE && "border-zinc-700 bg-zinc-800",
                   i === PREVIEW_MIDDLE && "-translate-y-1 border-primary-400 bg-primary-400 font-bold text-primary-950",
                 )}
