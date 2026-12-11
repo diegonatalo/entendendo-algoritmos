@@ -40,7 +40,7 @@ export async function GET(_: Request, { params }: { params: Promise<{ slug: stri
     ...(card.marked ? [{ text: card.marked, marked: true, tight: Boolean(card.titleEnd?.match(/^[,.;:]/)) }] : []),
     ...plain(card.titleEnd ?? ""),
   ];
-  const fonts = await ogFonts();
+  const fonts = ogFonts();
 
   return new ImageResponse(
     (
@@ -52,7 +52,7 @@ export async function GET(_: Request, { params }: { params: Promise<{ slug: stri
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "60px 72px",
-          fontFamily: fonts.length > 0 ? OG_FONT_FAMILY : undefined,
+          fontFamily: OG_FONT_FAMILY,
           color: TEXT,
           backgroundColor: INK,
           backgroundImage: "radial-gradient(rgba(255,255,255,0.08) 1.5px, transparent 1.6px)",
@@ -157,6 +157,6 @@ export async function GET(_: Request, { params }: { params: Promise<{ slug: stri
         </div>
       </div>
     ),
-    { width: 1200, height: 630, fonts: fonts.length > 0 ? fonts : undefined },
+    { width: 1200, height: 630, fonts },
   );
 }

@@ -17,6 +17,7 @@ lib/
 ├── codes/               trechos de código mostrados nas páginas, um arquivo por capítulo
 ├── explanations/        textos Simples e Técnico de cada página, um arquivo por capítulo
 ├── metadata.ts          título, descrição e tags Open Graph de cada rota
+├── fonts/               fonte TTF dos cartões de compartilhamento (Bricolage Grotesque, OFL)
 ├── site.ts              endereço público e nome do site
 └── input.ts             leitura e geração das listas de números dos formulários
 types/                   tipos dos resultados de cada algoritmo
