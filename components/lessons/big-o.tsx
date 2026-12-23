@@ -3,6 +3,7 @@
 import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-layout";
 import { curves, formatSteps, formatTime } from "@/lib/big-o";
 import { useState } from "react";
+import { useAnnounceChange } from "@/components/announcer";
 import { ScrollableChart } from "@/components/ui";
 
 const X_MAX = 20;
@@ -18,6 +19,9 @@ const gy = (v: number) =>
 
 export const BigO = ({ explanation }: LessonProps) => {
   const [n, setN] = useState(10);
+  useAnnounceChange(
+    `Para n = ${n}: ${curves.map((c) => `${c.notation}, ${formatSteps(c.steps(n))} operações`).join("; ")}.`,
+  );
 
   const pointsX = Array.from({ length: X_MAX }, (_, i) => i + 1);
 

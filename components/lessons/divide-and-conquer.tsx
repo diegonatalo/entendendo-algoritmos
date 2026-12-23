@@ -4,6 +4,7 @@ import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-
 import { readNumbers } from "@/lib/input";
 import { euclid, recursiveSum } from "@/lib/euclid";
 import { useState } from "react";
+import { useAnnounce } from "@/components/announcer";
 import { StepControls, StepDescription, Stat, primaryButton, inputClass, ErrorMessage } from "@/components/ui";
 
 const MAX_MEASURE = 2000;
@@ -18,6 +19,7 @@ export const DivideAndConquer = ({ explanation }: LessonProps) => {
   const [listText, setListText] = useState("2, 4, 6");
   const [list, setList] = useState([2, 4, 6]);
   const [listError, setListError] = useState("");
+  const announce = useAnnounce();
 
   const result = measures ? euclid(measures.width, measures.height) : null;
   const step = result?.steps[currentStep];
@@ -49,6 +51,8 @@ export const DivideAndConquer = ({ explanation }: LessonProps) => {
     }
     setListError("");
     setList(numbers);
+    const sum = recursiveSum(numbers);
+    announce(`A soma é ${sum[0].result}, com ${sum.length} ${sum.length === 1 ? "chamada" : "chamadas"}.`);
   }
 
   return (

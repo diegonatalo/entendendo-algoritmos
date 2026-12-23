@@ -5,6 +5,7 @@ import { bruteForceRoute, nearestNeighborRoute } from "@/lib/salesman";
 import { City, Route } from "@/types/salesman";
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { useAnnounceChange } from "@/components/announcer";
 import { Stat } from "@/components/ui";
 
 const CITIES: City[] = [
@@ -102,6 +103,11 @@ export const TravelingSalesman = ({ explanation }: LessonProps) => {
   }, [n]);
 
   const excess = (greedyResult.totalLength / optimal.totalLength - 1) * 100;
+  const excessText = excess < 0.05 ? "0%" : `${excess.toFixed(1).replace(".", ",")}%`;
+  useAnnounceChange(
+    `Com ${n} cidades: a força bruta testa ${optimal.permutations.toLocaleString("pt-BR")} rotas. ` +
+      (excess < 0.05 ? "O guloso acha uma rota tão curta quanto a melhor." : `O guloso acha uma rota ${excessText} mais longa.`),
+  );
 
   return (
     <LessonPage>
@@ -144,9 +150,7 @@ export const TravelingSalesman = ({ explanation }: LessonProps) => {
           />
           <Stat
             label="Guloso é mais longo em"
-            value={
-              excess < 0.05 ? "0%" : `${excess.toFixed(1).replace(".", ",")}%`
-            }
+            value={excessText}
             tone={excess < 0.05 ? "text-primary-ink-400" : "text-alert-ink-400"}
           />
         </div>

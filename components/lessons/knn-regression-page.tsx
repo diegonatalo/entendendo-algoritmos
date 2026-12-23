@@ -4,6 +4,7 @@ import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-
 import { knnRegression } from "@/lib/knn";
 import { RegressionPoint } from "@/types/knn";
 import { useState } from "react";
+import { useAnnounceChange } from "@/components/announcer";
 import { KnnControls, KnnPlot, plotX, plotY } from "@/components/knn-plot";
 
 // x = movimento na rua, y = temperatura (0 a 100); valor = pães vendidos no dia
@@ -31,6 +32,11 @@ export const KnnRegressionPage = ({ explanation }: LessonProps) => {
   const [k, setK] = useState(3);
 
   const result = created ? knnRegression(POINTS, created, k) : null;
+  useAnnounceChange(
+    created && result
+      ? `Previsão para o dia (movimento ${created.x}, temperatura ${created.y}): ${Math.round(result.average)} pães.`
+      : "Sem dia novo no gráfico.",
+  );
 
   return (
     <LessonPage>

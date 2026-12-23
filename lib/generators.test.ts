@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { randomList, reversedList, sortedList } from "@/lib/generators";
-import { randomNumbers, readNumbers } from "@/lib/input";
+import { randomNumbers, readDecimal, readNumbers } from "@/lib/input";
 
 describe("geradores de listas", () => {
   it("a lista aleatória tem o tamanho pedido e repete com a mesma semente", () => {
@@ -31,6 +31,22 @@ describe("readNumbers", () => {
 
   it("texto que não é número vira NaN para a página validar", () => {
     expect(readNumbers("1, a")).toEqual([1, NaN]);
+  });
+});
+
+describe("readDecimal", () => {
+  it("aceita vírgula ou ponto", () => {
+    expect(readDecimal("0,5")).toBe(0.5);
+    expect(readDecimal(" 0.5 ")).toBe(0.5);
+    expect(readDecimal(",25")).toBe(0.25);
+    expect(readDecimal("1000")).toBe(1000);
+    expect(readDecimal("2,")).toBe(2);
+  });
+
+  it("o que não é um número decimal vira null", () => {
+    for (const text of ["", ",", "abc", "-1", "1e3", "1.000,5", "1 2", "9".repeat(400)]) {
+      expect(readDecimal(text)).toBeNull();
+    }
   });
 });
 

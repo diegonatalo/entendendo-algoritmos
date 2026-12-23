@@ -74,6 +74,7 @@ export const CommonSubstring = ({ explanation }: LessonProps) => {
             <button
               type="button"
               key={m}
+              aria-pressed={m === mode}
               onClick={() => setMode(m)}
               className={`cursor-pointer rounded-xl border px-4 py-2 text-sm transition-colors ${
                 m === mode

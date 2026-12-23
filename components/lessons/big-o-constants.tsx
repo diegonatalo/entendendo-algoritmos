@@ -7,8 +7,10 @@ import {
   linearTime,
   logarithmicTime,
 } from "@/lib/constants";
-import { useState } from "react";
-import { ScrollableChart, Stat, inputMono } from "@/components/ui";
+import { readDecimal } from "@/lib/input";
+import { useId, useState } from "react";
+import { useAnnounceChange } from "@/components/announcer";
+import { ErrorMessage, ScrollableChart, Stat, inputMono } from "@/components/ui";
 
 const EXPONENTS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
@@ -17,6 +19,49 @@ const HEIGHT = 260;
 const M = { esq: 52, dir: 12, top: 10, base: 28 };
 
 const fmtN = (n: number) => n.toLocaleString("pt-BR");
+
+const MIN_MS = 0.001;
+
+/**
+ * Campo de uma constante, com vírgula ou ponto. O texto fica como a pessoa digitou; cada valor
+ * que vale atualiza o gráfico, e o que não vale só vira erro ao sair do campo (o "0" de "0,5"
+ * ainda não é um erro).
+ */
+const ConstantField = ({ label, initial, onCommit }: { label: string; initial: number; onCommit: (ms: number) => void }) => {
+  const errorId = useId();
+  const [text, setText] = useState(String(initial));
+  const [invalid, setInvalid] = useState(false);
+  const read = (value: string) => {
+    const ms = readDecimal(value);
+    return ms !== null && ms >= MIN_MS ? ms : null;
+  };
+
+  return (
+    <div className="flex flex-col gap-1.5">
+      <label className="flex flex-col gap-1.5 text-sm text-zinc-300">
+        {label}
+        <input
+          className={inputMono}
+          type="text"
+          inputMode="decimal"
+          autoComplete="off"
+          value={text}
+          aria-invalid={invalid || undefined}
+          aria-describedby={invalid ? errorId : undefined}
+          onChange={(e) => {
+            setText(e.target.value);
+            const ms = read(e.target.value);
+            if (ms === null) return;
+            setInvalid(false);
+            onCommit(ms);
+          }}
+          onBlur={() => setInvalid(read(text) === null)}
+        />
+      </label>
+      <ErrorMessage id={errorId} message={invalid ? "Digite um número a partir de 0,001." : ""} />
+    </div>
+  );
+};
 
 export const BigOConstants = ({ explanation }: LessonProps) => {
   const [linearMs, setLinearMs] = useState(1);
@@ -43,6 +88,10 @@ export const BigOConstants = ({ explanation }: LessonProps) => {
   );
 
   const winner = tLinear < tLog ? "linear" : "log";
+  useAnnounceChange(
+    `Com ${fmtN(n)} itens: busca simples, ${formatDuration(tLinear)}; busca binária, ${formatDuration(tLog)}. ` +
+      `Mais rápida: ${winner === "linear" ? "busca simples" : "busca binária"}.`,
+  );
 
   return (
     <LessonPage>
@@ -59,28 +108,8 @@ export const BigOConstants = ({ explanation }: LessonProps) => {
 
       <section className="fade-up flex flex-col gap-4 rounded-3xl border border-zinc-800 bg-zinc-900 p-5 sm:p-6">
         <div className="grid gap-4 sm:grid-cols-2">
-          <label className="flex flex-col gap-1.5 text-sm text-zinc-300">
-            Tempo por passo da busca simples, O(n) (ms)
-            <input
-              className={inputMono}
-              type="number"
-              min={0.001}
-              step="any"
-              value={linearMs}
-              onChange={(e) => setLinearMs(Math.max(0.001, Number(e.target.value) || 0.001))}
-            />
-          </label>
-          <label className="flex flex-col gap-1.5 text-sm text-zinc-300">
-            Tempo por passo da busca binária, O(log n) (ms)
-            <input
-              className={inputMono}
-              type="number"
-              min={0.001}
-              step="any"
-              value={logMs}
-              onChange={(e) => setLogMs(Math.max(0.001, Number(e.target.value) || 0.001))}
-            />
-          </label>
+          <ConstantField label="Tempo por passo da busca simples, O(n) (ms)" initial={linearMs} onCommit={setLinearMs} />
+          <ConstantField label="Tempo por passo da busca binária, O(log n) (ms)" initial={logMs} onCommit={setLogMs} />
         </div>
         <label className="flex flex-col gap-1.5 text-sm text-zinc-300">
           <span className="flex items-center justify-between">

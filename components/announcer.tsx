@@ -65,3 +65,25 @@ export const useAnnounceText = <T extends HTMLElement>() => {
 
   return ref;
 };
+
+/** Espera entre a última mudança e o anúncio, em ms. */
+const SETTLE_MS = 600;
+
+/**
+ * Anuncia o resumo do resultado quando ele muda por um controle contínuo (arrastar, digitar,
+ * clicar no gráfico). Espera a pessoa parar, para não ler cada valor do caminho, e não anuncia
+ * o resultado que já estava na tela ao abrir a aula.
+ */
+export const useAnnounceChange = (summary: string) => {
+  const announce = useAnnounce();
+  const announced = useRef(summary);
+
+  useEffect(() => {
+    if (summary === announced.current) return;
+    const timer = setTimeout(() => {
+      announced.current = summary;
+      announce(summary);
+    }, SETTLE_MS);
+    return () => clearTimeout(timer);
+  }, [summary, announce]);
+};
