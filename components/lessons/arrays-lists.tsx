@@ -1,6 +1,7 @@
 "use client";
 
 import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-layout";
+import { useAnnounce } from "@/components/announcer";
 import { inputClass, ErrorMessage } from "@/components/ui";
 import { insertCost, readCost, removeCost } from "@/lib/structures";
 import { Operation, OperationResult } from "@/types/structures";
@@ -21,8 +22,18 @@ export const ArraysLists = ({ explanation }: LessonProps) => {
   const [values, setValues] = useState<number[]>([10, 20, 30, 40, 50]);
   const [last, setLast] = useState<Last | null>(null);
   const [error, setError] = useState("");
+  const announce = useAnnounce();
 
   const n = values.length;
+
+  function show(next: Last) {
+    setLast(next);
+    const { array, list } = next.result;
+    const steps = (n: number) => `${n} ${n === 1 ? "passo" : "passos"}`;
+    announce(
+      `Array, ${steps(array.steps)}: ${array.description} Lista encadeada, ${steps(list.steps)}: ${list.description}`,
+    );
+  }
 
   function run(operation: Operation, form: HTMLFormElement) {
     const index = Number(form.position.value);
@@ -50,12 +61,12 @@ export const ArraysLists = ({ explanation }: LessonProps) => {
     setError("");
 
     if (operation === "read") {
-      setLast({ operation, index, result: readCost(n, index) });
+      show({ operation, index, result: readCost(n, index) });
     } else if (operation === "insert") {
-      setLast({ operation, index, result: insertCost(n, index) });
+      show({ operation, index, result: insertCost(n, index) });
       setValues([...values.slice(0, index), value, ...values.slice(index)]);
     } else {
-      setLast({ operation, index, result: removeCost(n, index) });
+      show({ operation, index, result: removeCost(n, index) });
       setValues(values.filter((_, i) => i !== index));
     }
   }
@@ -161,6 +172,7 @@ export const ArraysLists = ({ explanation }: LessonProps) => {
               setValues([10, 20, 30, 40, 50]);
               setLast(null);
               setError("");
+              announce("Array e lista de volta ao começo.");
             }}
           >
             Reiniciar

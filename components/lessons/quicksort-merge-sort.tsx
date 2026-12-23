@@ -11,6 +11,7 @@ import {
 } from "@/lib/generators";
 import { MergeNode } from "@/types/merge-sort";
 import { useDeferredValue, useMemo, useState } from "react";
+import { useAnnounce, useAnnounceChange } from "@/components/announcer";
 import { Stat, primaryButton, inputClass, ErrorMessage } from "@/components/ui";
 
 const cell =
@@ -77,7 +78,21 @@ export const QuicksortMergeSort = ({ explanation }: LessonProps) => {
     [deferredN],
   );
 
+  useAnnounceChange(
+    `Comparações com n = ${deferredN}. ${table
+      .map((l) => `${l.name}: quicksort com pivô no meio, ${fmt(l.middle)}; com pivô no primeiro, ${fmt(l.first)}; mesclagem, ${fmt(l.mergeStep)}.`)
+      .join(" ")}`,
+  );
+
   const result = mergeSort(list);
+  const announce = useAnnounce();
+
+  function sortList(numbers: number[]) {
+    setList(numbers);
+    setError("");
+    const { root, comparisons } = mergeSort(numbers);
+    announce(`Lista ordenada: ${root.sorted.join(", ")}. ${comparisons} ${comparisons === 1 ? "comparação" : "comparações"}.`);
+  }
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -86,8 +101,7 @@ export const QuicksortMergeSort = ({ explanation }: LessonProps) => {
       setError("Digite de 1 a 16 números, separados por vírgula.");
       return;
     }
-    setError("");
-    setList(numbers);
+    sortList(numbers);
   }
 
   return (
@@ -208,8 +222,7 @@ export const QuicksortMergeSort = ({ explanation }: LessonProps) => {
               onClick={() => {
                 const randomValue = Array.from({ length: 10 }, () => Math.floor(Math.random() * 99 + 1));
                 setText(randomValue.join(", "));
-                setList(randomValue);
-                setError("");
+                sortList(randomValue);
               }}
             >
               Gerar aleatório

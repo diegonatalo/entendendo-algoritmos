@@ -8,6 +8,7 @@ import {
   recognizeDigit,
 } from "@/lib/ocr";
 import { useState } from "react";
+import { useAnnounceChange } from "@/components/announcer";
 import { Stat } from "@/components/ui";
 
 const EMPTY = Array(WIDTH * HEIGHT).fill(0);
@@ -36,6 +37,11 @@ export const OcrKnn = ({ explanation }: LessonProps) => {
   const empty = pixels.every((p) => p === 0);
   const result = empty ? null : recognizeDigit(pixels, k);
   const maxVotes = result ? Math.max(...result.votes) : 1;
+  useAnnounceChange(
+    result
+      ? `Dígito reconhecido: ${result.digit}, com ${result.votes[result.digit]} de ${k} votos.`
+      : "Grade vazia: nenhum dígito para reconhecer.",
+  );
 
   return (
     <LessonPage>

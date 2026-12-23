@@ -55,3 +55,17 @@ test("recursão: avança e volta os passos da pilha", async ({ page }) => {
   await expect(main.getByText("1 / 10", { exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "← Anterior" })).toHaveAttribute("aria-disabled", "true");
 });
+
+test("constantes escondidas: aceita vírgula e ponto e anuncia o resultado", async ({ page }) => {
+  await page.goto("/app/constantes-big-o");
+  const field = page.getByRole("textbox", { name: "Tempo por passo da busca simples, O(n) (ms)" });
+  for (const text of ["0,5", "0.25"]) {
+    await field.selectText();
+    await page.keyboard.type(text, { delay: 50 });
+    await expect(field).toHaveValue(text);
+    const total = text === "0,5" ? "500 ms" : "250 ms";
+    await expect(page.getByRole("status")).toHaveText(
+      `Com 1.000 itens: busca simples, ${total}; busca binária, 10,0 s. Mais rápida: busca simples.`,
+    );
+  }
+});

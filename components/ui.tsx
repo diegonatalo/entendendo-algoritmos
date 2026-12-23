@@ -157,8 +157,8 @@ export const StepControls = ({
  * Mensagem de erro de um formulário. A região `role="alert"` fica sempre montada (vazia e
  * escondida quando não há erro), para o leitor de tela ler o erro assim que ele aparece.
  */
-export const ErrorMessage = ({ message }: { message: string }) => (
-  <p role="alert" className={message ? "text-sm text-danger-ink-400" : "sr-only"}>
+export const ErrorMessage = ({ message, id }: { message: string; id?: string }) => (
+  <p id={id} role="alert" className={message ? "text-sm text-danger-ink-400" : "sr-only"}>
     {message}
   </p>
 );

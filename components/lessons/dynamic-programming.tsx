@@ -69,6 +69,7 @@ export const DynamicProgramming = ({ explanation }: LessonProps) => {
           {EXAMPLES.map((e, i) => (
             <button
               key={e.title}
+              aria-pressed={i === index}
               onClick={() => {
                 setIndex(i);
                 setExecuted(false);

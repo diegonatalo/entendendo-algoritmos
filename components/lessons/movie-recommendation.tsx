@@ -1,6 +1,7 @@
 "use client";
 
 import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-layout";
+import { useAnnounceChange } from "@/components/announcer";
 import { recommend } from "@/lib/recommendation";
 import { Method, User } from "@/types/recommendation";
 import { useState } from "react";
@@ -46,6 +47,9 @@ export const MovieRecommendation = ({ explanation }: LessonProps) => {
   const [k, setK] = useState(1);
 
   const result = recommend(VOCE, OTHERS, method, k);
+  useAnnounceChange(
+    `Nota prevista para ${NEW_MOVIE}: ${num(result.prediction)}. Vizinhos: ${result.chosenSet.map((v) => v.user.name).join(", ")}.`,
+  );
   const predictions = (Object.keys(METHODS) as Method[]).map((m) => ({
     method: m,
     prediction: recommend(VOCE, OTHERS, m, k).prediction,
@@ -110,6 +114,7 @@ export const MovieRecommendation = ({ explanation }: LessonProps) => {
             {(Object.keys(METHODS) as Method[]).map((m) => (
               <button
                 key={m}
+                aria-pressed={m === method}
                 onClick={() => setMethod(m)}
                 className={`cursor-pointer rounded-xl border px-4 py-2 text-sm transition-colors ${
                   m === method

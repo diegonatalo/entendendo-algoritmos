@@ -4,6 +4,7 @@ import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-
 import { knn } from "@/lib/knn";
 import { Category, KnnPoint } from "@/types/knn";
 import { useState } from "react";
+import { useAnnounceChange } from "@/components/announcer";
 import { KnnControls, KnnPlot, plotX, plotY } from "@/components/knn-plot";
 
 // x = tamanho, y = vermelhidão (0 a 100)
@@ -44,6 +45,11 @@ export const Knn = ({ explanation }: LessonProps) => {
   const [k, setK] = useState(3);
 
   const result = created ? knn(POINTS, created, k) : null;
+  useAnnounceChange(
+    created && result
+      ? `Fruta em (tamanho ${created.x}, vermelhidão ${created.y}): ${NAME[result.category].toLowerCase()}, com ${result.votes[result.category]} de ${k} votos.`
+      : "Sem fruta nova no gráfico.",
+  );
 
   return (
     <LessonPage>

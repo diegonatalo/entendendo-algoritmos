@@ -4,6 +4,7 @@ import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-
 import { classify, train } from "@/lib/naive-bayes";
 import { Message } from "@/types/naive-bayes";
 import { useState } from "react";
+import { useAnnounceChange } from "@/components/announcer";
 import { Stat, inputClass } from "@/components/ui";
 
 const TRAINING: Message[] = [
@@ -41,6 +42,12 @@ export const SpamFilter = ({ explanation }: LessonProps) => {
   const knownItems = result?.words.filter((p) => p.known).length ?? 0;
 
   const spam = result ? result.spamProbability >= 0.5 : false;
+  const label = knownItems === 0 ? "Sem palavras conhecidas" : spam ? "Spam" : "Mensagem normal";
+  useAnnounceChange(
+    result
+      ? `${label}, com ${pct(result.spamProbability)} de chance de spam. ${knownItems} de ${result.words.length} palavras conhecidas.`
+      : "Sem mensagem para classificar.",
+  );
 
   return (
     <LessonPage>
@@ -83,7 +90,7 @@ export const SpamFilter = ({ explanation }: LessonProps) => {
           <div className="grid gap-4 sm:grid-cols-3">
             <Stat
               label="Classificação"
-              value={knownItems === 0 ? "Sem palavras conhecidas" : spam ? "Spam" : "Mensagem normal"}
+              value={label}
               tone={knownItems === 0 ? "text-zinc-400" : spam ? "text-danger-ink-400" : "text-primary-ink-400"}
               small={knownItems === 0}
             />
