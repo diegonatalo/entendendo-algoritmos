@@ -41,7 +41,8 @@ Visualizações interativas, passo a passo, com explicação simples ou técnica
   largura usa uma lista no lugar de um `Set`). Os textos técnicos dizem onde o custo real difere.
 - **Feito com apoio de IA.** As explicações e os trechos de código foram escritos com ajuda do
   [Claude](https://claude.com/claude-code) e conferidos por scripts de verificação rodados durante o
-  desenvolvimento. Esses scripts **não estão no repositório**. Se achar um erro, abra uma *issue*.
+  desenvolvimento. Esses scripts **não estão no repositório**; as simulações citadas nas aulas
+  estão, com semente fixa, em `lib/simulations.ts`. Se achar um erro, abra uma *issue*.
 
 > [!NOTE]
 > Limitações conhecidas: o capítulo 11 é só texto, os grafos das páginas são fixos e não há exercícios
@@ -128,7 +129,7 @@ Visualizações interativas, passo a passo, com explicação simples ou técnica
 
 ## Rodando localmente
 
-Requer [Node.js](https://nodejs.org) 20.9 ou superior e [pnpm](https://pnpm.io).
+Requer [Node.js](https://nodejs.org) 24 ou mais novo e [pnpm](https://pnpm.io).
 
 ```bash
 git clone https://github.com/diegonatalo/entendendo-algoritmos.git
@@ -178,7 +179,7 @@ pnpm test:e2e
 
 Eles abrem a landing, a lista de capítulos e todas as aulas sem erros no console, seguem a lista até uma aula, conferem o redirecionamento dos endereços antigos, o tema depois de recarregar, a 404 com a sugestão de página parecida e as imagens `/og/<slug>` (PNG). Pelo teclado, rodam a busca binária (as tentativas e o resultado, achando e não achando o alvo) e avançam e voltam os passos da recursão, e digitam as constantes do Big O com vírgula e com ponto.
 
-Também passam o [axe](https://github.com/dequelabs/axe-core) (WCAG 2.1, níveis A e AA) na landing, na lista, em quatro aulas (busca binária, recursão, Dijkstra e KNN), na busca binária com o resultado na tela e na 404, nos temas claro e escuro, e conferem essas telas a 320 px sem rolagem lateral e o skip link.
+Também passam o [axe](https://github.com/dequelabs/axe-core) (WCAG 2.1, níveis A e AA) na landing, na lista, na 404 e em todas as aulas, ao abrir e com o resultado na tela, nos temas claro e escuro, e conferem essas telas a 320 px sem rolagem lateral e o skip link. Uma aula nova precisa de uma ação em `e2e/a11y.spec.ts` que mostre o resultado.
 
 ## Estrutura
 
@@ -206,7 +207,9 @@ lib/
 ├── metadata.ts          título, descrição e tags Open Graph de cada rota
 ├── fonts/               fonte TTF dos cartões de compartilhamento (Bricolage Grotesque, OFL)
 ├── site.ts              endereço público e nome do site
-└── input.ts             leitura e geração das listas de números dos formulários
+├── input.ts             leitura e geração das listas de números dos formulários
+├── format.ts            números com vírgula decimal
+└── simulations.ts       simulações citadas nas aulas, com semente fixa
 types/                   tipos dos resultados de cada algoritmo
 e2e/                     testes Playwright: navegação, aulas pelo teclado e acessibilidade (axe)
 docs/readme/             fontes deste README (o README.md é gerado a partir delas)
@@ -220,10 +223,11 @@ docs/img/                banner e capturas de tela deste README
 
 1. **Função:** crie `lib/meu-algoritmo.ts`, uma função pura que devolve o resultado e uma lista de passos, e os tipos em `types/meu-algoritmo.ts`.
 2. **Página:** crie a aula em `components/lessons/meu-algoritmo.tsx`, com `LessonPage` e `LessonHeader` (`components/lesson-layout.tsx`), e a rota `app/app/meu-algoritmo/page.tsx` (use uma aula parecida como modelo) para desenhar os passos.
-3. **Registro:** acrescente a página em `lib/chapters.ts` com número do capítulo, título, rota (`/app/meu-algoritmo`) e descrição. Menu, home, sitemap e imagem de compartilhamento saem dessa lista.
+3. **Registro:** acrescente a página em `lib/chapters.ts` com número do capítulo, título, rota (`/app/meu-algoritmo`) e descrição (e `textOnly: true` se for só de leitura). Menu, home, sitemap e imagem de compartilhamento saem dessa lista.
 4. **Título da aba:** no `page.tsx`, exporte `metadata = pageMetadata("/app/meu-algoritmo")` (`lib/metadata.ts`), que lê título e descrição de `chapters.ts`.
 5. **Conteúdo:** acrescente os textos Simples e Técnico em `lib/explanations/chNN.ts` e o trecho de código em `lib/codes/chNN.ts` (do capítulo da página), e passe `<LessonExplanation id="..." code="..." />` para a aula no `page.tsx`. A explicação é lida no servidor, então vai no HTML e não pesa no JavaScript das outras páginas.
-6. **Confira:** rode `pnpm lint`, `npx tsc --noEmit`, `pnpm test` e `pnpm build`.
+6. **Testes:** compare o trecho com a função real em `lib/codes/codes.test.ts` e diga, em `e2e/a11y.spec.ts`, como mostrar o resultado da aula. Sem os dois, os testes falham.
+7. **Confira:** rode `pnpm lint`, `npx tsc --noEmit`, `pnpm test` e `pnpm build`.
 
 ## Seus dados
 
@@ -249,7 +253,7 @@ automático à `main`; os PRs passam pelo CI (lint, testes e build) no GitHub Ac
 ## Créditos e licença
 
 - Inspirado no livro *Entendendo Algoritmos* (*Grokking Algorithms*), de Aditya Bhargava.
-- Tipografia [Geist](https://vercel.com/font), da Vercel, carregada com `next/font`.
+- Tipografia [Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque), [Inter](https://fonts.google.com/specimen/Inter) e [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono), todas sob a licença SIL Open Font License e carregadas com `next/font`.
 - Distribuído sob a licença **MIT**. Veja o arquivo [LICENSE](LICENSE).
 
 <br />
