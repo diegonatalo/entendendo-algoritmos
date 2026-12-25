@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -75,6 +75,26 @@ describe("Sidebar: gaveta do celular", () => {
     // voltando do primeiro item, o foco vai para o último item da gaveta
     expect(drawer()).toContainElement(document.activeElement as HTMLElement);
     expect(document.activeElement).not.toBe(close);
+  });
+
+  it("ao alargar a tela, a gaveta escondida pelo CSS fecha e libera a rolagem", async () => {
+    let onChange = () => {};
+    const wide = {
+      matches: false,
+      addEventListener: (_: string, listener: () => void) => (onChange = listener),
+      removeEventListener: vi.fn(),
+    };
+    const matchMedia = vi.spyOn(window, "matchMedia").mockReturnValue(wide as unknown as MediaQueryList);
+    render(<Sidebar />);
+    await openDrawer();
+    expect(matchMedia).toHaveBeenCalledWith("(min-width: 64rem)");
+
+    wide.matches = true;
+    act(() => onChange());
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(document.body.style.overflow).toBe("");
+    expect(wide.removeEventListener).toHaveBeenCalled();
+    matchMedia.mockRestore();
   });
 
   it("navegar para outra página fecha a gaveta", async () => {

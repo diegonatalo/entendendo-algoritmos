@@ -1,4 +1,5 @@
 import { render, screen } from "@testing-library/react";
+import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/app/busca-binari" }));
@@ -10,6 +11,13 @@ describe("NotFoundPage", () => {
     render(<NotFoundPage />);
     const region = screen.getByRole("region", { name: "Você quis dizer" });
     expect(region).toHaveTextContent("/app/busca-binaria");
+  });
+
+  it("o HTML do servidor não traz endereço nem sugestão: lá o caminho é o da própria 404", () => {
+    const html = renderToString(<NotFoundPage />);
+    expect(html).toContain("O endereço");
+    expect(html).not.toContain("busca-binari");
+    expect(html).not.toContain("Você quis dizer");
   });
 
   it("não repete o id do título quando a tela aparece duas vezes (cacheComponents)", () => {
