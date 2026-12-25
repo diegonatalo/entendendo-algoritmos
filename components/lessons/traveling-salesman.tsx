@@ -209,9 +209,9 @@ export const TravelingSalesman = ({ explanation }: LessonProps) => {
                 "Se a dificuldade está em escolher uma sequência (como a ordem das cidades) ou um conjunto (como as estações de rádio que cobrem todos os estados), suspeite.",
             },
             {
-              title: "Dá para reformular como um problema conhecido?",
+              title: "Um problema conhecido pode ser reescrito como o seu?",
               text:
-                "Se você consegue reescrever o seu problema como o do caixeiro-viajante ou como a cobertura de conjuntos, ele também é NP-completo.",
+                "Se o caixeiro-viajante ou a cobertura de conjuntos pode ser reescrito como o seu problema, o seu é pelo menos tão difícil quanto eles. O caminho contrário não prova nada: um problema fácil também pode ser reescrito como o caixeiro-viajante.",
             },
           ].map((hint, i) => (
             <li
