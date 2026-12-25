@@ -3,9 +3,10 @@
 import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-layout";
 import { classify, train } from "@/lib/naive-bayes";
 import { Message } from "@/types/naive-bayes";
+import { formatDecimal } from "@/lib/format";
 import { useState } from "react";
 import { useAnnounceChange } from "@/components/announcer";
-import { Stat, inputClass } from "@/components/ui";
+import { ScrollArea, Stat, inputClass } from "@/components/ui";
 
 const TRAINING: Message[] = [
   { text: "ganhe dinheiro rápido agora", spam: true },
@@ -33,8 +34,8 @@ const EXAMPLES = [
 
 const MODEL = train(TRAINING);
 
-const pct = (n: number) => `${(n * 100).toFixed(1).replace(".", ",")}%`;
-const num = (n: number) => n.toFixed(3).replace(".", ",");
+const pct = (n: number) => `${formatDecimal(n * 100, 1)}%`;
+const num = (n: number) => formatDecimal(n, 3);
 
 export const SpamFilter = ({ explanation }: LessonProps) => {
   const [text, setText] = useState(EXAMPLES[0]);
@@ -119,7 +120,7 @@ export const SpamFilter = ({ explanation }: LessonProps) => {
             </p>
           </div>
 
-          <div className="overflow-x-auto rounded-2xl border border-zinc-800 bg-zinc-900">
+          <ScrollArea label="Tabela de probabilidade de cada palavra" className="rounded-2xl border border-zinc-800 bg-zinc-900">
             <table className="w-full text-left text-sm">
               <thead className="bg-zinc-950/60 font-mono text-xs uppercase tracking-[0.08em] text-zinc-500">
                 <tr>
@@ -157,7 +158,7 @@ export const SpamFilter = ({ explanation }: LessonProps) => {
                 })}
               </tbody>
             </table>
-          </div>
+          </ScrollArea>
         </section>
       )}
 

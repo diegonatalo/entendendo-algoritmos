@@ -4,7 +4,7 @@ import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-
 import { curves, formatSteps, formatTime } from "@/lib/big-o";
 import { useState } from "react";
 import { useAnnounceChange } from "@/components/announcer";
-import { ScrollableChart } from "@/components/ui";
+import { ScrollArea, ScrollableChart } from "@/components/ui";
 
 const X_MAX = 20;
 const Y_MAX = 200;
@@ -66,7 +66,7 @@ export const BigO = ({ explanation }: LessonProps) => {
             </span>
           ))}
         </div>
-        <ScrollableChart minWidthValue={WIDTH}>
+        <ScrollableChart label="Gráfico de crescimento dos custos" minWidthValue={WIDTH}>
         <svg
           viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
           className="mx-auto w-full max-w-2xl"
@@ -140,7 +140,7 @@ export const BigO = ({ explanation }: LessonProps) => {
         <div className="font-mono text-xs uppercase tracking-[0.08em] text-zinc-500">
           Para n = {n}, supondo 1 ms por operação
         </div>
-        <div className="overflow-x-auto rounded-2xl border border-zinc-800 bg-zinc-900">
+        <ScrollArea label="Tabela de operações e tempo de cada custo" className="rounded-2xl border border-zinc-800 bg-zinc-900">
           <table className="w-full text-left text-sm">
             <thead className="bg-zinc-950/60 font-mono text-xs uppercase tracking-[0.08em] text-zinc-500">
               <tr>
@@ -170,7 +170,7 @@ export const BigO = ({ explanation }: LessonProps) => {
               })}
             </tbody>
           </table>
-        </div>
+        </ScrollArea>
         <p className="text-sm text-zinc-500">
           Experimente n = 100: a busca binária precisa de cerca de 7
           operações, enquanto uma busca simples precisa de 100. Já o O(n!) é

@@ -172,7 +172,7 @@ export const KnnPlot = ({
     created && last ? Math.hypot(last.x - created.x, last.y - created.y) : 0;
 
   return (
-    <ScrollableChart minWidthValue={minWidth}>
+    <ScrollableChart label={`Gráfico de ${xLabel} por ${yLabel}`} minWidthValue={minWidth}>
       <svg
         viewBox="0 0 120 115"
         className="mx-auto w-full max-w-xl cursor-crosshair"

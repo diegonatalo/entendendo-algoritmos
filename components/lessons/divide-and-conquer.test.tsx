@@ -34,6 +34,19 @@ describe("DivideAndConquer", () => {
     expect(current).toBe(total);
   });
 
+  it("avisa quando os quadrados do passo não aparecem no desenho", async () => {
+    const user = userEvent.setup();
+    render(<DivideAndConquer explanation={null} />);
+    const split = screen.getByRole("button", { name: "Dividir o terreno" });
+    await user.click(split);
+    expect(screen.queryByText(/pequenos demais/)).not.toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText("Largura"), { target: { value: "2000" } });
+    fireEvent.change(screen.getByLabelText("Altura"), { target: { value: "1" } });
+    await user.click(split);
+    expect(screen.getByText(/os quadrados de 1×1 são pequenos demais para aparecer no desenho/)).toBeInTheDocument();
+  });
+
   it("recusa mais de 8 números na soma recursiva", async () => {
     const user = userEvent.setup();
     render(<DivideAndConquer explanation={null} />);

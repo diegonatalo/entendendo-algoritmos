@@ -1,24 +1,33 @@
 "use client";
 
 import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-layout";
+import { formatDecimal, formatList } from "@/lib/format";
 import { readNumbers } from "@/lib/input";
 import { euclid, recursiveSum } from "@/lib/euclid";
-import { useState } from "react";
+import { useId, useRef, useState } from "react";
 import { useAnnounce } from "@/components/announcer";
+import { NumberListField } from "@/components/number-list-field";
 import { StepControls, StepDescription, Stat, primaryButton, inputClass, ErrorMessage } from "@/components/ui";
 
 const MAX_MEASURE = 2000;
+
+/** Acima disso, o quadrado do passo fica com menos de uns 4 px no desenho. */
+const MAX_VISIBLE_RATIO = 120;
+
+const isMeasure = (n: number) => Number.isInteger(n) && n >= 1 && n <= MAX_MEASURE;
 
 const PALETTE = ["#34d399", "#38bdf8", "#a78bfa", "#fbbf24", "#fb7185", "#2dd4bf"];
 
 export const DivideAndConquer = ({ explanation }: LessonProps) => {
   const [measures, setMeasures] = useState<{ width: number; height: number } | null>(null);
   const [currentStep, setCurrentStep] = useState(0);
-  const [error, setError] = useState("");
+  const [invalidMeasures, setInvalidMeasures] = useState({ width: false, height: false });
 
   const [listText, setListText] = useState("2, 4, 6");
   const [list, setList] = useState([2, 4, 6]);
   const [listError, setListError] = useState("");
+  const listField = useRef<HTMLInputElement>(null);
+  const terrainErrorId = useId();
   const announce = useAnnounce();
 
   const result = measures ? euclid(measures.width, measures.height) : null;
@@ -30,14 +39,12 @@ export const DivideAndConquer = ({ explanation }: LessonProps) => {
     const form = new FormData(e.currentTarget);
     const width = Number(form.get("width"));
     const height = Number(form.get("height"));
-    if (
-      !Number.isInteger(width) || !Number.isInteger(height) ||
-      width < 1 || height < 1 || width > MAX_MEASURE || height > MAX_MEASURE
-    ) {
-      setError(`Use números inteiros de 1 a ${MAX_MEASURE}.`);
+    const invalid = { width: !isMeasure(width), height: !isMeasure(height) };
+    setInvalidMeasures(invalid);
+    if (invalid.width || invalid.height) {
+      e.currentTarget.querySelector<HTMLInputElement>(`[name="${invalid.width ? "width" : "height"}"]`)?.focus();
       return;
     }
-    setError("");
     setMeasures({ width, height });
     setCurrentStep(0);
   }
@@ -47,12 +54,13 @@ export const DivideAndConquer = ({ explanation }: LessonProps) => {
     const numbers = readNumbers(listText);
     if (numbers.length > 8 || numbers.some((n) => !Number.isFinite(n))) {
       setListError("Digite até 8 números, separados por vírgula.");
+      listField.current?.focus();
       return;
     }
     setListError("");
     setList(numbers);
     const sum = recursiveSum(numbers);
-    announce(`A soma é ${sum[0].result}, com ${sum.length} ${sum.length === 1 ? "chamada" : "chamadas"}.`);
+    announce(`A soma é ${formatDecimal(sum[0].result)}, com ${sum.length} ${sum.length === 1 ? "chamada" : "chamadas"}.`);
   }
 
   return (
@@ -92,6 +100,8 @@ export const DivideAndConquer = ({ explanation }: LessonProps) => {
                 min={1}
                 max={MAX_MEASURE}
                 defaultValue={1680}
+                aria-invalid={invalidMeasures.width || undefined}
+                aria-describedby={invalidMeasures.width ? terrainErrorId : undefined}
               />
             </label>
             <label className="flex flex-col gap-1.5 text-sm text-zinc-300">
@@ -103,10 +113,15 @@ export const DivideAndConquer = ({ explanation }: LessonProps) => {
                 min={1}
                 max={MAX_MEASURE}
                 defaultValue={640}
+                aria-invalid={invalidMeasures.height || undefined}
+                aria-describedby={invalidMeasures.height ? terrainErrorId : undefined}
               />
             </label>
           </div>
-          <ErrorMessage message={error} />
+          <ErrorMessage
+            id={terrainErrorId}
+            message={invalidMeasures.width || invalidMeasures.height ? `Use números inteiros de 1 a ${MAX_MEASURE}.` : ""}
+          />
           <button className={primaryButton} type="submit">
             Dividir o terreno
           </button>
@@ -160,6 +175,12 @@ export const DivideAndConquer = ({ explanation }: LessonProps) => {
                     />
                   ))}
               </svg>
+              {Math.max(measures.width, measures.height) > MAX_VISIBLE_RATIO * step.side && (
+                <p className="text-sm text-step-ink-400">
+                  Neste passo, os quadrados de {step.side}×{step.side} são pequenos demais para aparecer no desenho.
+                  A conta continua certa.
+                </p>
+              )}
               <p className="text-xs text-zinc-500">
                 O quadrado novo de cada passo aparece mais forte; os anteriores
                 ficam mais claros.
@@ -183,16 +204,14 @@ export const DivideAndConquer = ({ explanation }: LessonProps) => {
           className="flex flex-col gap-4 rounded-3xl border border-zinc-800 bg-zinc-900 p-5 sm:p-6"
           onSubmit={handleList}
         >
-          <label className="flex flex-col gap-1.5 text-sm text-zinc-300">
-            Números a somar
-            <input
-              className={inputClass}
-              value={listText}
-              onChange={(e) => setListText(e.target.value)}
-              placeholder="Ex.: 2, 4, 6"
-            />
-          </label>
-          <ErrorMessage message={listError} />
+          <NumberListField
+            ref={listField}
+            label="Números a somar"
+            value={listText}
+            onChange={setListText}
+            error={listError}
+            placeholder="Ex.: 2, 4, 6"
+          />
           <button className={primaryButton} type="submit">
             Somar recursivamente
           </button>
@@ -208,13 +227,13 @@ export const DivideAndConquer = ({ explanation }: LessonProps) => {
                 style={{ paddingLeft: `${c.depth * 1.25}rem` }}
                 className={base ? "text-info-ink-400" : "text-zinc-300"}
               >
-                soma([{c.list.join(", ")}]) ={" "}
+                soma([{formatList(c.list)}]) ={" "}
                 {base ? (
                   <span>0 <span className="text-zinc-500">(caso base)</span></span>
                 ) : (
                   <span>
-                    {first} + soma([{remainder.join(", ")}]) ={" "}
-                    <span className="text-primary-ink-400">{c.result}</span>
+                    {formatDecimal(first)} + soma([{formatList(remainder)}]) ={" "}
+                    <span className="text-primary-ink-400">{formatDecimal(c.result)}</span>
                   </span>
                 )}
               </li>

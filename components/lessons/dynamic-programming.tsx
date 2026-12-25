@@ -1,7 +1,7 @@
 "use client";
 
 import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-layout";
-import { Stat, StepControls, StepDescription, primaryButton } from "@/components/ui";
+import { ScrollArea, Stat, StepControls, StepDescription, primaryButton } from "@/components/ui";
 import { knapsack, greedyKnapsack } from "@/lib/knapsack";
 import { KnapsackItem } from "@/types/knapsack";
 import { useState } from "react";
@@ -140,7 +140,7 @@ export const DynamicProgramming = ({ explanation }: LessonProps) => {
               <StepControls currentStep={currentStep} total={total} onChange={setCurrentStep} />
             </div>
 
-            <div className="overflow-x-auto">
+            <ScrollArea label="Tabela da mochila">
               <table className="w-full border-separate border-spacing-1 text-center text-sm">
                 <thead>
                   <tr className="text-xs text-zinc-500">
@@ -188,7 +188,7 @@ export const DynamicProgramming = ({ explanation }: LessonProps) => {
                   ))}
                 </tbody>
               </table>
-            </div>
+            </ScrollArea>
             <p className="text-xs text-zinc-500">
               Cada célula = melhor valor usando os itens até aquela linha em uma
               mochila daquele tamanho. Em verde: células em que o item entrou

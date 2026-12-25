@@ -3,6 +3,7 @@
 import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-layout";
 import { knn } from "@/lib/knn";
 import { Category, KnnPoint } from "@/types/knn";
+import { formatDecimal } from "@/lib/format";
 import { useState } from "react";
 import { useAnnounceChange } from "@/components/announcer";
 import { KnnControls, KnnPlot, plotX, plotY } from "@/components/knn-plot";
@@ -185,7 +186,7 @@ export const Knn = ({ explanation }: LessonProps) => {
                     ({point.x}, {point.y})
                   </span>
                   <span className="ml-auto font-mono text-xs text-zinc-300">
-                    distância {d.toFixed(1)}
+                    distância {formatDecimal(d, 1)}
                   </span>
                 </li>
               ))}

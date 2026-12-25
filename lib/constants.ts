@@ -1,3 +1,5 @@
+import { formatDecimal } from "@/lib/format";
+
 // tempo = constante × número de passos. O Big O ignora a constante, mas ela decide
 // quem vence quando n é pequeno.
 export const linearTime = (n: number, constantMs: number) => n * constantMs;
@@ -29,15 +31,15 @@ export function crossingPoint(linearMs: number, logMs: number): number | null {
 }
 
 export function formatDuration(ms: number): string {
-  if (ms < 1000) return `${ms < 10 ? ms.toFixed(1).replace(".", ",") : Math.round(ms)} ms`;
+  if (ms < 1000) return `${ms < 10 ? formatDecimal(ms, 1) : Math.round(ms)} ms`;
   const s = ms / 1000;
-  if (s < 60) return `${s.toFixed(1).replace(".", ",")} s`;
+  if (s < 60) return `${formatDecimal(s, 1)} s`;
   const min = s / 60;
-  if (min < 60) return `${min.toFixed(1).replace(".", ",")} min`;
+  if (min < 60) return `${formatDecimal(min, 1)} min`;
   const h = min / 60;
-  if (h < 24) return `${h.toFixed(1).replace(".", ",")} h`;
+  if (h < 24) return `${formatDecimal(h, 1)} h`;
   const days = h / 24;
-  if (days < 365) return `${days.toFixed(1).replace(".", ",")} dias`;
+  if (days < 365) return `${formatDecimal(days, 1)} dias`;
   const years = days / 365;
   return years < 1e6
     ? `${Math.round(years).toLocaleString("pt-BR")} anos`

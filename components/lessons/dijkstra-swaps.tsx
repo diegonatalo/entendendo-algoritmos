@@ -5,7 +5,7 @@ import { isPathEdge } from "@/lib/paths";
 import { dijkstra } from "@/lib/dijkstra";
 import { WeightedGraph } from "@/types/dijkstra";
 import { useState } from "react";
-import { StepControls, StepDescription, Legend, Stat, primaryButton } from "@/components/ui";
+import { ScrollArea, StepControls, StepDescription, Legend, Stat, primaryButton } from "@/components/ui";
 import { GraphView, type GraphEdge } from "@/components/graph-view";
 
 // cada aresta é uma troca: o peso é o dinheiro a pagar além do item entregue
@@ -177,7 +177,7 @@ export const DijkstraSwaps = ({ explanation }: LessonProps) => {
               dentro de cada item é o menor custo conhecido para chegar nele.
             </p>
 
-            <div className="overflow-x-auto">
+            <ScrollArea label="Tabela de custos de cada item">
               <table className="w-full text-left text-sm">
                 <thead className="font-mono text-xs uppercase tracking-[0.08em] text-zinc-500">
                   <tr>
@@ -202,7 +202,7 @@ export const DijkstraSwaps = ({ explanation }: LessonProps) => {
                   ))}
                 </tbody>
               </table>
-            </div>
+            </ScrollArea>
           </div>
 
         </section>

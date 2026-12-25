@@ -1,3 +1,5 @@
+import { formatDecimal } from "@/lib/format";
+
 export type BigOCurve = {
   id: string;
   notation: string;
@@ -66,7 +68,7 @@ export function formatSteps(value: number): string {
   if (value < 1000) {
     return Number.isInteger(value)
       ? String(value)
-      : value.toFixed(1).replace(".", ",");
+      : formatDecimal(value, 1);
   }
   if (value < 1e9) {
     return Math.round(value).toLocaleString("pt-BR");
@@ -81,11 +83,11 @@ export const UNIVERSE_AGE_YEARS = 1.38e10;
 export function formatTime(steps: number): string {
   const seconds = steps / 1000;
   if (seconds < 1) return `${Math.round(steps)} ms`;
-  if (seconds < 60) return `${seconds.toFixed(1).replace(".", ",")} s`;
-  if (seconds < 3600) return `${(seconds / 60).toFixed(1).replace(".", ",")} min`;
-  if (seconds < 86400) return `${(seconds / 3600).toFixed(1).replace(".", ",")} h`;
+  if (seconds < 60) return `${formatDecimal(seconds, 1)} s`;
+  if (seconds < 3600) return `${formatDecimal(seconds / 60, 1)} min`;
+  if (seconds < 86400) return `${formatDecimal(seconds / 3600, 1)} h`;
   const years = seconds / 31_557_600;
-  if (years < 1) return `${(seconds / 86400).toFixed(1).replace(".", ",")} dias`;
+  if (years < 1) return `${formatDecimal(seconds / 86400, 1)} dias`;
   if (years < 1e6) return `${Math.round(years).toLocaleString("pt-BR")} anos`;
   // idade do universo: cerca de 13,8 bilhões de anos
   if (years < UNIVERSE_AGE_YEARS) return `${(years / 1e6).toLocaleString("pt-BR", { maximumFractionDigits: 0 })} milhões de anos`;

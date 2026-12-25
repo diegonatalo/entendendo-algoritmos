@@ -1,6 +1,7 @@
 "use client";
 
 import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-layout";
+import { formatDecimal } from "@/lib/format";
 import { bruteForceRoute, nearestNeighborRoute } from "@/lib/salesman";
 import { City, Route } from "@/types/salesman";
 import Link from "next/link";
@@ -41,7 +42,7 @@ const MapView = ({
       <div className="flex items-baseline justify-between">
         <h2 className="font-semibold">{title}</h2>
         <span className="font-mono text-sm text-zinc-300">
-          {route.totalLength.toFixed(1).replace(".", ",")}
+          {formatDecimal(route.totalLength, 1)}
         </span>
       </div>
       <svg viewBox="-8 -8 116 116" className="w-full" role="img" aria-label={title}>
@@ -103,7 +104,7 @@ export const TravelingSalesman = ({ explanation }: LessonProps) => {
   }, [n]);
 
   const excess = (greedyResult.totalLength / optimal.totalLength - 1) * 100;
-  const excessText = excess < 0.05 ? "0%" : `${excess.toFixed(1).replace(".", ",")}%`;
+  const excessText = excess < 0.05 ? "0%" : `${formatDecimal(excess, 1)}%`;
   useAnnounceChange(
     `Com ${n} cidades: a força bruta testa ${optimal.permutations.toLocaleString("pt-BR")} rotas. ` +
       (excess < 0.05 ? "O guloso acha uma rota tão curta quanto a melhor." : `O guloso acha uma rota ${excessText} mais longa.`),
@@ -231,7 +232,7 @@ export const TravelingSalesman = ({ explanation }: LessonProps) => {
           próximo aqui e a escolha gulosa das estações na página do{" "}
           <Link
             href="/app/algoritmo-guloso"
-            className="text-primary-ink-400 underline-offset-2 hover:underline"
+            className="text-primary-ink-400 underline underline-offset-2 hover:no-underline"
           >
             algoritmo guloso
           </Link>

@@ -1,6 +1,7 @@
 "use client";
 
 import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-layout";
+import { formatDecimal, formatList } from "@/lib/format";
 import { readNumbers } from "@/lib/input";
 import { mergeSort } from "@/lib/merge-sort";
 import { countQuicksortComparisons } from "@/lib/quicksort";
@@ -10,9 +11,10 @@ import {
   sortedList,
 } from "@/lib/generators";
 import { MergeNode } from "@/types/merge-sort";
-import { useDeferredValue, useMemo, useState } from "react";
+import { useDeferredValue, useMemo, useRef, useState } from "react";
 import { useAnnounce, useAnnounceChange } from "@/components/announcer";
-import { Stat, primaryButton, inputClass, ErrorMessage } from "@/components/ui";
+import { NumberListField } from "@/components/number-list-field";
+import { ScrollArea, Stat, primaryButton } from "@/components/ui";
 
 const cell =
   "flex h-8 min-w-8 items-center justify-center rounded-md px-1.5 font-mono text-xs tabular-nums";
@@ -32,7 +34,7 @@ const Tree = ({ node }: { node: MergeNode }) => {
       <div className="flex flex-wrap justify-center gap-1 rounded-lg border border-zinc-700 bg-zinc-900 p-1.5">
         {node.list.map((n, i) => (
           <div key={i} className={`${cell} bg-zinc-800 text-zinc-300`}>
-            {n}
+            {formatDecimal(n)}
           </div>
         ))}
       </div>
@@ -45,7 +47,7 @@ const Tree = ({ node }: { node: MergeNode }) => {
           <div className="flex flex-wrap justify-center gap-1 rounded-lg border border-primary-500/40 bg-primary-500/10 p-1.5">
             {node.sorted.map((n, i) => (
               <div key={i} className={`${cell} bg-primary-500/30 text-primary-ink-100`}>
-                {n}
+                {formatDecimal(n)}
               </div>
             ))}
           </div>
@@ -86,12 +88,13 @@ export const QuicksortMergeSort = ({ explanation }: LessonProps) => {
 
   const result = mergeSort(list);
   const announce = useAnnounce();
+  const field = useRef<HTMLInputElement>(null);
 
   function sortList(numbers: number[]) {
     setList(numbers);
     setError("");
     const { root, comparisons } = mergeSort(numbers);
-    announce(`Lista ordenada: ${root.sorted.join(", ")}. ${comparisons} ${comparisons === 1 ? "comparação" : "comparações"}.`);
+    announce(`Lista ordenada: ${formatList(root.sorted)}. ${comparisons} ${comparisons === 1 ? "comparação" : "comparações"}.`);
   }
 
   function handleSubmit(e: React.FormEvent) {
@@ -99,6 +102,7 @@ export const QuicksortMergeSort = ({ explanation }: LessonProps) => {
     const numbers = readNumbers(text);
     if (numbers.length === 0 || numbers.length > 16 || numbers.some((x) => !Number.isFinite(x))) {
       setError("Digite de 1 a 16 números, separados por vírgula.");
+      field.current?.focus();
       return;
     }
     sortList(numbers);
@@ -136,7 +140,7 @@ export const QuicksortMergeSort = ({ explanation }: LessonProps) => {
           />
         </div>
 
-        <div className="overflow-x-auto rounded-2xl border border-zinc-800 bg-zinc-900">
+        <ScrollArea label="Tabela de comparações por tipo de entrada" className="rounded-2xl border border-zinc-800 bg-zinc-900">
           <table className="w-full text-left text-sm">
             <thead className="bg-zinc-950/60 font-mono text-xs uppercase tracking-[0.08em] text-zinc-500">
               <tr>
@@ -162,7 +166,7 @@ export const QuicksortMergeSort = ({ explanation }: LessonProps) => {
               })}
             </tbody>
           </table>
-        </div>
+        </ScrollArea>
 
         <div className="grid gap-4 sm:grid-cols-2">
           <Stat
@@ -205,16 +209,14 @@ export const QuicksortMergeSort = ({ explanation }: LessonProps) => {
           className="flex flex-col gap-4 rounded-3xl border border-zinc-800 bg-zinc-900 p-5 sm:p-6"
           onSubmit={handleSubmit}
         >
-          <label className="flex flex-col gap-1.5 text-sm text-zinc-300">
-            Números a ordenar (até 16)
-            <input
-              className={inputClass}
-              value={text}
-              onChange={(e) => setText(e.target.value)}
-              placeholder="Ex.: 38, 27, 43, 3"
-            />
-          </label>
-          <ErrorMessage message={error} />
+          <NumberListField
+            ref={field}
+            label="Números a ordenar (até 16)"
+            value={text}
+            onChange={setText}
+            error={error}
+            placeholder="Ex.: 38, 27, 43, 3"
+          />
           <div className="flex gap-3">
             <button
               type="button"
@@ -239,11 +241,11 @@ export const QuicksortMergeSort = ({ explanation }: LessonProps) => {
           <Stat label="Itens" value={String(list.length)} tone="text-zinc-100" />
         </div>
 
-        <div className="overflow-x-auto rounded-2xl border border-zinc-800 bg-zinc-900 bg-zinc-950/60 p-4">
+        <ScrollArea label="Árvore da mesclagem" className="rounded-2xl border border-zinc-800 bg-zinc-950/60 p-4">
           <div className="flex w-max min-w-full justify-center">
             <Tree node={result.root} />
           </div>
-        </div>
+        </ScrollArea>
       </section>
     </LessonPage>
   );

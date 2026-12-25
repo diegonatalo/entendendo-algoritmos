@@ -146,7 +146,7 @@ export const TopologicalSort = ({ explanation }: LessonProps) => {
             </div>
           )}
 
-          <ScrollableChart minWidthValue={640}>
+          <ScrollableChart label="Grafo de dependências" minWidthValue={640}>
           <svg viewBox="0 -45 640 335" className="w-full" role="img" aria-label="Grafo de dependências da rotina da manhã">
             <defs>
               <marker id="seta-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">

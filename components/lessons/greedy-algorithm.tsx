@@ -193,7 +193,7 @@ export const GreedyAlgorithm = ({ explanation }: LessonProps) => {
                     }`}
                   >
                     <span
-                      className={`w-16 shrink-0 font-mono text-sm ${chosen ? "font-semibold text-step-ink-300" : "text-zinc-300"}`}
+                      className={`w-16 shrink-0 font-mono text-sm ${chosen ? "font-semibold text-step-ink-200" : "text-zinc-300"}`}
                     >
                       {name}
                     </span>
@@ -207,7 +207,7 @@ export const GreedyAlgorithm = ({ explanation }: LessonProps) => {
                               : chosen
                                 ? "bg-step-500 font-semibold text-step-950"
                                 : step.coveredItems.includes(item)
-                                  ? "bg-zinc-800 text-zinc-500"
+                                  ? "bg-zinc-800 text-zinc-400"
                                   : "bg-zinc-800 text-zinc-300"
                           }`}
                         >
