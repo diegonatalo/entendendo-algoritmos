@@ -21,9 +21,9 @@ export const EXPLANATIONS_CH02 = {
       ),
       title("Custo das operações"),
       list(
-        "Inserir ou remover na posição i de um array com n itens desloca n − i itens: O(n). No fim custa O(1) amortizado, em arrays que crescem dobrando a capacidade.",
+        "Em um array com n itens, inserir na posição i desloca n − i itens e remover desloca n − i − 1: O(n) nos dois casos. No fim custa O(1) amortizado, em arrays que crescem dobrando a capacidade.",
         "Em uma lista, inserir ou remover é O(1) depois de chegar ao nó anterior, o que custa i passos. No início, i = 0, então é O(1) de verdade. Mantendo uma referência para o último nó, inserir no fim também fica em O(1).",
-        "Na página, os passos contados são n − i + 1 no array (deslocamentos mais a gravação) e i + 1 na lista (percurso mais a troca de referências).",
+        "Na página, os passos contados no array são n − i + 1 ao inserir e n − i ao remover (os deslocamentos mais a alteração do item). Na lista são i + 1 nos dois casos (percurso mais a troca de referências).",
       ),
       title("Detalhes e limites"),
       list(

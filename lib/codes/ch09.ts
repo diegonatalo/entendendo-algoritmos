@@ -1,5 +1,7 @@
 export const CODES_CH09 = {
   knapsack: `function mochila(itens, capacidade) {
+  if (itens.length === 0) return 0;   // nada para levar
+
   // tabela[i][c - 1]: melhor valor usando os itens 0..i com capacidade c
   const tabela = itens.map(() => Array(capacidade).fill(0));
 

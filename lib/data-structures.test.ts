@@ -1,8 +1,12 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { HIT_COST_MS, MISS_COST_MS, queryCache, vote } from "@/lib/hash-uses";
 import { createTable, hashFunction, insert, loadFactor, resize, search } from "@/lib/hash-table";
 import { greedyCoverage, optimalCoverage } from "@/lib/set-coverage";
+import { EXPLANATIONS } from "@/lib/explanations";
 import { insertCost, readCost, removeCost } from "@/lib/structures";
+
+// lib/explanations é server-only; no Vitest não há o ambiente do servidor do Next.
+vi.mock("server-only", () => ({}));
 
 describe("hashFunction", () => {
   it("soma os códigos dos caracteres e tira o módulo do tamanho", () => {
@@ -131,6 +135,21 @@ describe("structures: custo de array e lista ligada", () => {
     expect(removeCost(10, 9).array.steps).toBe(1);
     expect(removeCost(10, 0).list.steps).toBe(1);
     expect(removeCost(10, 0).array.steps).toBe(10);
+  });
+
+  it("as fórmulas da explicação batem com o contador", () => {
+    const technique = JSON.stringify(EXPLANATIONS.arraysLists.technique);
+    expect(technique).toContain("inserir na posição i desloca n − i itens e remover desloca n − i − 1");
+    expect(technique).toContain("no array são n − i + 1 ao inserir e n − i ao remover");
+    const n = 6;
+    for (let i = 0; i <= n; i++) {
+      expect(insertCost(n, i).array.touched).toHaveLength(n - i);
+      expect(insertCost(n, i).array.steps).toBe(n - i + 1);
+      if (i === n) continue;
+      expect(removeCost(n, i).array.touched).toHaveLength(n - i - 1);
+      expect(removeCost(n, i).array.steps).toBe(n - i);
+      expect([insertCost(n, i).list.steps, removeCost(n, i).list.steps]).toEqual([i + 1, i + 1]);
+    }
   });
 
   it("as descrições usam singular e plural", () => {

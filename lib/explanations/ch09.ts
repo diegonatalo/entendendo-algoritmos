@@ -21,7 +21,7 @@ export const EXPLANATIONS_CH09 = {
       title("Detalhes e limites"),
       list(
         "Os itens são indivisíveis (0/1). Se pudessem ser fracionados, o guloso pela razão valor/peso seria ótimo.",
-        "O guloso da página escolhe pelo maior valor e erra: numa simulação com 1.500 mochilas aleatórias pequenas, ficou abaixo do ótimo em 280. Escolher pela razão valor/peso acerta nos dois exemplos da página, mas também falha: com capacidade 10 e itens de 6 kg (valor 30), 5 kg (24) e 5 kg (24), ele leva o primeiro e para em 30, enquanto os dois últimos valem 48.",
+        "O guloso da página escolhe pelo maior valor e erra: numa simulação com 1.000 mochilas sorteadas (10 kg e 5 itens, de 1 a 9 kg e valor de 1 a 50), ficou abaixo do ótimo em 157. Escolher pela razão valor/peso acerta nos dois exemplos da página, mas também falha: com capacidade 10 e itens de 6 kg (valor 30), 5 kg (24) e 5 kg (24), ele leva o primeiro e para em 30, enquanto os dois últimos valem 48.",
         "Os pesos precisam ser inteiros (ou convertidos em inteiros), pois indexam a tabela; por isso o roteiro em Londres usa meios dias.",
         "Vale a pena quando há subproblemas repetidos e subestrutura ótima; sem repetição, dividir para conquistar basta.",
       ),
