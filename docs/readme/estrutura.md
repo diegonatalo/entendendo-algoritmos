@@ -19,7 +19,9 @@ lib/
 ├── metadata.ts          título, descrição e tags Open Graph de cada rota
 ├── fonts/               fonte TTF dos cartões de compartilhamento (Bricolage Grotesque, OFL)
 ├── site.ts              endereço público e nome do site
-└── input.ts             leitura e geração das listas de números dos formulários
+├── input.ts             leitura e geração das listas de números dos formulários
+├── format.ts            números com vírgula decimal
+└── simulations.ts       simulações citadas nas aulas, com semente fixa
 types/                   tipos dos resultados de cada algoritmo
 e2e/                     testes Playwright: navegação, aulas pelo teclado e acessibilidade (axe)
 docs/readme/             fontes deste README (o README.md é gerado a partir delas)

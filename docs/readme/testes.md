@@ -17,4 +17,4 @@ pnpm test:e2e
 
 Eles abrem a landing, a lista de capítulos e todas as aulas sem erros no console, seguem a lista até uma aula, conferem o redirecionamento dos endereços antigos, o tema depois de recarregar, a 404 com a sugestão de página parecida e as imagens `/og/<slug>` (PNG). Pelo teclado, rodam a busca binária (as tentativas e o resultado, achando e não achando o alvo) e avançam e voltam os passos da recursão, e digitam as constantes do Big O com vírgula e com ponto.
 
-Também passam o [axe](https://github.com/dequelabs/axe-core) (WCAG 2.1, níveis A e AA) na landing, na lista, em quatro aulas (busca binária, recursão, Dijkstra e KNN), na busca binária com o resultado na tela e na 404, nos temas claro e escuro, e conferem essas telas a 320 px sem rolagem lateral e o skip link.
+Também passam o [axe](https://github.com/dequelabs/axe-core) (WCAG 2.1, níveis A e AA) na landing, na lista, na 404 e em todas as aulas, ao abrir e com o resultado na tela, nos temas claro e escuro, e conferem essas telas a 320 px sem rolagem lateral e o skip link. Uma aula nova precisa de uma ação em `e2e/a11y.spec.ts` que mostre o resultado.
