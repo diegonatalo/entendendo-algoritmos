@@ -164,7 +164,7 @@ export const BigOConstants = ({ explanation }: LessonProps) => {
             </span>
             <span className="text-zinc-500">eixo vertical em escala logarítmica</span>
           </div>
-          <ScrollableChart minWidthValue={WIDTH}>
+          <ScrollableChart label="Gráfico de tempo das buscas" minWidthValue={WIDTH}>
           <svg
             viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
             className="mx-auto w-full max-w-2xl"

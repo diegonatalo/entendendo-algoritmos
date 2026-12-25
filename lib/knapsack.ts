@@ -5,6 +5,11 @@ import {
   KnapsackResult,
 } from "@/types/knapsack";
 
+/** Unidade da capacidade, no singular e no plural. */
+type Unit = { one: string; other: string };
+
+const KILOS: Unit = { one: "kg", other: "kg" };
+
 const money = (n: number) => n.toLocaleString("pt-BR");
 
 // programação dinâmica: tabela[i][c-1] = melhor valor usando os itens 0..i
@@ -12,8 +17,9 @@ const money = (n: number) => n.toLocaleString("pt-BR");
 export function knapsack(
   items: KnapsackItem[],
   capacity: number,
-  unit = "kg",
+  unit = KILOS,
 ): KnapsackResult {
+  const amount = (n: number) => `${n} ${n === 1 ? unit.one : unit.other}`;
   const table: number[][] = items.map(() => Array(capacity).fill(0));
   const steps: KnapsackStep[] = [];
 
@@ -30,9 +36,9 @@ export function knapsack(
       if (leftover >= 0) {
         const remaining = leftover === 0 || i === 0 ? 0 : table[i - 1][leftover - 1];
         withItem = value + remaining;
-        description = `${name} em ${c} ${unit}: máx(${money(above)} sem o item, ${money(value)} + ${money(remaining)} com a sobra de ${leftover} ${unit}) = ${money(Math.max(above, withItem))}`;
+        description = `${name} em ${amount(c)}: máx(${money(above)} sem o item, ${money(value)} + ${money(remaining)} com a sobra de ${amount(leftover)}) = ${money(Math.max(above, withItem))}`;
       } else {
-        description = `${name} (${weight} ${unit}) não cabe em ${c} ${unit}: mantém ${money(above)}`;
+        description = `${name} (${amount(weight)}) não cabe em ${amount(c)}: mantém ${money(above)}`;
       }
 
       const best = withItem !== null ? Math.max(above, withItem) : above;

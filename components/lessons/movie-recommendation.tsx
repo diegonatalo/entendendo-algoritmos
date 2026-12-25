@@ -4,6 +4,8 @@ import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-
 import { useAnnounceChange } from "@/components/announcer";
 import { recommend } from "@/lib/recommendation";
 import { Method, User } from "@/types/recommendation";
+import { formatDecimal } from "@/lib/format";
+import { ScrollArea } from "@/components/ui";
 import { useState } from "react";
 
 const MOVIES = ["Velocidade Máxima", "Noite de Risadas", "Cartas ao Vento", "Galáxia Zero", "A Casa Escura"];
@@ -40,7 +42,7 @@ const METHODS: Record<Method, { title: string; explanation: string; unit: string
   },
 };
 
-const num = (n: number) => n.toFixed(2).replace(".", ",");
+const num = (n: number) => formatDecimal(n, 2);
 
 export const MovieRecommendation = ({ explanation }: LessonProps) => {
   const [method, setMethod] = useState<Method>("euclidean");
@@ -69,7 +71,7 @@ export const MovieRecommendation = ({ explanation }: LessonProps) => {
       </LessonHeader>
 
       <section className="fade-up flex flex-col gap-4">
-        <div className="overflow-x-auto rounded-2xl border border-zinc-800 bg-zinc-900">
+        <ScrollArea label="Tabela de notas de cada pessoa" className="rounded-2xl border border-zinc-800 bg-zinc-900">
           <table className="w-full text-left text-sm">
             <thead className="bg-zinc-950/60 font-mono text-xs uppercase tracking-[0.08em] text-zinc-500">
               <tr>
@@ -101,7 +103,7 @@ export const MovieRecommendation = ({ explanation }: LessonProps) => {
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollArea>
         <p className="text-xs text-zinc-500">
           Quem é parecido com você? Bia tem o mesmo gosto, só dá notas mais
           baixas. Caio e Davi dão notas altas a tudo. Eva tem gosto oposto.
@@ -181,7 +183,7 @@ export const MovieRecommendation = ({ explanation }: LessonProps) => {
           </div>
         </div>
 
-        <div className="overflow-x-auto rounded-2xl border border-zinc-800 bg-zinc-900">
+        <ScrollArea label="Tabela de notas previstas por método" className="rounded-2xl border border-zinc-800 bg-zinc-900">
           <table className="w-full text-left text-sm">
             <thead className="bg-zinc-950/60 font-mono text-xs uppercase tracking-[0.08em] text-zinc-500">
               <tr>
@@ -200,7 +202,7 @@ export const MovieRecommendation = ({ explanation }: LessonProps) => {
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollArea>
         <p className="text-sm text-zinc-400">
           Com k = 1, a distância comum escolhe Caio, que dá nota 4 a tudo e
           nada tem a ver com o seu gosto. A normalização e o cosseno acham Bia,

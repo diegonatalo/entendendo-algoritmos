@@ -2,10 +2,10 @@
 
 import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-layout";
 import { useAnnounce } from "@/components/announcer";
-import { inputClass, ErrorMessage } from "@/components/ui";
+import { ErrorMessage, ScrollArea, inputClass } from "@/components/ui";
 import { insertCost, readCost, removeCost } from "@/lib/structures";
 import { Operation, OperationResult } from "@/types/structures";
-import { useState } from "react";
+import { useId, useState } from "react";
 
 const MAX = 12;
 
@@ -21,7 +21,8 @@ const button =
 export const ArraysLists = ({ explanation }: LessonProps) => {
   const [values, setValues] = useState<number[]>([10, 20, 30, 40, 50]);
   const [last, setLast] = useState<Last | null>(null);
-  const [error, setError] = useState("");
+  const [error, setError] = useState<{ field: "position" | "value" | null; message: string } | null>(null);
+  const errorId = useId();
   const announce = useAnnounce();
 
   const n = values.length;
@@ -35,30 +36,34 @@ export const ArraysLists = ({ explanation }: LessonProps) => {
     );
   }
 
+  function reject(form: HTMLFormElement, field: "position" | "value", message: string) {
+    setError({ field, message });
+    form[field].focus();
+  }
+
   function run(operation: Operation, form: HTMLFormElement) {
     const index = Number(form.position.value);
     const value = Number(form.value.value);
     const limit = operation === "insert" ? n : n - 1;
 
-    if (!Number.isInteger(index) || index < 0 || index > limit) {
-      setError(
-        n === 0 && operation !== "insert"
-          ? "A estrutura está vazia."
-          : `Escolha uma posição de 0 a ${limit}.`,
-      );
+    // estes dois não são culpa de um campo: a mensagem basta
+    if (n === 0 && operation !== "insert") {
+      setError({ field: null, message: "A estrutura está vazia." });
       return;
     }
-    if (operation === "insert") {
-      if (n >= MAX) {
-        setError(`No máximo ${MAX} itens.`);
-        return;
-      }
-      if (form.value.value === "" || !Number.isFinite(value)) {
-        setError("Digite o valor a inserir.");
-        return;
-      }
+    if (n >= MAX && operation === "insert") {
+      setError({ field: null, message: `No máximo ${MAX} itens.` });
+      return;
     }
-    setError("");
+    if (!Number.isInteger(index) || index < 0 || index > limit) {
+      reject(form, "position", `Escolha uma posição de 0 a ${limit}.`);
+      return;
+    }
+    if (operation === "insert" && (form.value.value === "" || !Number.isFinite(value))) {
+      reject(form, "value", "Digite o valor a inserir.");
+      return;
+    }
+    setError(null);
 
     if (operation === "read") {
       show({ operation, index, result: readCost(n, index) });
@@ -130,6 +135,8 @@ export const ArraysLists = ({ explanation }: LessonProps) => {
               type="number"
               min={0}
               defaultValue={0}
+              aria-invalid={error?.field === "position" || undefined}
+              aria-describedby={error?.field === "position" ? errorId : undefined}
             />
           </label>
           <label className="flex flex-col gap-1.5 text-sm text-zinc-300">
@@ -139,10 +146,12 @@ export const ArraysLists = ({ explanation }: LessonProps) => {
               name="value"
               type="number"
               defaultValue={99}
+              aria-invalid={error?.field === "value" || undefined}
+              aria-describedby={error?.field === "value" ? errorId : undefined}
             />
           </label>
         </div>
-        <ErrorMessage message={error} />
+        <ErrorMessage id={errorId} message={error?.message ?? ""} />
         <div className="flex flex-wrap gap-3">
           <button
             type="button"
@@ -171,7 +180,7 @@ export const ArraysLists = ({ explanation }: LessonProps) => {
             onClick={() => {
               setValues([10, 20, 30, 40, 50]);
               setLast(null);
-              setError("");
+              setError(null);
               announce("Array e lista de volta ao começo.");
             }}
           >
@@ -256,7 +265,7 @@ export const ArraysLists = ({ explanation }: LessonProps) => {
           )}
         </div>
 
-        <div className="overflow-x-auto rounded-2xl border border-zinc-800 bg-zinc-900">
+        <ScrollArea label="Tabela de custos das operações" className="rounded-2xl border border-zinc-800 bg-zinc-900">
           <table className="w-full text-left text-sm">
             <thead className="bg-zinc-950/60 font-mono text-xs uppercase tracking-[0.08em] text-zinc-500">
               <tr>
@@ -283,7 +292,7 @@ export const ArraysLists = ({ explanation }: LessonProps) => {
               </tr>
             </tbody>
           </table>
-        </div>
+        </ScrollArea>
         <p className="text-xs text-zinc-500">
           * Na lista, inserir e remover são O(1) quando você já está na posição
           (por exemplo, no início). Chegar a uma posição do meio ainda exige

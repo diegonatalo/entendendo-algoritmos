@@ -65,7 +65,7 @@ export const LessonCalendar = ({ explanation }: LessonProps) => {
   const colors = {
     current: "bg-step-500 text-step-950",
     accepted: "bg-primary-500 text-primary-950",
-    rejected: "bg-zinc-800 text-zinc-500 line-through",
+    rejected: "bg-zinc-800 text-zinc-400 line-through",
     pending: "bg-zinc-800 text-zinc-300",
   };
 
@@ -183,7 +183,7 @@ export const LessonCalendar = ({ explanation }: LessonProps) => {
                 >
                   <span className="truncate">
                     {lesson.name}{" "}
-                    <span className="font-mono opacity-70">
+                    <span className="font-mono">
                       {formatClock(lesson.start)}–{formatClock(lesson.end)}
                     </span>
                   </span>

@@ -9,7 +9,7 @@ import {
 } from "@/lib/hash-uses";
 import { useState } from "react";
 import { useAnnounce } from "@/components/announcer";
-import { Stat, primaryButton, inputClass } from "@/components/ui";
+import { ScrollArea, Stat, primaryButton, inputClass } from "@/components/ui";
 
 const secondaryButton =
   "cursor-pointer rounded-xl border border-zinc-700 px-4 py-2 text-sm text-zinc-300 transition-colors hover:border-zinc-500 hover:text-zinc-100";
@@ -141,23 +141,25 @@ export const HashTableUses = ({ explanation }: LessonProps) => {
         </div>
 
         {votes.length > 0 && (
-          <ol className="flex max-h-72 flex-col gap-1 overflow-y-auto rounded-2xl border border-zinc-800 bg-zinc-900/40 p-3 text-sm">
-            {votes.map((v, i) => (
-              <li
-                key={votes.length - i}
-                className="flex items-center gap-3 rounded-lg bg-zinc-900 px-3 py-1.5"
-              >
-                <span className="w-16 font-mono text-zinc-200">{v.name}</span>
-                <span className={v.isAccepted ? "text-primary-ink-400" : "text-danger-ink-400"}>
-                  {v.isAccepted ? "voto aceito" : "já votou: barrado"}
-                </span>
-                <span className="ml-auto font-mono text-xs text-zinc-500">
-                  lista: {v.listComparisons}{" "}
-                  {v.listComparisons === 1 ? "comparação" : "comparações"} · hash: 1 consulta
-                </span>
-              </li>
-            ))}
-          </ol>
+          <ScrollArea label="Votos registrados" className="max-h-72 overflow-y-auto rounded-2xl border border-zinc-800 bg-zinc-900/40 p-3 text-sm">
+            <ol className="flex flex-col gap-1">
+              {votes.map((v, i) => (
+                <li
+                  key={votes.length - i}
+                  className="flex items-center gap-3 rounded-lg bg-zinc-900 px-3 py-1.5"
+                >
+                  <span className="w-16 font-mono text-zinc-200">{v.name}</span>
+                  <span className={v.isAccepted ? "text-primary-ink-400" : "text-danger-ink-400"}>
+                    {v.isAccepted ? "voto aceito" : "já votou: barrado"}
+                  </span>
+                  <span className="ml-auto font-mono text-xs text-zinc-500">
+                    lista: {v.listComparisons}{" "}
+                    {v.listComparisons === 1 ? "comparação" : "comparações"} · hash: 1 consulta
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </ScrollArea>
         )}
       </section>
 
@@ -222,20 +224,22 @@ export const HashTableUses = ({ explanation }: LessonProps) => {
         </div>
 
         {accesses.length > 0 && (
-          <ol className="flex max-h-72 flex-col gap-1 overflow-y-auto rounded-2xl border border-zinc-800 bg-zinc-900/40 p-3 text-sm">
-            {accesses.map((a, i) => (
-              <li
-                key={accesses.length - i}
-                className="flex items-center gap-3 rounded-lg bg-zinc-900 px-3 py-1.5"
-              >
-                <span className="w-24 font-mono text-zinc-200">{a.url}</span>
-                <span className={a.hit ? "text-primary-ink-400" : "text-step-ink-400"}>
-                  {a.hit ? "acerto: veio do cache" : "falha: buscou no servidor e guardou"}
-                </span>
-                <span className="ml-auto font-mono text-xs text-zinc-500">{a.costMs} ms</span>
-              </li>
-            ))}
-          </ol>
+          <ScrollArea label="Acessos às páginas" className="max-h-72 overflow-y-auto rounded-2xl border border-zinc-800 bg-zinc-900/40 p-3 text-sm">
+            <ol className="flex flex-col gap-1">
+              {accesses.map((a, i) => (
+                <li
+                  key={accesses.length - i}
+                  className="flex items-center gap-3 rounded-lg bg-zinc-900 px-3 py-1.5"
+                >
+                  <span className="w-24 font-mono text-zinc-200">{a.url}</span>
+                  <span className={a.hit ? "text-primary-ink-400" : "text-step-ink-400"}>
+                    {a.hit ? "acerto: veio do cache" : "falha: buscou no servidor e guardou"}
+                  </span>
+                  <span className="ml-auto font-mono text-xs text-zinc-500">{a.costMs} ms</span>
+                </li>
+              ))}
+            </ol>
+          </ScrollArea>
         )}
       </section>
     </LessonPage>

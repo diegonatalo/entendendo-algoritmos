@@ -143,6 +143,6 @@
   "footer": "Feito com 💚 para quem aprende melhor vendo as coisas acontecerem.",
   "credits": [
     "Inspirado no livro *Entendendo Algoritmos* (*Grokking Algorithms*), de Aditya Bhargava.",
-    "Tipografia [Geist](https://vercel.com/font), da Vercel, carregada com `next/font`."
+    "Tipografia [Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque), [Inter](https://fonts.google.com/specimen/Inter) e [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono), todas sob a licença SIL Open Font License e carregadas com `next/font`."
   ]
 }

@@ -1,10 +1,11 @@
 "use client";
 
 import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-layout";
+import { formatDecimal } from "@/lib/format";
 import { knapsack } from "@/lib/knapsack";
 import { KnapsackItem } from "@/types/knapsack";
 import { useState } from "react";
-import { Stat, StepControls, StepDescription, inputClass, primaryButton } from "@/components/ui";
+import { ScrollArea, Stat, StepControls, StepDescription, inputClass, primaryButton } from "@/components/ui";
 
 // a tabela trabalha em meios dias, para que todos os tempos sejam números inteiros
 const ATTRACTIONS: KnapsackItem[] = [
@@ -21,7 +22,7 @@ const DAY_OPTIONS = [1, 1.5, 2, 2.5, 3];
 
 const days = (halfDays: number) => {
   const d = halfDays / 2;
-  const text = String(d).replace(".", ",");
+  const text = formatDecimal(d);
   return d === 1 ? "1 dia" : `${text} dias`;
 };
 
@@ -33,7 +34,7 @@ export const LondonItinerary = ({ explanation }: LessonProps) => {
 
   const items = withExtra ? [...ATTRACTIONS, EXTRA] : ATTRACTIONS;
   const capacity = totalDays * 2;
-  const dp = knapsack(items, capacity, "meios-dias");
+  const dp = knapsack(items, capacity, { one: "meio-dia", other: "meios-dias" });
 
   const total = dp.steps.length;
   const step = dp.steps[currentStep];
@@ -88,7 +89,7 @@ export const LondonItinerary = ({ explanation }: LessonProps) => {
             >
               {DAY_OPTIONS.map((d) => (
                 <option key={d} value={d}>
-                  {String(d).replace(".", ",")} {d === 1 ? "dia" : "dias"}
+                  {formatDecimal(d)} {d === 1 ? "dia" : "dias"}
                 </option>
               ))}
             </select>
@@ -146,7 +147,7 @@ export const LondonItinerary = ({ explanation }: LessonProps) => {
               os valores são as notas.
             </p>
 
-            <div className="overflow-x-auto">
+            <ScrollArea label="Tabela do roteiro">
               <table className="w-full border-separate border-spacing-1 text-center text-sm">
                 <thead>
                   <tr className="text-xs text-zinc-400">
@@ -191,7 +192,7 @@ export const LondonItinerary = ({ explanation }: LessonProps) => {
                   ))}
                 </tbody>
               </table>
-            </div>
+            </ScrollArea>
           </div>
 
           {final && (

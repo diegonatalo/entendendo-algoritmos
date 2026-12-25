@@ -56,14 +56,38 @@ test("o tema escolhido continua depois de recarregar", async ({ page }) => {
   await expect(html).not.toHaveClass(/dark/);
 });
 
-// sem conferir o console: o Chromium registra a própria resposta 404 como erro
 test("a 404 avisa, sugere a aula parecida e leva de volta aos capítulos", async ({ page }) => {
+  const errors = collectErrors(page);
   const response = await page.goto("/app/busca-binari");
   expect(response?.status()).toBe(404);
   await expect(title(page, /não achamos/)).toBeVisible();
   await expect(page.getByRole("region", { name: "Você quis dizer" }).getByRole("link", { name: /Busca binária/ })).toBeVisible();
+  // o Chromium registra a própria resposta 404 como erro; qualquer outro (hidratação) é defeito
+  expect(errors.filter((error) => !error.includes("status of 404"))).toEqual([]);
   await page.getByRole("link", { name: /Ver os capítulos/ }).click();
   await expect(page).toHaveURL(/\/app$/);
+});
+
+test("a 404 sem JavaScript não mostra um endereço que a pessoa não digitou", async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto("/app/busca-binari");
+  await expect(page.getByRole("main")).toContainText("O endereço digitado não existe.");
+  await expect(page.getByRole("main")).not.toContainText("_not-found");
+  await context.close();
+});
+
+test("girar o tablet com o menu aberto fecha a gaveta e a página volta a rolar", async ({ page }) => {
+  await page.setViewportSize({ width: 820, height: 1180 });
+  await page.goto("/app/busca-binaria");
+  await page.getByRole("button", { name: "Abrir menu de capítulos" }).click();
+  await expect(page.getByRole("dialog", { name: "Menu de capítulos" })).toBeVisible();
+
+  await page.setViewportSize({ width: 1180, height: 820 });
+  await expect(page.getByRole("dialog", { includeHidden: true })).toHaveCount(0);
+  await expect(page.locator("body")).not.toHaveCSS("overflow", "hidden");
+  // o botão que abriu o menu sumiu: o foco vai para a página atual na barra lateral
+  await expect(page.getByRole("link", { name: "Busca binária" }).and(page.locator("[aria-current=page]"))).toBeFocused();
 });
 
 test.describe("imagens de compartilhamento", () => {

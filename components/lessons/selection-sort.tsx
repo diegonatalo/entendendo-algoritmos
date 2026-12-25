@@ -1,11 +1,13 @@
 "use client";
 
 import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-layout";
+import { formatDecimal, formatList } from "@/lib/format";
 import { cn } from "@/lib/cn";
 import { readNumbers, randomNumbers } from "@/lib/input";
-import { Legend, inputClass, primaryButton, ErrorMessage } from "@/components/ui";
+import { NumberListField } from "@/components/number-list-field";
+import { Legend, primaryButton } from "@/components/ui";
 import { selectionSort } from "@/lib/selection-sort";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useAnnounce } from "@/components/announcer";
 
 const cell =
@@ -19,25 +21,31 @@ export const SelectionSort = ({ explanation }: LessonProps) => {
   const [error, setError] = useState("");
   const announce = useAnnounce();
 
+  const field = useRef<HTMLInputElement>(null);
+
+  function reject(message: string) {
+    setError(message);
+    setResult(null);
+    field.current?.focus();
+  }
+
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     const numbers = readNumbers(text);
 
     if (numbers.length === 0 || numbers.some((n) => !Number.isFinite(n))) {
-      setError("Digite apenas números, separados por vírgula.");
-      setResult(null);
+      reject("Digite apenas números, separados por vírgula.");
       return;
     }
     if (numbers.length > 30) {
-      setError("Use no máximo 30 números.");
-      setResult(null);
+      reject("Use no máximo 30 números.");
       return;
     }
     setError("");
     const r = selectionSort(numbers);
     setResult(r);
     announce(
-      `Lista ordenada: ${r.isSorted.join(", ")}. ${r.steps.length} rodadas e ${r.comparisons} comparações.`,
+      `Lista ordenada: ${formatList(r.isSorted)}. ${r.steps.length} rodadas e ${r.comparisons} comparações.`,
     );
   }
 
@@ -54,17 +62,15 @@ export const SelectionSort = ({ explanation }: LessonProps) => {
         className="fade-up flex flex-col gap-4 rounded-3xl border border-zinc-800 bg-zinc-900 p-5 sm:p-6"
         onSubmit={handleSubmit}
       >
-        <label className="flex flex-col gap-1.5 text-sm text-zinc-300">
-          Números a ordenar
-          <input
-            className={inputClass}
-            value={text}
-            onChange={(e) => setText(e.target.value)}
-            placeholder="Ex.: 5, 3, 6, 2, 10"
-            required
-          />
-        </label>
-        <ErrorMessage message={error} />
+        <NumberListField
+          ref={field}
+          label="Números a ordenar"
+          value={text}
+          onChange={setText}
+          error={error}
+          placeholder="Ex.: 5, 3, 6, 2, 10"
+          required
+        />
         <div className="flex gap-3">
           <button
             type="button"
@@ -122,7 +128,7 @@ export const SelectionSort = ({ explanation }: LessonProps) => {
                   <span className="text-zinc-300">
                     Menor ={" "}
                     <span className="font-mono text-step-ink-400">
-                      {step.remainingItems[step.smallestIndex]}
+                      {formatDecimal(step.remainingItems[step.smallestIndex])}
                     </span>
                     {" — vai para a posição "}
                     {step.sortedSet.length + 1}
@@ -132,9 +138,9 @@ export const SelectionSort = ({ explanation }: LessonProps) => {
                   {step.sortedSet.map((n, i) => (
                     <div
                       key={`o${i}`}
-                      className={`${cell} bg-primary-500/20 text-primary-ink-300`}
+                      className={`${cell} bg-primary-500/20 text-primary-ink-200`}
                     >
-                      {n}
+                      {formatDecimal(n)}
                     </div>
                   ))}
                   {step.remainingItems.map((n, i) => (
@@ -146,7 +152,7 @@ export const SelectionSort = ({ explanation }: LessonProps) => {
                           : "bg-zinc-800 text-zinc-400"
                       }`}
                     >
-                      {n}
+                      {formatDecimal(n)}
                     </div>
                   ))}
                 </div>
@@ -159,7 +165,7 @@ export const SelectionSort = ({ explanation }: LessonProps) => {
             <div className="flex flex-wrap gap-1.5">
               {result.isSorted.map((n, i) => (
                 <div key={i} className={`${cell} bg-primary-500 font-semibold text-primary-950`}>
-                  {n}
+                  {formatDecimal(n)}
                 </div>
               ))}
             </div>

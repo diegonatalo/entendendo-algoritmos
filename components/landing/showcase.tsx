@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { chapters, pageCode } from "@/lib/chapters";
+import { chapters, pageCode, visualizations } from "@/lib/chapters";
 import { cn } from "@/lib/cn";
+import { HASH_DEMO, hashDemoLoad } from "@/lib/landing";
 
 // os preenchimentos usam o hex do esmeralda direto: as classes fill-emerald-* escurecem no
 // tema claro (para texto), e aqui são formas com texto escuro por cima
@@ -183,28 +184,22 @@ const Knn = () => (
 
 const Hash = () => (
   <ol aria-hidden className="m-0 flex w-full list-none flex-col gap-1.5 p-0 font-mono text-xs">
-    {[
-      { i: 0, items: [["maçã · 0,67", "base"]] },
-      { i: 1, items: [] },
-      { i: 2, items: [["leite · 1,49", "base"], ["abacate", "vi"]] },
-      { i: 3, items: [] },
-      { i: 4, items: [["ovos · 3,20", "hl"]] },
-    ].map((bucket) => (
-      <li key={bucket.i} className="flex items-center gap-2">
-        <span className="w-4 text-zinc-500">{bucket.i}</span>
-        {bucket.items.length === 0 ? (
+    {HASH_DEMO.map((bucket, i) => (
+      <li key={i} className="flex items-center gap-2">
+        <span className="w-4 text-zinc-500">{i}</span>
+        {bucket.length === 0 ? (
           <span className="h-7 flex-1 rounded-lg border border-dashed border-zinc-700" />
         ) : (
-          bucket.items.map(([label, tone], j) => (
+          bucket.map(({ label, tone }, j) => (
             <span key={label} className="flex items-center gap-2">
               {j > 0 && <span className="text-pointer-ink-400">→</span>}
-              <Chip tone={tone as "base" | "hl" | "vi"}>{label}</Chip>
+              <Chip tone={tone}>{label}</Chip>
             </span>
           ))
         )}
       </li>
     ))}
-    <li className="mt-1 text-zinc-500">carga 3/5 = 0,6</li>
+    <li className="mt-1 text-zinc-500">{hashDemoLoad()}</li>
   </ol>
 );
 
@@ -265,7 +260,7 @@ const SHOWN = ["/app/dijkstra", "/app/programacao-dinamica", "/app/knn", "/app/t
 
 /** A vitrine: seis visualizações desenhadas e um atalho para as demais. */
 export const Showcase = () => {
-  const others = chapters.filter((c) => !SHOWN.includes(c.href));
+  const others = visualizations.filter((c) => !SHOWN.includes(c.href));
   return (
     <div className="mt-14 grid gap-5 md:grid-cols-3">
       <Tile href="/app/dijkstra" text="O caminho mais barato num grafo com pesos, nó por nó." wide>

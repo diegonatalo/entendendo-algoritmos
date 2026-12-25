@@ -34,7 +34,7 @@ const BoxVisual = ({
       : isOpen
         ? "border-info-500/60 bg-info-500/5"
         : scanned
-          ? "border-zinc-700 bg-zinc-900/60 opacity-60"
+          ? "border-dashed border-zinc-600 bg-zinc-900/60"
           : "border-zinc-800 bg-zinc-900/40";
 
   return (

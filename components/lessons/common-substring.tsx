@@ -1,10 +1,10 @@
 "use client";
 
 import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-layout";
-import { Stat, StepControls, StepDescription, inputMono, primaryButton, ErrorMessage } from "@/components/ui";
+import { ScrollArea, Stat, StepControls, StepDescription, inputMono, primaryButton, ErrorMessage } from "@/components/ui";
 import { commonSubstring } from "@/lib/common-substring";
 import { SubstringMode } from "@/types/substring";
-import { useState } from "react";
+import { useId, useState } from "react";
 
 const MAX_LETTERS = 10;
 
@@ -32,7 +32,8 @@ export const CommonSubstring = ({ explanation }: LessonProps) => {
   const [mode, setMode] = useState<SubstringMode>("substring");
   const [execution, setExecution] = useState<Execution | null>(null);
   const [currentStep, setCurrentStep] = useState(0);
-  const [error, setError] = useState("");
+  const [invalid, setInvalid] = useState({ a: false, b: false });
+  const errorId = useId();
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -40,11 +41,12 @@ export const CommonSubstring = ({ explanation }: LessonProps) => {
     const a = String(form.get("palavraA") ?? "").trim().toLowerCase();
     const b = String(form.get("palavraB") ?? "").trim().toLowerCase();
 
-    if (!a || !b || a.length > MAX_LETTERS || b.length > MAX_LETTERS) {
-      setError(`Digite duas palavras de 1 a ${MAX_LETTERS} letras.`);
+    const wrong = { a: !a || a.length > MAX_LETTERS, b: !b || b.length > MAX_LETTERS };
+    setInvalid(wrong);
+    if (wrong.a || wrong.b) {
+      e.currentTarget.querySelector<HTMLInputElement>(`[name="${wrong.a ? "palavraA" : "palavraB"}"]`)?.focus();
       return;
     }
-    setError("");
     setExecution({ a, b, mode, data: commonSubstring(a, b, mode) });
     setCurrentStep(0);
   }
@@ -94,6 +96,8 @@ export const CommonSubstring = ({ explanation }: LessonProps) => {
               className={inputMono}
               name="palavraA"
               defaultValue="hish"
+              aria-invalid={invalid.a || undefined}
+              aria-describedby={invalid.a ? errorId : undefined}
               maxLength={MAX_LETTERS}
             />
           </label>
@@ -103,11 +107,16 @@ export const CommonSubstring = ({ explanation }: LessonProps) => {
               className={inputMono}
               name="palavraB"
               defaultValue="fish"
+              aria-invalid={invalid.b || undefined}
+              aria-describedby={invalid.b ? errorId : undefined}
               maxLength={MAX_LETTERS}
             />
           </label>
         </div>
-        <ErrorMessage message={error} />
+        <ErrorMessage
+          id={errorId}
+          message={invalid.a || invalid.b ? `Digite duas palavras de 1 a ${MAX_LETTERS} letras.` : ""}
+        />
         <button
           className={primaryButton}
           type="submit"
@@ -150,7 +159,7 @@ export const CommonSubstring = ({ explanation }: LessonProps) => {
               <StepControls currentStep={currentStep} total={total} onChange={setCurrentStep} />
             </div>
 
-            <div className="overflow-x-auto">
+            <ScrollArea label="Tabela que compara as duas palavras">
               <table className="mx-auto border-separate border-spacing-1 text-center">
                 <thead>
                   <tr>
@@ -201,7 +210,7 @@ export const CommonSubstring = ({ explanation }: LessonProps) => {
                   ))}
                 </tbody>
               </table>
-            </div>
+            </ScrollArea>
             <p className="text-xs text-zinc-500">
               Em verde, no final: as células que formam a resposta.
             </p>

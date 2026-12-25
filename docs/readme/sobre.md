@@ -13,7 +13,8 @@ Visualizações interativas, passo a passo, com explicação simples ou técnica
   largura usa uma lista no lugar de um `Set`). Os textos técnicos dizem onde o custo real difere.
 - **Feito com apoio de IA.** As explicações e os trechos de código foram escritos com ajuda do
   [Claude](https://claude.com/claude-code) e conferidos por scripts de verificação rodados durante o
-  desenvolvimento. Esses scripts **não estão no repositório**. Se achar um erro, abra uma *issue*.
+  desenvolvimento. Esses scripts **não estão no repositório**; as simulações citadas nas aulas
+  estão, com semente fixa, em `lib/simulations.ts`. Se achar um erro, abra uma *issue*.
 
 > [!NOTE]
 > Limitações conhecidas: o capítulo 11 é só texto, os grafos das páginas são fixos e não há exercícios

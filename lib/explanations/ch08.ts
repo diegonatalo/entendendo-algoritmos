@@ -44,7 +44,7 @@ export const EXPLANATIONS_CH08 = {
       list(
         "A cobertura de conjuntos é um problema NP-difícil: não se conhece algoritmo rápido que garanta o mínimo.",
         "O guloso tem garantia: nunca usa mais que (1 + ln n) vezes o ótimo, com n itens a cobrir.",
-        "Numa simulação com 322 instâncias aleatórias pequenas, o guloso usou mais conjuntos que o ótimo em 41 delas (cerca de 13%) e nunca passou de 1,67 vez o ótimo.",
+        "Numa simulação com 1.000 instâncias sorteadas (8 itens e 6 conjuntos, cada item em cada conjunto com 40% de chance), o guloso usou mais conjuntos que o ótimo em 71 delas e nunca passou de 1,67 vez o ótimo.",
         "No segundo exemplo da página, o conjunto de 7 itens é escolhido primeiro e leva a 3 conjuntos, embora os dois conjuntos de 6 itens já cubram tudo.",
       ),
       title("Detalhes e limites"),

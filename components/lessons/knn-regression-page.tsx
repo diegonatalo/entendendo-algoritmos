@@ -2,7 +2,9 @@
 
 import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-layout";
 import { knnRegression } from "@/lib/knn";
+import { pointStyle } from "@/lib/knn-scale";
 import { RegressionPoint } from "@/types/knn";
+import { formatDecimal } from "@/lib/format";
 import { useState } from "react";
 import { useAnnounceChange } from "@/components/announcer";
 import { KnnControls, KnnPlot, plotX, plotY } from "@/components/knn-plot";
@@ -23,9 +25,7 @@ const POINTS: RegressionPoint[] = (
 const MIN_VALUE = Math.min(...POINTS.map((p) => p.value));
 const MAX_VALUE = Math.max(...POINTS.map((p) => p.value));
 
-// quanto maior o valor, mais intensa a cor do ponto
-const opacity = (value: number) =>
-  0.35 + 0.65 * ((value - MIN_VALUE) / (MAX_VALUE - MIN_VALUE));
+const NUMBER_COLOR = { light: "fill-zinc-50", dark: "fill-ink", muted: "fill-zinc-300" };
 
 export const KnnRegressionPage = ({ explanation }: LessonProps) => {
   const [created, setCreated] = useState<{ x: number; y: number } | null>(null);
@@ -81,17 +81,15 @@ export const KnnRegressionPage = ({ explanation }: LessonProps) => {
           >
             {POINTS.map((p, i) => {
               const neighbor = result?.neighbors.some((v) => v.point === p);
+              const style = pointStyle(p.value, MIN_VALUE, MAX_VALUE, Boolean(result && !neighbor));
               return (
-                <g
-                  key={i}
-                  opacity={result && !neighbor ? 0.4 : 1}
-                >
+                <g key={i}>
                   <circle
                     cx={plotX(p.x)}
                     cy={plotY(p.y)}
                     r={4.2}
                     className={`fill-step-500 ${neighbor ? "stroke-zinc-100" : "stroke-transparent"}`}
-                    fillOpacity={opacity(p.value)}
+                    fillOpacity={style.opacity}
                     strokeWidth={0.8}
                   />
                   <text
@@ -100,7 +98,7 @@ export const KnnRegressionPage = ({ explanation }: LessonProps) => {
                     textAnchor="middle"
                     dominantBaseline="central"
                     fontSize={3.2}
-                    className="fill-zinc-50 font-mono"
+                    className={`${NUMBER_COLOR[style.text]} font-mono`}
                     pointerEvents="none"
                   >
                     {p.value}
@@ -146,7 +144,7 @@ export const KnnRegressionPage = ({ explanation }: LessonProps) => {
 
             <p className="font-mono text-sm text-zinc-400">
               média = ({result.neighbors.map((v) => v.point.value).join(" + ")}
-              ) ÷ {k} = {result.average.toFixed(1).replace(".", ",")}
+              ) ÷ {k} = {formatDecimal(result.average, 1)}
             </p>
 
             <ol className="flex flex-col gap-1 text-sm">
@@ -165,7 +163,7 @@ export const KnnRegressionPage = ({ explanation }: LessonProps) => {
                     ({point.x}, {point.y})
                   </span>
                   <span className="ml-auto font-mono text-xs text-zinc-300">
-                    distância {d.toFixed(1).replace(".", ",")}
+                    distância {formatDecimal(d, 1)}
                   </span>
                 </li>
               ))}

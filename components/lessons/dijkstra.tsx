@@ -6,7 +6,7 @@ import { cn } from "@/lib/cn";
 import { dijkstra } from "@/lib/dijkstra";
 import { WeightedGraph } from "@/types/dijkstra";
 import { useState } from "react";
-import { Legend, Stat, StepControls, StepDescription, primaryButton } from "@/components/ui";
+import { ScrollArea, Legend, Stat, StepControls, StepDescription, primaryButton } from "@/components/ui";
 import { GraphView, type GraphEdge } from "@/components/graph-view";
 
 // grafo do exemplo do livro (arestas dirigidas, com pesos)
@@ -151,7 +151,7 @@ export const Dijkstra = ({ explanation }: LessonProps) => {
               )}
             />
 
-            <div className="overflow-x-auto">
+            <ScrollArea label="Tabela de custos de cada nó">
               <table className="w-full text-left text-sm">
                 <thead className="font-mono text-xs uppercase tracking-[0.08em] text-zinc-500">
                   <tr>
@@ -182,7 +182,7 @@ export const Dijkstra = ({ explanation }: LessonProps) => {
                   ))}
                 </tbody>
               </table>
-            </div>
+            </ScrollArea>
           </div>
 
           <ol className="flex flex-col gap-1 text-sm">

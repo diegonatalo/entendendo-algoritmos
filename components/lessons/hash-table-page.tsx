@@ -11,6 +11,7 @@ import {
   resize,
 } from "@/lib/hash-table";
 import { HashTable } from "@/types/hash";
+import { formatDecimal } from "@/lib/format";
 import { useState } from "react";
 import { useAnnounce } from "@/components/announcer";
 
@@ -96,7 +97,7 @@ export const HashTablePage = ({ explanation }: LessonProps) => {
       key,
       message: `${explainHash(key)}. ${
         didFind
-          ? `Encontrado após ${r.comparisons} ${r.comparisons === 1 ? "comparação" : "comparações"}: ${r.value}.`
+          ? `Encontrado após ${r.comparisons} ${r.comparisons === 1 ? "comparação" : "comparações"}: ${r.value || "sem valor"}.`
           : r.comparisons === 0
             ? "Balde vazio: a chave não está na tabela."
             : `Percorreu ${r.comparisons} ${r.comparisons === 1 ? "item" : "itens"} do balde e não achou a chave.`
@@ -210,7 +211,7 @@ export const HashTablePage = ({ explanation }: LessonProps) => {
           />
           <Stat
             label="Fator de carga"
-            value={load.toFixed(2)}
+            value={formatDecimal(load, 2)}
             tone={load > 0.75 ? "text-danger-ink-400" : "text-primary-ink-400"}
           />
         </div>
@@ -266,7 +267,7 @@ export const HashTablePage = ({ explanation }: LessonProps) => {
                         >
                           {input.key}
                           {input.value && (
-                            <span className="ml-2 opacity-70">
+                            <span className={active && input.key === highlight?.key ? "ml-2" : "ml-2 text-zinc-400"}>
                               {input.value}
                             </span>
                           )}

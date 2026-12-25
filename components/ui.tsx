@@ -37,25 +37,45 @@ export const Legend = ({ color, text }: { color: string; text: string }) => {
   );
 };
 
+/**
+ * Área que rola por dentro (tabela larga, árvore, lista comprida). Recebe o foco, para rolar com
+ * as setas em qualquer navegador, e `label` diz ao leitor de tela o que há nela.
+ */
+export const ScrollArea = ({
+  label,
+  className,
+  children,
+}: {
+  label: string;
+  className?: string;
+  children: React.ReactNode;
+}) => (
+  <div
+    tabIndex={0}
+    role="region"
+    aria-label={label}
+    className={cn("overflow-x-auto focus-visible:outline-2 focus-visible:outline-focus", className)}
+  >
+    {children}
+  </div>
+);
+
 // Gráficos em SVG encolhem junto com a tela e o texto dentro deles ficaria ilegível no
 // celular. Aqui o gráfico mantém uma largura mínima (a da escala natural) e rola para os lados.
 export const ScrollableChart = ({
+  label,
   minWidthValue,
   children,
 }: {
+  label: string;
   minWidthValue: number;
   children: React.ReactNode;
 }) => {
   return (
     <div className="flex flex-col gap-1">
-      <div
-        tabIndex={0}
-        role="region"
-        aria-label="Gráfico, use as setas para rolar"
-        className="overflow-x-auto rounded-lg focus-visible:outline-2 focus-visible:outline-focus"
-      >
+      <ScrollArea label={`${label}, use as setas para rolar`} className="rounded-lg">
         <div style={{ minWidth: minWidthValue }}>{children}</div>
-      </div>
+      </ScrollArea>
       <p className="text-center text-xs text-zinc-400 sm:hidden">
         Arraste para os lados para ver o gráfico inteiro.
       </p>

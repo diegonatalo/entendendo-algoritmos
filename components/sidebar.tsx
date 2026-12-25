@@ -120,12 +120,16 @@ const List = ({ onNavigate }: { onNavigate?: () => void }) => {
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
+/** O ponto `lg` do Tailwind, em que a barra lateral fixa substitui a gaveta. */
+const WIDE_SCREEN = "(min-width: 64rem)";
+
 export const Sidebar = () => {
   const pathname = usePathname();
   // guarda em qual página a gaveta foi aberta: ao navegar, ela fecha sozinha
   const [openedAt, setOpenedAt] = useState<string | null>(null);
   const isOpen = openedAt === pathname;
 
+  const asideRef = useRef<HTMLElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
   const openButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -134,6 +138,7 @@ export const Sidebar = () => {
   useEffect(() => {
     if (!isOpen) return;
 
+    const aside = asideRef.current;
     const drawer = drawerRef.current;
     const openButton = openButtonRef.current;
     const previousOverflow = document.body.style.overflow;
@@ -164,18 +169,30 @@ export const Sidebar = () => {
       }
     }
 
+    // girou o tablet ou alargou a janela: a barra fixa assume e a gaveta, que o CSS esconde, fecha
+    const wide = window.matchMedia(WIDE_SCREEN);
+    const onWide = () => {
+      if (wide.matches) setOpenedAt(null);
+    };
+
+    wide.addEventListener("change", onWide);
     document.addEventListener("keydown", onKeyDown);
     return () => {
+      wide.removeEventListener("change", onWide);
       document.removeEventListener("keydown", onKeyDown);
       document.body.style.overflow = previousOverflow;
       openButton?.focus();
+      // com a barra fixa, o botão está escondido e não recebe o foco
+      if (document.activeElement !== openButton) {
+        (aside?.querySelector<HTMLElement>('[aria-current="page"]') ?? aside?.querySelector("a"))?.focus();
+      }
     };
   }, [isOpen]);
 
   return (
     <>
       {/* telas largas: barra lateral fixa */}
-      <aside className="fixed inset-y-0 left-0 z-20 hidden w-72 flex-col gap-6 overflow-y-auto border-r border-zinc-800 bg-zinc-950 px-3.5 py-5 lg:flex">
+      <aside ref={asideRef} className="fixed inset-y-0 left-0 z-20 hidden w-72 flex-col gap-6 overflow-y-auto border-r border-zinc-800 bg-zinc-950 px-3.5 py-5 lg:flex">
         <Logo size={26} className="px-2.5 pt-1" />
         <List />
         <div className="mt-auto border-t border-zinc-800 px-1 pt-4">

@@ -1,12 +1,14 @@
 "use client";
 
 import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-layout";
+import { formatDecimal, formatList } from "@/lib/format";
 import { cn } from "@/lib/cn";
 import { readNumbers, randomNumbers } from "@/lib/input";
-import { Legend, Stat, inputClass, primaryButton, ErrorMessage } from "@/components/ui";
+import { NumberListField } from "@/components/number-list-field";
+import { Legend, ScrollArea, Stat, inputClass, primaryButton } from "@/components/ui";
 import { quicksort } from "@/lib/quicksort";
 import { PivotStrategy, QuicksortNode } from "@/types/quicksort";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useAnnounce } from "@/components/announcer";
 
 const cell =
@@ -21,25 +23,31 @@ export const Quicksort = ({ explanation }: LessonProps) => {
   const [error, setError] = useState("");
   const announce = useAnnounce();
 
+  const field = useRef<HTMLInputElement>(null);
+
+  function reject(message: string) {
+    setError(message);
+    setResult(null);
+    field.current?.focus();
+  }
+
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     const numbers = readNumbers(text);
 
     if (numbers.length === 0 || numbers.some((n) => !Number.isFinite(n))) {
-      setError("Digite apenas números, separados por vírgula.");
-      setResult(null);
+      reject("Digite apenas números, separados por vírgula.");
       return;
     }
     if (numbers.length > 20) {
-      setError("Use no máximo 20 números.");
-      setResult(null);
+      reject("Use no máximo 20 números.");
       return;
     }
     setError("");
     const r = quicksort(numbers, strategy);
     setResult(r);
     announce(
-      `Lista ordenada: ${r.isSorted.join(", ")}. ${r.comparisons} comparações e ${r.depth} níveis de recursão.`,
+      `Lista ordenada: ${formatList(r.isSorted)}. ${r.comparisons} comparações e ${r.depth} níveis de recursão.`,
     );
   }
 
@@ -57,16 +65,15 @@ export const Quicksort = ({ explanation }: LessonProps) => {
         className="fade-up flex flex-col gap-4 rounded-3xl border border-zinc-800 bg-zinc-900 p-5 sm:p-6"
         onSubmit={handleSubmit}
       >
-        <label className="flex flex-col gap-1.5 text-sm text-zinc-300">
-          Números a ordenar
-          <input
-            className={inputClass}
-            value={text}
-            onChange={(e) => setText(e.target.value)}
-            placeholder="Ex.: 10, 5, 2, 3"
-            required
-          />
-        </label>
+        <NumberListField
+          ref={field}
+          label="Números a ordenar"
+          value={text}
+          onChange={setText}
+          error={error}
+          placeholder="Ex.: 10, 5, 2, 3"
+          required
+        />
         <label className="flex flex-col gap-1.5 text-sm text-zinc-300">
           Escolha do pivô
           <select
@@ -80,7 +87,6 @@ export const Quicksort = ({ explanation }: LessonProps) => {
             </option>
           </select>
         </label>
-        <ErrorMessage message={error} />
         <div className="flex gap-3">
           <button
             type="button"
@@ -125,11 +131,11 @@ export const Quicksort = ({ explanation }: LessonProps) => {
             <Legend color="bg-zinc-800" text="Caso base" />
           </div>
 
-          <div className="overflow-x-auto rounded-2xl border border-zinc-800 bg-zinc-900 bg-zinc-950/60 p-4">
+          <ScrollArea label="Árvore do quicksort" className="rounded-2xl border border-zinc-800 bg-zinc-950/60 p-4">
             <div className="flex w-max min-w-full justify-center">
               <Tree node={result.root} />
             </div>
-          </div>
+          </ScrollArea>
 
           <div className="flex flex-col gap-3 rounded-2xl bg-primary-400/10 p-4">
             <div className="text-sm text-zinc-300">Resultado final</div>
@@ -139,7 +145,7 @@ export const Quicksort = ({ explanation }: LessonProps) => {
                   key={i}
                   className={`${cell} bg-primary-500 font-semibold text-primary-950`}
                 >
-                  {n}
+                  {formatDecimal(n)}
                 </div>
               ))}
             </div>
@@ -184,7 +190,7 @@ const Tree = ({
                   : "bg-zinc-800 text-zinc-300"
               }`}
             >
-              {n}
+              {formatDecimal(n)}
             </div>
           );
         })}

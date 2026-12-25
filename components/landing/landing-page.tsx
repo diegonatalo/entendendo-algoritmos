@@ -9,7 +9,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { InPageLink } from "@/components/skip-link";
 import { ThemeButton } from "@/components/theme-button";
 import { primaryButton, secondaryButton } from "@/components/ui";
-import { chapterGroups, chapters, pageCode } from "@/lib/chapters";
+import { chapterGroups, chapters, pageCode, visualizations } from "@/lib/chapters";
 import { cn } from "@/lib/cn";
 import { FAQ, HERO, PERKS, STEPS, chapterCount, stats } from "@/lib/landing";
 import { SOURCE_URL } from "@/lib/site";
@@ -284,7 +284,7 @@ const FinalCta = () => (
   <section aria-label="Pare de decorar. Veja acontecer." className={cn(SECTION, "pb-10")}>
     <div className="relative grid items-end gap-10 overflow-hidden rounded-[28px] bg-brand px-7 py-12 text-primary-950 sm:rounded-[36px] sm:px-16 sm:py-22 md:grid-cols-[minmax(0,1fr)_auto]">
       <div className="relative">
-        <p className="mb-5 font-mono text-sm uppercase tracking-[0.06em]">{chapters.length} visualizações</p>
+        <p className="mb-5 font-mono text-sm uppercase tracking-[0.06em]">{visualizations.length} visualizações</p>
         <h2 className="m-0 text-5xl font-extrabold leading-[0.9] tracking-tighter sm:text-[88px]">
           Pare de decorar.
           <br />

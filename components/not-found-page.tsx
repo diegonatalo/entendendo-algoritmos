@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useId } from "react";
+import { useId, useSyncExternalStore } from "react";
 import { Logo } from "@/components/logo";
 import { primaryButton, secondaryButton } from "@/components/ui";
 import { chapters } from "@/lib/chapters";
@@ -40,8 +40,17 @@ function similar(path: string) {
     .map(({ c }) => c);
 }
 
+const subscribe = () => () => {};
+
 export const NotFoundPage = () => {
-  const path = usePathname();
+  const pathname = usePathname();
+  // a 404 é uma página estática só, servida em qualquer endereço: no servidor o caminho é o
+  // da própria página ("/_not-found"), então o endereço digitado só aparece depois da hidratação
+  const path = useSyncExternalStore(
+    subscribe,
+    () => pathname,
+    () => "",
+  );
   const suggestions = similar(path);
   const suggestionsTitleId = useId();
 
@@ -75,7 +84,11 @@ export const NotFoundPage = () => {
         </h1>
         <p className="max-w-2xl text-lg text-zinc-400 sm:text-xl">
           O endereço{" "}
-          <code className="break-all rounded-lg bg-zinc-800 px-2 py-0.5 font-mono text-base text-zinc-100">{path}</code>{" "}
+          {path ? (
+            <code className="break-all rounded-lg bg-zinc-800 px-2 py-0.5 font-mono text-base text-zinc-100">{path}</code>
+          ) : (
+            "digitado"
+          )}{" "}
           não existe. Com uma busca binária, bastariam {Math.floor(Math.log2(chapters.length)) + 1} tentativas para ter
           certeza de que ele não está entre as {chapters.length} páginas.
         </p>

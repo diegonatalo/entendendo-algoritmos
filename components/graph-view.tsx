@@ -92,7 +92,7 @@ export const GraphView = ({
 
   return (
     <div className="flex flex-col gap-2">
-      <ScrollableChart minWidthValue={width}>
+      <ScrollableChart label={label} minWidthValue={width}>
         <svg
           viewBox={`0 0 ${width} ${height}`}
           className={className}

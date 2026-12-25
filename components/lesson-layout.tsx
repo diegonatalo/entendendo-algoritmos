@@ -37,7 +37,7 @@ export const LessonHeader = ({
 }) => {
   return (
     <header className="fade-up flex flex-col gap-4">
-      <h1 className="text-5xl font-extrabold leading-[0.95] tracking-tighter text-balance sm:text-6xl">
+      <h1 className="text-[clamp(2.25rem,12vw,3rem)] font-extrabold leading-[0.95] tracking-tighter text-balance sm:text-6xl">
         {title}
       </h1>
       {children}
