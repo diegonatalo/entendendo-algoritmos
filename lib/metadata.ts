@@ -26,10 +26,10 @@ export function openGraphBase(title: string, description: string, path: string, 
 }
 
 // título, descrição e cartão de compartilhamento de cada página vêm do registro único
-// em capitulos.ts; a imagem é gerada em app/og/[slug]/route.tsx
+// em lib/chapters.ts; a imagem é gerada em app/og/[slug]/route.tsx
 export function pageMetadata(href: string): Metadata {
   const page = chapters.find((c) => c.href === href);
-  if (!page) throw new Error(`Página não registrada em capitulos.ts: ${href}`);
+  if (!page) throw new Error(`Página não registrada em lib/chapters.ts: ${href}`);
   return {
     title: page.title,
     description: page.description,

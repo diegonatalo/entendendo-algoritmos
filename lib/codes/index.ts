@@ -1,5 +1,5 @@
 // Trechos de código mostrados nas páginas, separados por capítulo. São versões enxutas dos
-// algoritmos, sem o registro de passos que as funções em /functions fazem para animar a tela.
+// algoritmos, sem o registro de passos que as funções de lib/ fazem para animar a tela.
 // Cada trecho é testado contra a função real correspondente.
 // Só no servidor: num componente cliente, todo o conteúdo voltaria para o bundle das aulas.
 import "server-only";
