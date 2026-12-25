@@ -3,6 +3,8 @@ export type Chapter = {
   title: string;
   href: string;
   description: string;
+  /** Página só de leitura, sem visualização. */
+  textOnly?: true;
 };
 
 /** Textos da lista de capítulos (`/app`): título da aba, `<h1>`, descrição e cartão de compartilhamento. */
@@ -194,8 +196,12 @@ export const chapters: Chapter[] = [
     title: "Próximos passos",
     href: "/app/proximos-passos",
     description: "Um resumo dos assuntos que o livro sugere estudar depois.",
+    textOnly: true,
   },
 ];
+
+/** As páginas com visualização interativa: todas, menos as só de leitura. */
+export const visualizations = chapters.filter((c) => !c.textOnly);
 
 /** Nome curto do assunto de cada capítulo, ao lado do número. */
 export const CHAPTER_NAMES: Record<number, string> = {

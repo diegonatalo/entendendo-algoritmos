@@ -1,5 +1,6 @@
 import { binarySearch } from "@/lib/binary-search";
-import { chapters } from "@/lib/chapters";
+import { chapters, visualizations } from "@/lib/chapters";
+import { formatDecimal } from "@/lib/format";
 
 /** Textos da landing (`/`). As seções ficam em `components/landing/`. */
 
@@ -33,7 +34,7 @@ export const FAQ: Question[] = [
   {
     question: "Preciso ter o livro?",
     answer:
-      "Não. Cada página traz a explicação simples, a técnica e o código. Com o livro ao lado, você acompanha capítulo por capítulo.",
+      "Não. Cada página traz a explicação simples e a técnica e, quando há um algoritmo, o código. Com o livro ao lado, você acompanha capítulo por capítulo.",
   },
   {
     question: "Preciso saber programar?",
@@ -51,7 +52,7 @@ export type Stat = { value: string; label: string };
 /** Os números da faixa logo abaixo do hero. */
 export const stats = (): Stat[] => [
   { value: String(chapterCount()), label: "capítulos do livro" },
-  { value: String(chapters.length), label: "visualizações interativas" },
+  { value: String(visualizations.length), label: "visualizações interativas" },
   { value: String(PERKS.length - 1), label: "níveis de explicação" },
   { value: "0", label: "cadastros para usar" },
 ];
@@ -87,6 +88,26 @@ export const searchDemo = (list: number[] = DEMO_LIST, target: number = DEMO_TAR
         : `${value} é maior que ${target} → a metade da direita sai da busca`;
     return { start, end, middle: step.middle, value, found, verdict };
   });
+
+export type HashChip = { label: string; tone: "base" | "hl" | "vi" };
+
+/** Os baldes da tabela hash desenhada na vitrine. */
+export const HASH_DEMO: HashChip[][] = [
+  [{ label: "maçã · 0,67", tone: "base" }],
+  [],
+  [
+    { label: "leite · 1,49", tone: "base" },
+    { label: "abacate", tone: "vi" },
+  ],
+  [],
+  [{ label: "ovos · 3,20", tone: "hl" }],
+];
+
+/** A conta do fator de carga: itens divididos por baldes. */
+export const hashDemoLoad = (buckets: HashChip[][] = HASH_DEMO): string => {
+  const items = buckets.flat().length;
+  return `carga ${items}/${buckets.length} = ${formatDecimal(items / buckets.length)}`;
+};
 
 /** O exemplo da seção de níveis: a busca binária contada de três jeitos. */
 export const LEVEL_EXAMPLE = {

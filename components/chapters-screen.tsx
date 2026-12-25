@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { primaryButton } from "@/components/ui";
-import { CHAPTERS_PAGE, chapterGroups, chapters, pageCode } from "@/lib/chapters";
+import { CHAPTERS_PAGE, chapterGroups, chapters, pageCode, visualizations } from "@/lib/chapters";
 import { cn } from "@/lib/cn";
 
 // o trecho da busca binária no destaque "Comece por aqui": passo 2, meio = 27
@@ -16,7 +16,7 @@ export const ChaptersScreen = () => {
     <main id="conteudo" className="mx-auto flex w-full max-w-6xl flex-col px-5 py-10 sm:px-12 sm:py-14">
       <section className="fade-up flex flex-col gap-5">
         <p className="font-mono text-[13px] uppercase tracking-[0.08em] text-primary-ink-400">
-          {chapters.length} visualizações · {groups.length} capítulos
+          {visualizations.length} visualizações · {groups.length} capítulos
         </p>
         <h1 className="max-w-3xl text-5xl font-extrabold leading-[0.95] tracking-tighter text-balance sm:text-7xl">
           {CHAPTERS_PAGE.headingStart}
@@ -79,7 +79,9 @@ export const ChaptersScreen = () => {
                   {group.name}
                 </h2>
                 <p className="mt-1 font-mono text-xs text-zinc-500">
-                  {group.pages.length} {group.pages.length === 1 ? "visualização" : "visualizações"}
+                  {group.pages.every((page) => page.textOnly)
+                    ? "leitura"
+                    : `${group.pages.length} ${group.pages.length === 1 ? "visualização" : "visualizações"}`}
                 </p>
               </div>
             </div>

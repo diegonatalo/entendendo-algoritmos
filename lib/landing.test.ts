@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { chapters } from "@/lib/chapters";
-import { DEMO_LIST, FAQ, PERKS, STEPS, chapterCount, maxAttempts, searchDemo, stats } from "@/lib/landing";
+import { chapters, visualizations } from "@/lib/chapters";
+import { DEMO_LIST, FAQ, HASH_DEMO, PERKS, STEPS, chapterCount, hashDemoLoad, maxAttempts, searchDemo, stats } from "@/lib/landing";
 
 describe("landing", () => {
   it("conta os capítulos distintos", () => {
@@ -17,7 +17,16 @@ describe("landing", () => {
   it("os números vêm do registro de capítulos", () => {
     const [chaptersStat, pagesStat] = stats();
     expect(chaptersStat.value).toBe(String(chapterCount()));
-    expect(pagesStat.value).toBe(String(chapters.length));
+    expect(pagesStat.value).toBe(String(visualizations.length));
+  });
+
+  it("o total de visualizações deixa de fora a página só de leitura", () => {
+    expect(chapters.filter((c) => !visualizations.includes(c)).map((c) => c.href)).toEqual(["/app/proximos-passos"]);
+  });
+
+  it("a tabela hash da vitrine mostra itens divididos por baldes", () => {
+    expect(HASH_DEMO.flat()).toHaveLength(4);
+    expect(hashDemoLoad()).toBe("carga 4/5 = 0,8");
   });
 });
 
