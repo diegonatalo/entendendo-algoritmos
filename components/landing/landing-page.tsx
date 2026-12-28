@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { BookNotice } from "@/components/book-notice";
 import { HeroSearch } from "@/components/landing/hero-search";
 import { Levels } from "@/components/landing/levels";
 import { Marquee } from "@/components/landing/marquee";
@@ -320,6 +321,7 @@ export const LandingPage = () => (
       <TableOfContents />
       <Faq />
       <FinalCta />
+      <BookNotice className="mx-auto max-w-2xl px-5 pb-10 text-center" />
     </main>
     <SiteFooter sourceUrl={SOURCE_URL} authorUrl="https://diegonatalo.dev" />
   </div>

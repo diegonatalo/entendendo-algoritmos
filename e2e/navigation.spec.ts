@@ -17,6 +17,13 @@ for (const { path, heading } of PAGES) {
   });
 }
 
+test("a landing e a lista de capítulos dizem de quem é o livro e que o projeto é independente", async ({ page }) => {
+  for (const { path } of PAGES) {
+    await page.goto(path);
+    await expect(page.getByText(/Projeto independente, inspirado no livro.*Aditya Bhargava/)).toBeVisible();
+  }
+});
+
 // cada aula é uma página estática diferente, com a própria visualização: todas abrem sem erro
 test.describe("aulas", () => {
   for (const chapter of chapters) {
