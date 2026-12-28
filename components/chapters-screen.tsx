@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BookNotice } from "@/components/book-notice";
 import { primaryButton } from "@/components/ui";
 import { CHAPTERS_PAGE, chapterGroups, chapters, pageCode, visualizations } from "@/lib/chapters";
 import { cn } from "@/lib/cn";
@@ -104,6 +105,7 @@ export const ChaptersScreen = () => {
           </section>
         ))}
       </div>
+      <BookNotice className="border-t border-zinc-800 pt-8" />
     </main>
   );
 };
