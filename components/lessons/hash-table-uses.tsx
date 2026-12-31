@@ -146,9 +146,9 @@ export const HashTableUses = ({ explanation }: LessonProps) => {
               {votes.map((v, i) => (
                 <li
                   key={votes.length - i}
-                  className="flex items-center gap-3 rounded-lg bg-zinc-900 px-3 py-1.5"
+                  className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg bg-zinc-900 px-3 py-1.5"
                 >
-                  <span className="w-16 font-mono text-zinc-200">{v.name}</span>
+                  <span className="min-w-16 wrap-break-word font-mono text-zinc-200">{v.name}</span>
                   <span className={v.isAccepted ? "text-primary-ink-400" : "text-danger-ink-400"}>
                     {v.isAccepted ? "voto aceito" : "já votou: barrado"}
                   </span>

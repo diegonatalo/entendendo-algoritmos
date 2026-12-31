@@ -183,6 +183,69 @@ test.describe("320×640", () => {
       await expectNoA11yViolations(page);
     });
   }
+
+  // o que a pessoa digita pode ser mais longo que a tela: quebra a linha, sem rolar nem cobrir o vizinho
+  const LONG = "pneumoultramicroscopicossilicovulcanoconiose";
+
+  test("tabela hash: uma chave longa não faz a página rolar", async ({ page }) => {
+    await open(page, "/app/tabela-hash", "Tabelas hash");
+    await page.getByRole("textbox", { name: "Chave", exact: true }).fill(LONG);
+    await page.getByRole("textbox", { name: "Valor" }).fill(LONG);
+    await click(page, "Inserir");
+    await result(page, /Balde vazio: chave guardada/);
+    await expectNoHorizontalScroll(page);
+    await page.getByRole("textbox", { name: "Chave a buscar" }).fill(LONG);
+    await click(page, "Buscar");
+    await result(page, /Encontrado após 1 comparação/);
+    await expectNoHorizontalScroll(page);
+  });
+
+  for (const name of ["alessandra", LONG]) {
+    test(`usos da tabela hash: o nome "${name}" não cobre o resultado do voto`, async ({ page }) => {
+      await open(page, "/app/usos-tabela-hash", "Usos da tabela hash");
+      await page.getByRole("textbox", { name: "Nome do eleitor" }).fill(name);
+      await click(page, "Votar");
+      await expectNoHorizontalScroll(page);
+      const row = page.getByRole("region", { name: "Votos registrados" }).getByRole("listitem");
+      // mede o texto, e não a caixa: é o texto que passa para fora dela
+      const overlap = await row.evaluate((element) => {
+        const [first, second] = [...element.children].map((child) => {
+          const range = document.createRange();
+          range.selectNodeContents(child);
+          return range.getBoundingClientRect();
+        });
+        return first.right > second.left && first.left < second.right && first.bottom > second.top && first.top < second.bottom;
+      });
+      expect(overlap).toBe(false);
+    });
+  }
+
+  test("subcadeia comum: a maior resposta possível cabe no cartão", async ({ page }) => {
+    await open(page, "/app/subcadeia-comum", "Subcadeia comum");
+    for (const name of ["Primeira palavra (linhas)", "Segunda palavra (colunas)"]) {
+      const field = page.getByRole("textbox", { name });
+      await field.fill("w".repeat(Number(await field.getAttribute("maxlength"))));
+    }
+    await click(page, "Preencher a tabela");
+    await expectNoHorizontalScroll(page);
+  });
+
+  test("dividir para conquistar: números com muitas casas não fazem a página rolar", async ({ page }) => {
+    await open(page, "/app/dividir-conquistar", "Dividir para conquistar");
+    await page.getByRole("textbox", { name: "Números a somar" }).fill(Array(8).fill("0.123456789012345").join(", "));
+    await click(page, "Somar recursivamente");
+    await expect(page.getByRole("status")).toHaveText(/9 chamadas/);
+    await expectNoHorizontalScroll(page);
+  });
+
+  test("calendário de aulas: os horários aparecem em texto antes de executar", async ({ page }) => {
+    await open(page, "/app/calendario-aulas", "Calendário de aulas");
+    await click(page, "Mais aulas");
+    const lessons = page.getByRole("list", { name: "Aulas e horários" }).getByRole("listitem");
+    await expect(lessons).toHaveCount(7);
+    await expect(lessons.nth(2)).toHaveText("C: 9:00–10:30");
+    await expectNoHorizontalScroll(page);
+  });
 });
 
 test("a página começa pelo Pular para o conteúdo", async ({ page }) => {

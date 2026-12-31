@@ -228,7 +228,7 @@ export const DivideAndConquer = ({ explanation }: LessonProps) => {
           </button>
         </form>
 
-        <ol className="flex flex-col gap-1.5 rounded-2xl border border-zinc-800 bg-zinc-950/60 p-4 font-mono text-sm">
+        <ol className="flex flex-col gap-1.5 rounded-2xl border border-zinc-800 bg-zinc-950/60 p-4 font-mono text-sm wrap-break-word">
           {calls.map((c) => {
             const [first, ...remainder] = c.list;
             const base = c.list.length === 0;
