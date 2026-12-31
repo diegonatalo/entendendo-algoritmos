@@ -32,10 +32,10 @@ export const TRAINING: DigitExample[] = MODELS.flatMap((_, digit) => {
   const randomItem = sequence(97 * (digit + 1));
   const variants = [0, 1].map(() => {
     const pixels = [...base];
-    for (let i = 0; i < 3; i++) {
-      const p = Math.floor(randomItem() * pixels.length);
-      pixels[p] = pixels[p] === 1 ? 0 : 1;
-    }
+    // 3 pixels distintos: trocar o mesmo duas vezes desfaria a troca
+    const swapped = new Set<number>();
+    while (swapped.size < 3) swapped.add(Math.floor(randomItem() * pixels.length));
+    for (const p of swapped) pixels[p] = 1 - pixels[p];
     return { digit, pixels };
   });
   return [{ digit, pixels: base }, ...variants];

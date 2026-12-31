@@ -347,6 +347,16 @@ describe("ocr (KNN sobre pixels)", () => {
     expect(TRAINING.filter((e) => e.digit === 3)).toHaveLength(3);
   });
 
+  it("as duas versões de cada dígito têm 3 pixels diferentes do modelo, como diz o texto", () => {
+    for (let digit = 0; digit < 10; digit++) {
+      const model = digitModel(digit);
+      const differences = TRAINING.filter((e) => e.digit === digit).map(
+        ({ pixels }) => pixels.filter((p, i) => p !== model[i]).length,
+      );
+      expect(differences, String(digit)).toEqual([0, 3, 3]);
+    }
+  });
+
   it("reconhece cada modelo perfeito", () => {
     for (let digit = 0; digit < 10; digit++) {
       expect(recognizeDigit(digitModel(digit), 3).digit, String(digit)).toBe(digit);

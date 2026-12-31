@@ -91,8 +91,8 @@ export const EXPLANATIONS_CH10 = {
       p("Cada imagem vira um vetor de 35 características (os pixels, 0 ou 1). A distância é a de Hamming: o número de pixels em que duas imagens diferem. O treino tem 30 imagens: o modelo de cada dígito e duas versões com 3 pixels trocados. O dígito reconhecido é o mais votado entre os k vizinhos mais próximos."),
       title("Robustez medida"),
       list(
-        "Em simulações com 1.000 sorteios por dígito, trocando pixels ao acaso no modelo (k = 5): 100% de acerto com 1 pixel trocado, 99,6% com 2, 98,8% com 3, 97,5% com 4, 93,0% com 6 e 85,5% com 8. Com tão poucos exemplos por dígito, o valor de k muda pouco o acerto: de k = 1 a k = 9, entre 92,6% e 95,7% com 6 pixels trocados.",
-        "Deslocamento: se o dígito é deslocado 1 pixel para o lado, a distância por pixels falha: só 1 dos 10 dígitos foi reconhecido. A distância compara posição por posição e não é invariante a deslocamentos.",
+        "Em simulações com 1.000 sorteios por dígito, trocando pixels ao acaso no modelo (k = 5): 100% de acerto com 1 pixel trocado, 99,6% com 2, 98,8% com 3, 97,5% com 4, 93,1% com 6 e 85,6% com 8. Com tão poucos exemplos por dígito, o valor de k muda pouco o acerto: de k = 1 a k = 9, entre 92,7% e 95,7% com 6 pixels trocados.",
+        "Deslocamento: a distância por pixels falha. Com o modelo deslocado 1 pixel para a direita, nenhum dos 10 dígitos foi reconhecido; para a esquerda, só 1 (k = 5). A distância compara posição por posição e não é invariante a deslocamentos.",
       ),
       title("Detalhes e limites"),
       list(
