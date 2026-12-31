@@ -131,7 +131,7 @@ export const TopologicalSort = ({ explanation }: LessonProps) => {
           <Legend color="bg-step-500" text="Tarefa feita agora" />
           <Legend color="bg-info-surface ring-1 ring-info-line-500" text="Já na ordem" />
           <Legend color="bg-pointer-surface ring-1 ring-pointer-line-400" text="Livre (na fila)" />
-          <Legend color="bg-danger-surface ring-1 ring-danger-500" text="Presa em ciclo" />
+          <Legend color="bg-danger-surface ring-1 ring-danger-500" text="Em um ciclo ou depende dele" />
         </div>
 
         <div className="flex flex-col gap-4 rounded-2xl border border-zinc-800 bg-zinc-950/60 p-4">

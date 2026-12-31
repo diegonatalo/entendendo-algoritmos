@@ -64,7 +64,7 @@ export function topologicalSort(graph: DependencyGraph): TopologicalResult {
     "end",
     null,
     hasCycle
-      ? `Ciclo! Estas tarefas dependem umas das outras e nunca ficam livres: ${stuck.join(", ")}`
+      ? `Ciclo! Estas tarefas estão em um ciclo ou dependem dele e nunca ficam livres: ${stuck.join(", ")}`
       : `Ordem válida: ${order.join(" → ")}`,
   );
 
