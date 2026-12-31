@@ -16,7 +16,15 @@ const MAX_VISIBLE_RATIO = 120;
 
 const isMeasure = (n: number) => Number.isInteger(n) && n >= 1 && n <= MAX_MEASURE;
 
-const PALETTE = ["#34d399", "#38bdf8", "#a78bfa", "#fbbf24", "#fb7185", "#2dd4bf"];
+/** A cor de cada passo. O contorno é sempre cheio: com o preenchimento claro dos passos anteriores, é ele que se vê. */
+const PALETTE = [
+  "fill-primary-line-400 stroke-primary-line-400",
+  "fill-info-line-400 stroke-info-line-400",
+  "fill-pointer-line-400 stroke-pointer-line-400",
+  "fill-step-line-400 stroke-step-line-400",
+  "fill-alert-line-400 stroke-alert-line-400",
+  "fill-extra-line-400 stroke-extra-line-400",
+];
 
 export const DivideAndConquer = ({ explanation }: LessonProps) => {
   const [measures, setMeasures] = useState<{ width: number; height: number } | null>(null);
@@ -161,19 +169,22 @@ export const DivideAndConquer = ({ explanation }: LessonProps) => {
               >
                 {result.squares
                   .filter((q) => q.step <= currentStep)
-                  .map((q, i) => (
-                    <rect
-                      key={i}
-                      x={q.x}
-                      y={q.y}
-                      width={q.side}
-                      height={q.side}
-                      fill={PALETTE[q.step % PALETTE.length]}
-                      fillOpacity={q.step === currentStep ? 0.95 : 0.45}
-                      className="stroke-zinc-950"
-                      strokeWidth={Math.max(measures.width, measures.height) / 300}
-                    />
-                  ))}
+                  .map((q, i) => {
+                    // o recuo deixa uma fresta do fundo entre quadrados vizinhos da mesma cor
+                    const inset = Math.min(Math.max(measures.width, measures.height) / 300, q.side / 4);
+                    return (
+                      <rect
+                        key={i}
+                        x={q.x + inset}
+                        y={q.y + inset}
+                        width={q.side - 2 * inset}
+                        height={q.side - 2 * inset}
+                        className={PALETTE[q.step % PALETTE.length]}
+                        fillOpacity={q.step === currentStep ? 0.95 : 0.45}
+                        strokeWidth={inset}
+                      />
+                    );
+                  })}
               </svg>
               {Math.max(measures.width, measures.height) > MAX_VISIBLE_RATIO * step.side && (
                 <p className="text-sm text-step-ink-400">

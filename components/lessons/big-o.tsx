@@ -58,10 +58,7 @@ export const BigO = ({ explanation }: LessonProps) => {
         <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs">
           {curves.map((c) => (
             <span key={c.id} className={`flex items-center gap-1.5 ${c.textColor}`}>
-              <span
-                className="h-0.5 w-4 rounded"
-                style={{ backgroundColor: c.color }}
-              />
+              <span className={`h-0.5 w-4 rounded ${c.sampleClass}`} />
               <span className="font-mono">{c.notation}</span>
             </span>
           ))}
@@ -111,7 +108,7 @@ export const BigO = ({ explanation }: LessonProps) => {
             <polyline
               key={c.id}
               fill="none"
-              stroke={c.color}
+              className={c.lineClass}
               strokeWidth={2}
               points={pointsX.map((x) => `${gx(x)},${gy(c.steps(x))}`).join(" ")}
             />

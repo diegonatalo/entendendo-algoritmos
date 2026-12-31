@@ -5,7 +5,9 @@ export type BigOCurve = {
   notation: string;
   name: string;
   example: string;
-  color: string;
+  /** Classes da linha no gráfico e da amostra na legenda, na mesma cor. */
+  lineClass: string;
+  sampleClass: string;
   textColor: string;
   steps: (n: number) => number;
 };
@@ -22,7 +24,8 @@ export const curves: BigOCurve[] = [
     notation: "O(log n)",
     name: "Logarítmico",
     example: "Busca binária",
-    color: "#34d399",
+    lineClass: "stroke-primary-line-400",
+    sampleClass: "bg-primary-line-400",
     textColor: "text-primary-ink-400",
     steps: (n) => Math.log2(n),
   },
@@ -31,7 +34,8 @@ export const curves: BigOCurve[] = [
     notation: "O(n)",
     name: "Linear",
     example: "Busca simples",
-    color: "#38bdf8",
+    lineClass: "stroke-info-line-400",
+    sampleClass: "bg-info-line-400",
     textColor: "text-info-ink-400",
     steps: (n) => n,
   },
@@ -40,7 +44,8 @@ export const curves: BigOCurve[] = [
     notation: "O(n log n)",
     name: "Linearítmico",
     example: "Quicksort (caso médio)",
-    color: "#a78bfa",
+    lineClass: "stroke-pointer-line-400",
+    sampleClass: "bg-pointer-line-400",
     textColor: "text-pointer-ink-400",
     steps: (n) => n * Math.log2(n),
   },
@@ -49,7 +54,8 @@ export const curves: BigOCurve[] = [
     notation: "O(n²)",
     name: "Quadrático",
     example: "Ordenação por seleção",
-    color: "#fbbf24",
+    lineClass: "stroke-step-line-400",
+    sampleClass: "bg-step-line-400",
     textColor: "text-step-ink-400",
     steps: (n) => n * n,
   },
@@ -58,7 +64,8 @@ export const curves: BigOCurve[] = [
     notation: "O(n!)",
     name: "Fatorial",
     example: "Caixeiro-viajante (força bruta)",
-    color: "#fb7185",
+    lineClass: "stroke-alert-line-400",
+    sampleClass: "bg-alert-line-400",
     textColor: "text-alert-ink-400",
     steps: (n) => factorialNumber(n),
   },

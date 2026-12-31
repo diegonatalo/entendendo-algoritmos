@@ -88,9 +88,9 @@ export const KnnRegressionPage = ({ explanation }: LessonProps) => {
                     cx={plotX(p.x)}
                     cy={plotY(p.y)}
                     r={4.2}
-                    className={`fill-step-500 ${neighbor ? "stroke-zinc-100" : "stroke-transparent"}`}
+                    className={`fill-step-500 ${neighbor ? "stroke-zinc-100" : "stroke-step-line-400"}`}
                     fillOpacity={style.opacity}
-                    strokeWidth={0.8}
+                    strokeWidth={neighbor ? 0.8 : 0.4}
                   />
                   <text
                     x={plotX(p.x)}

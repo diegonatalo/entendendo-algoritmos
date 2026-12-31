@@ -1,6 +1,7 @@
 "use client";
 
 import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-layout";
+import { cn } from "@/lib/cn";
 import { formatDecimal } from "@/lib/format";
 import { bruteForceRoute, nearestNeighborRoute } from "@/lib/salesman";
 import { City, Route } from "@/types/salesman";
@@ -28,12 +29,12 @@ function factorial(n: number): number {
 const MapView = ({
   cities,
   route,
-  color,
+  lineClass,
   title,
 }: {
   cities: City[];
   route: Route;
-  color: string;
+  lineClass: string;
   title: string;
 }) => {
   const points = route.order.map((i) => cities[i]);
@@ -57,7 +58,7 @@ const MapView = ({
         <polygon
           points={points.map((p) => `${p.x},${p.y}`).join(" ")}
           fill="none"
-          stroke={color}
+          className={lineClass}
           strokeWidth={1.2}
           strokeLinejoin="round"
         />
@@ -67,8 +68,7 @@ const MapView = ({
               cx={c.x}
               cy={c.y}
               r={4.2}
-              className={i === 0 ? "fill-chalk" : "fill-zinc-800"}
-              stroke={color}
+              className={cn(lineClass, i === 0 ? "fill-chalk" : "fill-zinc-800")}
               strokeWidth={0.8}
             />
             <text
@@ -160,13 +160,13 @@ export const TravelingSalesman = ({ explanation }: LessonProps) => {
           <MapView
             cities={cities}
             route={greedyResult}
-            color="#fbbf24"
+            lineClass="stroke-step-line-400"
             title="Vizinho mais próximo (guloso)"
           />
           <MapView
             cities={cities}
             route={optimal}
-            color="#34d399"
+            lineClass="stroke-primary-line-400"
             title="Melhor rota (força bruta)"
           />
         </div>

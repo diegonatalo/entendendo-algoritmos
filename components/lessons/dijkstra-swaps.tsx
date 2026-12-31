@@ -62,7 +62,7 @@ export const DijkstraSwaps = ({ explanation }: LessonProps) => {
     if (!executed) return "fill-zinc-800 stroke-zinc-600";
     if (onPath(name)) return "fill-primary-500 stroke-primary-line-300";
     if (step.current === name) return "fill-step-500 stroke-step-line-300";
-    if (step.processed.includes(name)) return "fill-info-surface stroke-info-500";
+    if (step.processed.includes(name)) return "fill-info-surface stroke-info-line-500";
     return "fill-zinc-800 stroke-zinc-600";
   }
 
@@ -130,7 +130,7 @@ export const DijkstraSwaps = ({ explanation }: LessonProps) => {
 
           <div className="flex flex-wrap gap-4 text-xs text-zinc-400">
             <Legend color="bg-step-500" text="Item mais barato agora" />
-            <Legend color="bg-info-surface ring-1 ring-info-500" text="Já processado" />
+            <Legend color="bg-info-surface ring-1 ring-info-line-500" text="Já processado" />
             <Legend color="bg-primary-500" text="Trocas escolhidas" />
           </div>
 

@@ -5,7 +5,7 @@ import { topologicalSort } from "@/lib/topological-sort";
 import { DependencyGraph } from "@/types/topological";
 import { useState } from "react";
 import { StepControls, StepDescription, ScrollableChart, Legend, Stat, primaryButton } from "@/components/ui";
-import { GraphDetails } from "@/components/graph-view";
+import { EDGE_STROKE, GraphDetails } from "@/components/graph-view";
 
 // "a: [b]" significa que a precisa acontecer antes de b
 const ROUTINE: DependencyGraph = {
@@ -61,7 +61,7 @@ export const TopologicalSort = ({ explanation }: LessonProps) => {
     if (!executed) return "fill-zinc-800 stroke-zinc-600";
     if (final && result.stuck.includes(name)) return "fill-danger-surface stroke-danger-500";
     if (step.current === name) return "fill-step-500 stroke-step-line-300";
-    if (step.order.includes(name)) return "fill-info-surface stroke-info-500";
+    if (step.order.includes(name)) return "fill-info-surface stroke-info-line-500";
     if (step.queue.includes(name)) return "fill-pointer-surface stroke-pointer-line-400";
     return "fill-zinc-800 stroke-zinc-600";
   }
@@ -129,8 +129,8 @@ export const TopologicalSort = ({ explanation }: LessonProps) => {
 
         <div className="flex flex-wrap gap-4 text-xs text-zinc-400">
           <Legend color="bg-step-500" text="Tarefa feita agora" />
-          <Legend color="bg-info-surface ring-1 ring-info-500" text="Já na ordem" />
-          <Legend color="bg-pointer-surface ring-1 ring-pointer-400" text="Livre (na fila)" />
+          <Legend color="bg-info-surface ring-1 ring-info-line-500" text="Já na ordem" />
+          <Legend color="bg-pointer-surface ring-1 ring-pointer-line-400" text="Livre (na fila)" />
           <Legend color="bg-danger-surface ring-1 ring-danger-500" text="Presa em ciclo" />
         </div>
 
@@ -166,7 +166,7 @@ export const TopologicalSort = ({ explanation }: LessonProps) => {
                       d={`M ${a.x} ${top} Q ${(a.x + b.x) / 2} ${top - 70} ${b.x + (a.x > b.x ? 10 : -10)} ${top - 3}`}
                       fill="none"
                       strokeWidth={1.5}
-                      className="stroke-zinc-600"
+                      className={EDGE_STROKE.idle}
                       markerEnd="url(#seta-t)"
                     />
                   );
@@ -181,7 +181,7 @@ export const TopologicalSort = ({ explanation }: LessonProps) => {
                     x2={end.x}
                     y2={end.y}
                     strokeWidth={1.5}
-                    className="stroke-zinc-600"
+                    className={EDGE_STROKE.idle}
                     markerEnd="url(#seta-t)"
                   />
                 );
