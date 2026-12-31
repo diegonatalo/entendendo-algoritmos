@@ -23,7 +23,7 @@ export const EXPLANATIONS_CH05 = {
         "A função desta página é fraca de propósito: anagramas têm a mesma soma e colidem em qualquer tamanho de tabela. Por isso dobrar a tabela de exemplo não separa \"pao\" e \"sal\" (soma 320 nas duas), e \"cafe\" e \"oleo\" (somas 399 e 431, que diferem por 32) continuam juntos com 8 e com 16 baldes.",
         "Uma boa função hash é determinística (mesma chave, mesmo índice), rápida e espalha as chaves de forma uniforme. As reais misturam os bits de cada caractere e a posição dele; a soma simples ignora a posição.",
         "Alternativa ao encadeamento: endereçamento aberto, em que, ao colidir, a chave vai para outro balde livre da própria tabela (por exemplo, o seguinte).",
-        "A ordem dos itens não é preservada, e as chaves precisam ser comparáveis por igualdade. Em JavaScript, Map e Set são tabelas hash.",
+        "Uma tabela hash como a desta página não preserva a ordem dos itens, e as chaves precisam ser comparáveis por igualdade. Em JavaScript, Map e Set usam tabelas hash por dentro, mas são uma exceção na ordem: a linguagem garante que os itens saem na ordem em que foram inseridos.",
       ),
     ],
   },

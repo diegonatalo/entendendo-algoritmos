@@ -7,6 +7,11 @@ export function formatDecimal(value: number, digits?: number): string {
   return text.replace(".", ",");
 }
 
+/** Número e nome concordando: 1 vira "1 voto" e 3, "3 votos". */
+export function formatCount(value: number, singular: string, plural: string): string {
+  return `${value} ${value === 1 ? singular : plural}`;
+}
+
 /** Lista de números: com algum decimal, o ponto e vírgula separa os itens ("0,5; 2"). */
 export function formatList(values: number[]): string {
   return values.map((n) => formatDecimal(n)).join(values.every(Number.isInteger) ? ", " : "; ");

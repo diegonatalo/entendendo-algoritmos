@@ -4,10 +4,10 @@ import { chapters, pageCode, visualizations } from "@/lib/chapters";
 import { cn } from "@/lib/cn";
 import { HASH_DEMO, hashDemoLoad } from "@/lib/landing";
 
-// os preenchimentos usam o hex do esmeralda direto: as classes fill-emerald-* escurecem no
-// tema claro (para texto), e aqui são formas com texto escuro por cima
+// o preenchimento é o verde da marca nos dois temas, porque leva texto escuro por cima; o traço
+// escurece no tema claro, senão some no fundo branco
 const HL_FILL = "fill-brand";
-const HL_STROKE = "stroke-brand";
+const HL_STROKE = "stroke-primary-line-400";
 
 const page = (href: string) => {
   const found = chapters.find((c) => c.href === href);
@@ -66,7 +66,7 @@ const Chip = ({ children, tone = "base" }: { children: ReactNode; tone?: "base" 
 
 const Dijkstra = () => (
   <svg viewBox="0 0 560 240" className="w-full max-w-xl" role="img" aria-label="Grafo com o caminho Início, B, A, Fim destacado, custo total 6">
-    <g className="fill-none stroke-zinc-700" strokeWidth="2">
+    <g className="fill-none stroke-zinc-500" strokeWidth="2">
       <path d="M64 120 L280 46" />
       <path d="M280 194 L496 120" />
     </g>
@@ -152,7 +152,7 @@ const Knn = () => (
       <path d="M150 104 L126 136" />
       <path d="M150 104 L186 118" />
     </g>
-    <g className={HL_FILL}>
+    <g className="fill-primary-line-400">
       {[
         [118, 82],
         [126, 136],
@@ -172,7 +172,7 @@ const Knn = () => (
         [206, 36],
         [262, 170],
       ].map(([cx, cy]) => (
-        <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="8" />
+        <path key={`${cx}-${cy}`} d={`M${cx} ${cy - 10} l10 10 l-10 10 l-10 -10 z`} />
       ))}
     </g>
     <rect x="141" y="95" width="18" height="18" rx="4" className="fill-zinc-50" />

@@ -66,7 +66,7 @@ describe("euclid", () => {
     const { steps } = euclid(10, 4);
     expect(steps[0].description).toContain("cabem 2 quadrados de 4×4");
     expect(steps.at(-1)!.description).toContain("O MDC é 2");
-    expect(euclid(5, 3).steps[0].description).toContain("cabem 1 quadrado de 3×3");
+    expect(euclid(5, 3).steps[0].description).toContain("cabe 1 quadrado de 3×3");
   });
 });
 
@@ -248,5 +248,14 @@ describe("topologicalSort", () => {
   it("o passo final descreve a ordem ou o ciclo", () => {
     expect(topologicalSort({ a: ["b"], b: [] }).steps.at(-1)!.description).toContain("Ordem válida: a → b");
     expect(topologicalSort({ a: ["a"] }).steps.at(-1)!.description).toContain("Ciclo!");
+  });
+
+  it("não diz que está no ciclo a tarefa que só depende dele", () => {
+    // d vem depois do ciclo b ↔ c, mas não faz parte dele
+    const { stuck, steps } = topologicalSort({ a: ["b"], b: ["c"], c: ["b", "d"], d: [] });
+    expect(stuck).toContain("d");
+    expect(steps.at(-1)!.description).toBe(
+      "Ciclo! Estas tarefas estão em um ciclo ou dependem dele e nunca ficam livres: b, c, d",
+    );
   });
 });

@@ -31,6 +31,11 @@ export function crossingPoint(linearMs: number, logMs: number): number | null {
 }
 
 export function formatDuration(ms: number): string {
+  // abaixo de 0,1 ms, uma casa decimal mostraria "0,0 ms"
+  if (ms < 0.1) {
+    const us = ms * 1000;
+    return `${us < 10 ? formatDecimal(us, 1) : Math.round(us)} µs`;
+  }
   if (ms < 1000) return `${ms < 10 ? formatDecimal(ms, 1) : Math.round(ms)} ms`;
   const s = ms / 1000;
   if (s < 60) return `${formatDecimal(s, 1)} s`;

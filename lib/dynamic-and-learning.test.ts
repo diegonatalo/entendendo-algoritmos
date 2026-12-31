@@ -238,6 +238,14 @@ describe("constantes do Big O", () => {
     expect(formatDuration(150_000)).toBe("2,5 min");
     expect(formatDuration(1e15)).toContain("anos");
   });
+
+  it("formatDuration usa microssegundos abaixo de 0,1 ms, para o tempo nunca virar zero", () => {
+    expect(formatDuration(0.001)).toBe("1,0 µs");
+    expect(formatDuration(0.0033)).toBe("3,3 µs");
+    expect(formatDuration(0.01)).toBe("10 µs");
+    expect(formatDuration(0.04)).toBe("40 µs");
+    expect(formatDuration(0.1)).toBe("0,1 ms");
+  });
 });
 
 describe("knn", () => {
@@ -345,6 +353,16 @@ describe("ocr (KNN sobre pixels)", () => {
   it("o treino tem o modelo e duas variações por dígito, sempre iguais", () => {
     expect(TRAINING).toHaveLength(30);
     expect(TRAINING.filter((e) => e.digit === 3)).toHaveLength(3);
+  });
+
+  it("as duas versões de cada dígito têm 3 pixels diferentes do modelo, como diz o texto", () => {
+    for (let digit = 0; digit < 10; digit++) {
+      const model = digitModel(digit);
+      const differences = TRAINING.filter((e) => e.digit === digit).map(
+        ({ pixels }) => pixels.filter((p, i) => p !== model[i]).length,
+      );
+      expect(differences, String(digit)).toEqual([0, 3, 3]);
+    }
   });
 
   it("reconhece cada modelo perfeito", () => {

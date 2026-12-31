@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { EXPLANATIONS } from "@/lib/explanations";
 import { formatDecimal } from "@/lib/format";
-import { simulateCoverage, simulateKnapsack, simulateOcr } from "@/lib/simulations";
+import { simulateCoverage, simulateKnapsack, simulateOcr, simulateShiftedOcr } from "@/lib/simulations";
 
 vi.mock("server-only", () => ({}));
 
@@ -31,6 +31,14 @@ describe("os números de simulação citados nas aulas saem de lib/simulations.t
     const byK = Array.from({ length: 9 }, (_, i) => simulateOcr(6, i + 1));
     expect(text("ocrKnn")).toContain(
       `entre ${formatDecimal(Math.min(...byK), 1)}% e ${formatDecimal(Math.max(...byK), 1)}% com 6 pixels`,
+    );
+  });
+
+  it("OCR com o dígito deslocado", () => {
+    expect(simulateShiftedOcr(0, 5)).toBe(10);
+    expect(simulateShiftedOcr(1, 5)).toBe(0);
+    expect(text("ocrKnn")).toContain(
+      `para a direita, nenhum dos 10 dígitos foi reconhecido; para a esquerda, só ${simulateShiftedOcr(-1, 5)} (k = 5)`,
     );
   });
 });

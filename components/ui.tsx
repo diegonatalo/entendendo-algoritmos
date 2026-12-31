@@ -13,11 +13,11 @@ export const Stat = ({
   small?: boolean;
 }) => {
   return (
-    <div className="rounded-2xl border border-zinc-800 bg-zinc-900 p-5">
+    <div className="min-w-0 rounded-2xl border border-zinc-800 bg-zinc-900 p-5">
       <div className="text-sm text-zinc-500">{label}</div>
       <div
         className={cn(
-          "mt-1 font-display font-bold tracking-tight",
+          "mt-1 wrap-break-word font-display font-bold tracking-tight",
           small ? "text-base leading-8" : "text-3xl",
           tone,
         )}

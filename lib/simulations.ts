@@ -1,6 +1,6 @@
 import { sequence } from "@/lib/generators";
 import { greedyKnapsack, knapsack } from "@/lib/knapsack";
-import { digitModel, recognizeDigit } from "@/lib/ocr";
+import { digitModel, recognizeDigit, WIDTH } from "@/lib/ocr";
 import { greedyCoverage, optimalCoverage } from "@/lib/set-coverage";
 
 // As simulações citadas nas explicações, com semente fixa, para qualquer pessoa refazer a conta.
@@ -61,4 +61,14 @@ export function simulateOcr(flips: number, k: number, runsPerDigit = 1000, seed 
   }
 
   return (hits / (10 * runsPerDigit)) * 100;
+}
+
+/** Quantos dos 10 dígitos o OCR ainda reconhece com o modelo deslocado `dx` colunas (positivo: para a direita). */
+export function simulateShiftedOcr(dx: number, k: number): number {
+  const shift = (pixels: number[]) =>
+    pixels.map((_, i) => {
+      const source = (i % WIDTH) - dx;
+      return source < 0 || source >= WIDTH ? 0 : pixels[i - dx];
+    });
+  return Array.from({ length: 10 }, (_, digit) => recognizeDigit(shift(digitModel(digit)), k).digit === digit).filter(Boolean).length;
 }

@@ -39,8 +39,8 @@ type GraphViewProps = {
   labelAt?: number;
 };
 
-const STROKE: Record<EdgeTone, string> = {
-  idle: "stroke-zinc-600",
+export const EDGE_STROKE: Record<EdgeTone, string> = {
+  idle: "stroke-zinc-500",
   path: "stroke-primary-line-400",
   current: "stroke-step-line-400",
 };
@@ -57,7 +57,7 @@ const LABEL: Record<EdgeTone, string> = {
   current: "fill-step-ink-300",
 };
 
-const TONES = Object.keys(STROKE) as EdgeTone[];
+const TONES = Object.keys(EDGE_STROKE) as EdgeTone[];
 
 const TONE_TEXT: Record<EdgeTone, string> = {
   idle: "",
@@ -136,7 +136,7 @@ export const GraphView = ({
                   x2={b.x - (dx / d) * (radius + 2) + ox}
                   y2={b.y - (dy / d) * (radius + 2) + oy}
                   strokeWidth={highlighted ? 3 : 1.5}
-                  className={STROKE[tone]}
+                  className={EDGE_STROKE[tone]}
                   markerEnd={`url(#${arrowId(tone)})`}
                 />
                 {weight !== undefined && (

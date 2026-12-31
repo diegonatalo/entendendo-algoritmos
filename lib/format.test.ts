@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatDecimal, formatList } from "@/lib/format";
+import { formatCount, formatDecimal, formatList } from "@/lib/format";
 
 describe("formatDecimal", () => {
   it("usa vírgula e só as casas que o número tem", () => {
@@ -15,6 +15,12 @@ describe("formatDecimal", () => {
 
   it("não mostra o erro do ponto flutuante", () => {
     expect(formatDecimal(0.1 + 0.2)).toBe("0,3");
+  });
+});
+
+describe("formatCount", () => {
+  it("só o 1 fica no singular", () => {
+    expect([0, 1, 2].map((n) => formatCount(n, "novo", "novos"))).toEqual(["0 novos", "1 novo", "2 novos"]);
   });
 });
 

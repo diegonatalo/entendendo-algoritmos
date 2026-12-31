@@ -105,6 +105,20 @@ export const LessonCalendar = ({ explanation }: LessonProps) => {
           ))}
         </div>
         <p className="text-sm text-zinc-400">{example.description}</p>
+        {/* no gráfico, o horário não cabe nas barras curtas do celular */}
+        <div className="flex flex-col gap-2">
+          <div className="font-mono text-xs uppercase tracking-[0.08em] text-zinc-500">Aulas e horários</div>
+          <ul aria-label="Aulas e horários" className="flex flex-wrap gap-1.5">
+            {example.lessons.map((lesson) => (
+              <li key={lesson.name} className="rounded-md bg-zinc-800 px-2 py-1 text-xs text-zinc-300">
+                {lesson.name}:{" "}
+                <span className="font-mono">
+                  {formatClock(lesson.start)}–{formatClock(lesson.end)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
         <button
           className={primaryButton}
           onClick={() => {

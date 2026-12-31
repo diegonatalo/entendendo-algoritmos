@@ -224,7 +224,7 @@ export const HashTablePage = ({ explanation }: LessonProps) => {
 
         {highlight && (
           <p
-            className={`rounded-xl border px-4 py-3 text-sm ${
+            className={`wrap-break-word rounded-xl border px-4 py-3 text-sm ${
               highlight.tone === "ok"
                 ? "border-primary-500/40 bg-primary-500/10 text-primary-ink-200"
                 : highlight.tone === "collision"
@@ -251,15 +251,15 @@ export const HashTablePage = ({ explanation }: LessonProps) => {
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-zinc-800 font-mono text-sm text-zinc-400">
                   {i}
                 </span>
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="flex min-w-0 flex-wrap items-center gap-2">
                   {bucket.length === 0 ? (
                     <span className="text-xs text-zinc-500">vazio</span>
                   ) : (
                     bucket.map((input, j) => (
-                      <div key={input.key} className="flex items-center gap-2">
+                      <div key={input.key} className="flex min-w-0 items-center gap-2">
                         {j > 0 && <span className="text-zinc-500">→</span>}
                         <span
-                          className={`rounded-lg px-3 py-1.5 font-mono text-xs ${
+                          className={`min-w-0 wrap-break-word rounded-lg px-3 py-1.5 font-mono text-xs ${
                             active && input.key === highlight?.key
                               ? "bg-step-500 font-semibold text-step-950"
                               : "bg-zinc-800 text-zinc-300"

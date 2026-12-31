@@ -18,11 +18,12 @@ const RAW_CLASS = new RegExp(String.raw`(?<![\w-])(?:[\w/\[\]&-]+:)*(?:${PROPS})
 const ARBITRARY_COLOR = /(?<![\w-])[\w:-]*\[(?:[\w-]+:)?(?:#[0-9a-fA-F]{3,8}|rgba?\(|oklch\(|var\(--color-(?:HUES)-)[^\]]*\]/g;
 const ARBITRARY = new RegExp(ARBITRARY_COLOR.source.replace("HUES", HUES), "g");
 
-const ROLES = "primary|step|pointer|danger|alert|info|focus|brand|ink|chalk";
+const ROLES = "primary|step|pointer|danger|alert|info|extra|focus|brand|ink|chalk";
 const TOKEN_CLASS = new RegExp(String.raw`(?<![\w-])(?:[\w/\[\]&-]+:)*(?:${PROPS})-((?:${ROLES})(?:-[a-z]+)?(?:-\d{2,3})?)(?:/\d+)?(?![\w-])`, "g");
 
-// Hex colors outside classes are allowed: SVG presentation attributes and chart series (lib/big-o.ts,
-// divide-and-conquer) take a plain color, the same in both themes, and the OG image (app/og) is drawn without CSS.
+// A plain hex is the same in both themes, so a chart line that shows up on ink fades on paper. Only the OG image
+// (app/og) uses it, because it is drawn without CSS.
+const HEX = /["'`]#[0-9a-fA-F]{3,8}["'`]/g;
 
 const sourceFiles = (dir: string): string[] =>
   readdirSync(path.join(ROOT, dir), { withFileTypes: true, recursive: true })
@@ -58,6 +59,10 @@ describe("theme tokens", () => {
 
   it("uses no arbitrary color in a class", () => {
     expect(findAll(ARBITRARY)).toEqual([]);
+  });
+
+  it("uses no hex color in the components", () => {
+    expect(findAll(HEX)).toEqual([]);
   });
 
   it("finds the token classes used in the code", () => {

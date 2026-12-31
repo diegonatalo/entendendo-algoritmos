@@ -13,6 +13,8 @@ import { useAnnounceChange } from "@/components/announcer";
 import { ErrorMessage, ScrollableChart, Stat, inputMono } from "@/components/ui";
 
 const EXPONENTS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+/** O menor tamanho de lista do controle. */
+const SMALLEST = 10 ** EXPONENTS[0];
 
 const WIDTH = 500;
 const HEIGHT = 260;
@@ -151,16 +153,18 @@ export const BigOConstants = ({ explanation }: LessonProps) => {
         <div className="rounded-2xl border border-zinc-800 bg-zinc-950/60 p-4 text-sm text-zinc-400">
           {crossing === null
             ? "Com essas constantes, a busca binária nunca chega a compensar na faixa testada."
-            : `A busca binária só passa a compensar a partir de cerca de ${fmtN(crossing)} itens. Abaixo disso, a constante maior pesa mais que o crescimento mais lento.`}
+            : crossing <= SMALLEST
+              ? `Com essas constantes, a busca binária ganha em qualquer tamanho desta página, de ${SMALLEST} itens em diante: o passo dela não é caro o bastante para dar vantagem à busca simples.`
+              : `A busca binária só passa a compensar a partir de cerca de ${fmtN(crossing)} itens. Abaixo disso, a constante maior pesa mais que o crescimento mais lento.`}
         </div>
 
         <div className="flex flex-col gap-3 rounded-2xl border border-zinc-800 bg-zinc-950/60 p-4">
           <div className="flex flex-wrap gap-4 text-xs">
             <span className="flex items-center gap-1.5 text-info-ink-400">
-              <span className="h-0.5 w-4 rounded bg-info-400" /> Busca simples
+              <span className="h-0.5 w-4 rounded bg-info-line-400" /> Busca simples
             </span>
             <span className="flex items-center gap-1.5 text-primary-ink-400">
-              <span className="h-0.5 w-4 rounded bg-primary-400" /> Busca binária
+              <span className="h-0.5 w-4 rounded bg-primary-line-400" /> Busca binária
             </span>
             <span className="text-zinc-500">eixo vertical em escala logarítmica</span>
           </div>
@@ -200,13 +204,13 @@ export const BigOConstants = ({ explanation }: LessonProps) => {
             ))}
             <polyline
               fill="none"
-              stroke="#38bdf8"
+              className="stroke-info-line-400"
               strokeWidth={2}
               points={EXPONENTS.map((e, i) => `${gx(e)},${gy(sLinear[i])}`).join(" ")}
             />
             <polyline
               fill="none"
-              stroke="#34d399"
+              className="stroke-primary-line-400"
               strokeWidth={2}
               points={EXPONENTS.map((e, i) => `${gx(e)},${gy(sLog[i])}`).join(" ")}
             />

@@ -43,7 +43,7 @@ export function greedyCoverage(
     "start",
     null,
     countNew(),
-    `Faltam cobrir ${universe.length} itens`,
+    `Falta cobrir ${universe.length} itens`,
   );
 
   while (missing.size > 0) {

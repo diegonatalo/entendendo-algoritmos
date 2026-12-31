@@ -1,7 +1,7 @@
 "use client";
 
 import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-layout";
-import { formatDecimal, formatList } from "@/lib/format";
+import { formatCount, formatDecimal, formatList } from "@/lib/format";
 import { cn } from "@/lib/cn";
 import { readNumbers, randomNumbers } from "@/lib/input";
 import { NumberListField } from "@/components/number-list-field";
@@ -47,7 +47,7 @@ export const Quicksort = ({ explanation }: LessonProps) => {
     const r = quicksort(numbers, strategy);
     setResult(r);
     announce(
-      `Lista ordenada: ${formatList(r.isSorted)}. ${r.comparisons} comparações e ${r.depth} níveis de recursão.`,
+      `Lista ordenada: ${formatList(r.isSorted)}. ${formatCount(r.comparisons, "comparação", "comparações")} e ${formatCount(r.depth, "nível", "níveis")} de recursão.`,
     );
   }
 

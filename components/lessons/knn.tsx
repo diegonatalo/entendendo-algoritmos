@@ -3,7 +3,7 @@
 import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-layout";
 import { knn } from "@/lib/knn";
 import { Category, KnnPoint } from "@/types/knn";
-import { formatDecimal } from "@/lib/format";
+import { formatCount, formatDecimal } from "@/lib/format";
 import { useState } from "react";
 import { useAnnounceChange } from "@/components/announcer";
 import { KnnControls, KnnPlot, plotX, plotY } from "@/components/knn-plot";
@@ -41,6 +41,31 @@ const COLOR: Record<Category, { fill: string; stroke: string; text: string; bar:
 
 const NAME: Record<Category, string> = { laranja: "Laranja", toranja: "Toranja" };
 
+type FruitMarkProps = {
+  category: Category;
+  x: number;
+  y: number;
+  r: number;
+  /** Fruta em destaque (nova ou vizinha): contorno claro no lugar do contorno da cor. */
+  highlighted?: boolean;
+  /** Esmaece só o preenchimento; o contorno continua visível. */
+  dimmed?: boolean;
+  strokeWidth: number;
+};
+
+/** Uma fruta no gráfico: laranja é círculo e toranja é losango, para a classe não depender da cor. */
+const FruitMark = ({ category, x, y, r, highlighted, dimmed, strokeWidth }: FruitMarkProps) => {
+  const shared = {
+    className: `${COLOR[category].fill} ${highlighted ? "stroke-zinc-100" : COLOR[category].stroke}`,
+    fillOpacity: dimmed ? 0.45 : 1,
+    strokeWidth,
+    "data-category": category,
+  };
+  if (category === "laranja") return <circle cx={x} cy={y} r={r} {...shared} />;
+  const half = r * 1.25; // o losango precisa ser maior para parecer do tamanho do círculo
+  return <path d={`M${x} ${y - half} l${half} ${half} l${-half} ${half} l${-half} ${-half} z`} {...shared} />;
+};
+
 export const Knn = ({ explanation }: LessonProps) => {
   const [created, setCreated] = useState<{ x: number; y: number } | null>(null);
   const [k, setK] = useState(3);
@@ -48,7 +73,7 @@ export const Knn = ({ explanation }: LessonProps) => {
   const result = created ? knn(POINTS, created, k) : null;
   useAnnounceChange(
     created && result
-      ? `Fruta em (tamanho ${created.x}, vermelhidão ${created.y}): ${NAME[result.category].toLowerCase()}, com ${result.votes[result.category]} de ${k} votos.`
+      ? `Fruta em (tamanho ${created.x}, vermelhidão ${created.y}): ${NAME[result.category].toLowerCase()}, com ${result.votes[result.category]} de ${formatCount(k, "voto", "votos")}.`
       : "Sem fruta nova no gráfico.",
   );
 
@@ -79,12 +104,14 @@ export const Knn = ({ explanation }: LessonProps) => {
         />
 
         <div className="flex flex-wrap gap-4 text-xs text-zinc-400">
-          <span className="flex items-center gap-1.5">
-            <span className="h-3 w-3 rounded-full bg-step-500" /> Laranja
-          </span>
-          <span className="flex items-center gap-1.5">
-            <span className="h-3 w-3 rounded-full bg-alert-500" /> Toranja
-          </span>
+          {(Object.keys(NAME) as Category[]).map((c) => (
+            <span key={c} className="flex items-center gap-1.5">
+              <svg viewBox="0 0 6 6" className="h-3.5 w-3.5" aria-hidden>
+                <FruitMark category={c} x={3} y={3} r={2} strokeWidth={0.6} />
+              </svg>
+              {NAME[c]}
+            </span>
+          ))}
           <span className="flex items-center gap-1.5">
             <span className="h-3 w-3 rounded-full ring-2 ring-zinc-100" /> Fruta
             nova
@@ -106,24 +133,26 @@ export const Knn = ({ explanation }: LessonProps) => {
                 (v) => v.point === p,
               );
               return (
-                <circle
+                <FruitMark
                   key={i}
-                  cx={plotX(p.x)}
-                  cy={plotY(p.y)}
-                  r={neighbor ? 2.6 : 2}
-                  className={`${COLOR[p.category].fill} ${neighbor ? "stroke-zinc-100" : "stroke-transparent"}`}
-                  strokeWidth={0.8}
-                  opacity={result && !neighbor ? 0.45 : 1}
+                  category={p.category}
+                  x={plotX(p.x)}
+                  y={plotY(p.y)}
+                  r={neighbor ? 2.6 : 1.8}
+                  highlighted={neighbor}
+                  dimmed={Boolean(result && !neighbor)}
+                  strokeWidth={neighbor ? 0.8 : 0.5}
                 />
               );
             })}
 
             {created && result && (
-              <circle
-                cx={plotX(created.x)}
-                cy={plotY(created.y)}
+              <FruitMark
+                category={result.category}
+                x={plotX(created.x)}
+                y={plotY(created.y)}
                 r={3.8}
-                className={`${COLOR[result.category].fill} stroke-zinc-100`}
+                highlighted
                 strokeWidth={1.2}
               />
             )}
@@ -146,7 +175,7 @@ export const Knn = ({ explanation }: LessonProps) => {
 
             <div className="flex flex-col gap-2">
               <div className="font-mono text-xs uppercase tracking-[0.08em] text-zinc-500">
-                Votação entre os {k} vizinhos
+                {k === 1 ? "Voto do vizinho mais próximo" : `Votação entre os ${k} vizinhos`}
               </div>
               {(Object.keys(NAME) as Category[]).map((c) => (
                 <div key={c} className="flex items-center gap-3 text-sm">
