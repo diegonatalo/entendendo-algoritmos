@@ -7,6 +7,7 @@ import {
   optimalCoverage,
 } from "@/lib/set-coverage";
 import { Sets } from "@/types/greedy";
+import { formatCount } from "@/lib/format";
 import { useState } from "react";
 
 type Example = {
@@ -217,7 +218,7 @@ export const GreedyAlgorithm = ({ explanation }: LessonProps) => {
                     </div>
                     {step.type !== "end" && (
                       <span className="ml-auto text-xs text-zinc-500">
-                        cobriria {step.candidates[name] ?? 0} novos
+                        cobriria {formatCount(step.candidates[name] ?? 0, "novo", "novos")}
                       </span>
                     )}
                   </li>

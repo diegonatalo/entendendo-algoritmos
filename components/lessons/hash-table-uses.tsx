@@ -7,6 +7,7 @@ import {
   queryCache,
   vote,
 } from "@/lib/hash-uses";
+import { formatCount } from "@/lib/format";
 import { useState } from "react";
 import { useAnnounce } from "@/components/announcer";
 import { ScrollArea, Stat, primaryButton, inputClass } from "@/components/ui";
@@ -88,7 +89,7 @@ export const HashTableUses = ({ explanation }: LessonProps) => {
             setVoters(r.voters);
             announce(
               r.isAccepted
-                ? `Voto de ${name} aceito. ${r.voters.length} votos aceitos.`
+                ? `Voto de ${name} aceito. ${formatCount(r.voters.length, "voto aceito", "votos aceitos")}.`
                 : `${name} já votou: voto barrado.`,
             );
             e.currentTarget.reset();

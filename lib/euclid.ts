@@ -43,14 +43,15 @@ export function euclid(initialWidth: number, initialHeight: number): EuclidResul
     }
 
     const leftover = width > 0 && height > 0;
+    const fits = quantity === 1 ? "cabe 1 quadrado" : `cabem ${quantity} quadrados`;
     steps.push({
       width: previousWidth,
       height: previousHeight,
       side,
       quantity,
       description: leftover
-        ? `Terreno ${previousWidth}×${previousHeight}: cabem ${quantity} ${quantity === 1 ? "quadrado" : "quadrados"} de ${side}×${side}. Sobra ${width}×${height}`
-        : `Terreno ${previousWidth}×${previousHeight}: cabem ${quantity} ${quantity === 1 ? "quadrado" : "quadrados"} de ${side}×${side} e não sobra nada. O MDC é ${side}`,
+        ? `Terreno ${previousWidth}×${previousHeight}: ${fits} de ${side}×${side}. Sobra ${width}×${height}`
+        : `Terreno ${previousWidth}×${previousHeight}: ${fits} de ${side}×${side} e não sobra nada. O MDC é ${side}`,
     });
   }
 

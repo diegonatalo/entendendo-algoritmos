@@ -7,6 +7,7 @@ import {
   digitModel,
   recognizeDigit,
 } from "@/lib/ocr";
+import { formatCount } from "@/lib/format";
 import { useState } from "react";
 import { useAnnounceChange } from "@/components/announcer";
 import { Stat } from "@/components/ui";
@@ -39,7 +40,7 @@ export const OcrKnn = ({ explanation }: LessonProps) => {
   const maxVotes = result ? Math.max(...result.votes) : 1;
   useAnnounceChange(
     result
-      ? `Dígito reconhecido: ${result.digit}, com ${result.votes[result.digit]} de ${k} votos.`
+      ? `Dígito reconhecido: ${result.digit}, com ${result.votes[result.digit]} de ${formatCount(k, "voto", "votos")}.`
       : "Grade vazia: nenhum dígito para reconhecer.",
   );
 
@@ -137,7 +138,7 @@ export const OcrKnn = ({ explanation }: LessonProps) => {
 
               <div className="flex flex-col gap-2 rounded-2xl border border-zinc-800 bg-zinc-950/60 p-4">
                 <div className="font-mono text-xs uppercase tracking-[0.08em] text-zinc-500">
-                  Votação entre os {k} vizinhos
+                  {k === 1 ? "Voto do vizinho mais próximo" : `Votação entre os ${k} vizinhos`}
                 </div>
                 {result.votes.map((v, d) =>
                   v > 0 ? (

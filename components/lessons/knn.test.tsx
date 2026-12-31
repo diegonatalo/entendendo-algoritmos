@@ -19,10 +19,18 @@ describe("Knn", () => {
     render(<Knn explanation={null} />);
     fireEvent.change(screen.getByRole("spinbutton", { name: /Tamanho/ }), { target: { value: "40" } });
     const dimmed = marks(plot()).filter((mark) => mark.getAttribute("fill-opacity") !== "1");
+    expect(screen.getByText("Votação entre os 3 vizinhos")).toBeInTheDocument();
     expect(dimmed.length).toBeGreaterThan(10);
     for (const mark of dimmed) {
       expect(mark).not.toHaveAttribute("opacity");
       expect(mark.getAttribute("class")).toMatch(/stroke-(step|alert)-line-400/);
     }
+  });
+
+  it("com k = 1, fala do vizinho no singular", () => {
+    render(<Knn explanation={null} />);
+    fireEvent.change(screen.getByRole("spinbutton", { name: /Tamanho/ }), { target: { value: "40" } });
+    fireEvent.change(screen.getByRole("slider"), { target: { value: "1" } });
+    expect(screen.getByText("Voto do vizinho mais próximo")).toBeInTheDocument();
   });
 });

@@ -1,7 +1,7 @@
 "use client";
 
 import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-layout";
-import { formatDecimal, formatList } from "@/lib/format";
+import { formatCount, formatDecimal, formatList } from "@/lib/format";
 import { cn } from "@/lib/cn";
 import { readNumbers, randomNumbers } from "@/lib/input";
 import { NumberListField } from "@/components/number-list-field";
@@ -45,7 +45,7 @@ export const SelectionSort = ({ explanation }: LessonProps) => {
     const r = selectionSort(numbers);
     setResult(r);
     announce(
-      `Lista ordenada: ${formatList(r.isSorted)}. ${r.steps.length} rodadas e ${r.comparisons} comparações.`,
+      `Lista ordenada: ${formatList(r.isSorted)}. ${formatCount(r.steps.length, "rodada", "rodadas")} e ${formatCount(r.comparisons, "comparação", "comparações")}.`,
     );
   }
 

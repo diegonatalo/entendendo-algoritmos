@@ -3,7 +3,7 @@
 import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-layout";
 import { classify, train } from "@/lib/naive-bayes";
 import { Message } from "@/types/naive-bayes";
-import { formatDecimal } from "@/lib/format";
+import { formatCount, formatDecimal } from "@/lib/format";
 import { useState } from "react";
 import { useAnnounceChange } from "@/components/announcer";
 import { ScrollArea, Stat, inputClass } from "@/components/ui";
@@ -46,7 +46,7 @@ export const SpamFilter = ({ explanation }: LessonProps) => {
   const label = knownItems === 0 ? "Sem palavras conhecidas" : spam ? "Spam" : "Mensagem normal";
   useAnnounceChange(
     result
-      ? `${label}, com ${pct(result.spamProbability)} de chance de spam. ${knownItems} de ${result.words.length} palavras conhecidas.`
+      ? `${label}, com ${pct(result.spamProbability)} de chance de spam. ${knownItems} de ${formatCount(result.words.length, "palavra conhecida", "palavras conhecidas")}.`
       : "Sem mensagem para classificar.",
   );
 

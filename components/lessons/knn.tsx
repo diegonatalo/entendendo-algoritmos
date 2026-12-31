@@ -3,7 +3,7 @@
 import { LessonHeader, LessonPage, type LessonProps } from "@/components/lesson-layout";
 import { knn } from "@/lib/knn";
 import { Category, KnnPoint } from "@/types/knn";
-import { formatDecimal } from "@/lib/format";
+import { formatCount, formatDecimal } from "@/lib/format";
 import { useState } from "react";
 import { useAnnounceChange } from "@/components/announcer";
 import { KnnControls, KnnPlot, plotX, plotY } from "@/components/knn-plot";
@@ -73,7 +73,7 @@ export const Knn = ({ explanation }: LessonProps) => {
   const result = created ? knn(POINTS, created, k) : null;
   useAnnounceChange(
     created && result
-      ? `Fruta em (tamanho ${created.x}, vermelhidão ${created.y}): ${NAME[result.category].toLowerCase()}, com ${result.votes[result.category]} de ${k} votos.`
+      ? `Fruta em (tamanho ${created.x}, vermelhidão ${created.y}): ${NAME[result.category].toLowerCase()}, com ${result.votes[result.category]} de ${formatCount(k, "voto", "votos")}.`
       : "Sem fruta nova no gráfico.",
   );
 
@@ -175,7 +175,7 @@ export const Knn = ({ explanation }: LessonProps) => {
 
             <div className="flex flex-col gap-2">
               <div className="font-mono text-xs uppercase tracking-[0.08em] text-zinc-500">
-                Votação entre os {k} vizinhos
+                {k === 1 ? "Voto do vizinho mais próximo" : `Votação entre os ${k} vizinhos`}
               </div>
               {(Object.keys(NAME) as Category[]).map((c) => (
                 <div key={c} className="flex items-center gap-3 text-sm">

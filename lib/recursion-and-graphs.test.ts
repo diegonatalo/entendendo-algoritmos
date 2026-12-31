@@ -66,7 +66,7 @@ describe("euclid", () => {
     const { steps } = euclid(10, 4);
     expect(steps[0].description).toContain("cabem 2 quadrados de 4×4");
     expect(steps.at(-1)!.description).toContain("O MDC é 2");
-    expect(euclid(5, 3).steps[0].description).toContain("cabem 1 quadrado de 3×3");
+    expect(euclid(5, 3).steps[0].description).toContain("cabe 1 quadrado de 3×3");
   });
 });
 
