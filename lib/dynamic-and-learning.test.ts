@@ -238,6 +238,14 @@ describe("constantes do Big O", () => {
     expect(formatDuration(150_000)).toBe("2,5 min");
     expect(formatDuration(1e15)).toContain("anos");
   });
+
+  it("formatDuration usa microssegundos abaixo de 0,1 ms, para o tempo nunca virar zero", () => {
+    expect(formatDuration(0.001)).toBe("1,0 µs");
+    expect(formatDuration(0.0033)).toBe("3,3 µs");
+    expect(formatDuration(0.01)).toBe("10 µs");
+    expect(formatDuration(0.04)).toBe("40 µs");
+    expect(formatDuration(0.1)).toBe("0,1 ms");
+  });
 });
 
 describe("knn", () => {
