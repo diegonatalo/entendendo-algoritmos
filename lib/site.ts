@@ -14,4 +14,4 @@ export const SITE_DESCRIPTION =
  * Data da última mudança no conteúdo das páginas (textos, aulas, explicações), usada como
  * `lastModified` do sitemap. Atualize ao mudar o conteúdo; um deploy só de código não muda a data.
  */
-export const CONTENT_UPDATED_AT = "2026-12-28";
+export const CONTENT_UPDATED_AT = "2027-01-01";
