@@ -64,7 +64,7 @@ Visualizações interativas, passo a passo, com explicação simples ou técnica
 ## Funcionalidades
 
 - **Passo a passo.** Na maioria das páginas, avance e volte em cada decisão do algoritmo, com legenda de cores e uma mensagem explicando a conta daquele passo.
-- **Seus próprios dados.** Digite listas, pesos, itens ou mensagens e veja o resultado mudar na hora. Alguns grafos são fixos.
+- **Seus próprios dados.** Digite listas, palavras, chaves ou mensagens e veja o resultado mudar na hora. Os grafos são fixos.
 - **Duas explicações por página.** **Simples** usa uma analogia. **Técnica** traz como funciona, por que está correto, o custo (Big O) e os limites. Vêm recolhidas.
 - **Código de cada algoritmo.** Trecho enxuto em JavaScript, com botão de copiar, logo abaixo da explicação.
 - **29 páginas em 11 capítulos.** Na ordem do livro, do Big O ao KNN, com um menu lateral que agrupa por capítulo.
@@ -169,7 +169,7 @@ NEXT_PUBLIC_SITE_URL=https://seu-dominio.com
 pnpm test
 ```
 
-Usa [Vitest](https://vitest.dev). Os testes cobrem a lógica de todos os capítulos em `lib/` (ordenação, grafos, recursão, tabela hash, programação dinâmica), a lista de capítulos (rotas e metadados), os trechos de código mostrados nas páginas, que são executados e comparados com as funções reais, e os componentes das aulas (inclusive o anúncio dos resultados para leitor de tela), do menu e da landing (Testing Library). `app/theme-tokens.test.ts` garante que os componentes só usam os tokens de cor de `app/globals.css` e que cada token tem o tom do tema claro. `app/chart-contrast.test.ts` mede o contraste das linhas e dos contornos dos gráficos com o fundo (3:1), nos dois temas.
+Usa [Vitest](https://vitest.dev). Os testes cobrem a lógica de todos os capítulos em `lib/` (ordenação, grafos, recursão, tabela hash, programação dinâmica), a lista de capítulos (rotas e metadados), os trechos de código mostrados nas páginas, que são executados e comparados com as funções reais, e os componentes das aulas (inclusive o anúncio dos resultados para leitor de tela), do menu e da landing (Testing Library). `app/theme-tokens.test.ts` garante que os componentes só usam os tokens de cor de `app/globals.css` e que cada token tem o tom do tema claro. `app/chart-contrast.test.ts` mede o contraste das linhas dos gráficos e dos contornos de gráficos, células e legendas com o fundo (3:1), nos dois temas.
 
 Para reexecutar ao salvar: `pnpm test:watch`. Com cobertura: `pnpm test:coverage`.
 

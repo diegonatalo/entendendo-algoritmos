@@ -18,7 +18,7 @@ export type Step = { title: string; text: string };
 
 export const STEPS: Step[] = [
   { title: "Escolha um algoritmo", text: "Organizados como os capítulos do livro, do mais simples ao mais avançado." },
-  { title: "Mude a entrada", text: "Troque os números, o alvo ou o grafo e veja o resultado mudar junto." },
+  { title: "Mude a entrada", text: "Troque os números, o alvo ou as palavras e veja o resultado mudar junto." },
   { title: "Avance passo a passo", text: "Cada passo mostra o que o algoritmo olhou e por que decidiu assim." },
 ];
 
