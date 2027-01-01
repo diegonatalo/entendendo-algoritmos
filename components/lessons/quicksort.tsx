@@ -163,8 +163,18 @@ const Tree = ({
   node: QuicksortNode;
   side?: "smaller" | "larger";
 }) => {
+  // a cor do lado e a do pivô também em texto, para o leitor de tela (`relative`: sem ele, o texto
+  // oculto da ponta de uma árvore larga alarga a página)
+  const sideLabel = side && (
+    <span className="sr-only">{side === "smaller" ? "Menores ou iguais: " : "Maiores: "}</span>
+  );
+
   if (node.list.length === 0) {
-    return <div className="px-2 py-1 text-xs text-zinc-500">∅</div>;
+    return (
+      <div className="relative px-2 py-1 text-xs text-zinc-500">
+        {sideLabel}∅
+      </div>
+    );
   }
 
   const leaf = node.pivot === undefined;
@@ -178,8 +188,9 @@ const Tree = ({
   return (
     <div className="flex flex-col items-center gap-3 px-1.5">
       <div
-        className={`flex flex-wrap justify-center gap-1 rounded-lg border p-1.5 ${leaf ? "border-zinc-800 bg-zinc-900" : sideColor}`}
+        className={`relative flex flex-wrap justify-center gap-1 rounded-lg border p-1.5 ${leaf ? "border-zinc-800 bg-zinc-900" : sideColor}`}
       >
+        {sideLabel}
         {node.list.map((n, i) => {
           return (
             <div
@@ -191,6 +202,7 @@ const Tree = ({
               }`}
             >
               {formatDecimal(n)}
+              {i === node.pivotIndex && <span className="sr-only"> (pivô)</span>}
             </div>
           );
         })}

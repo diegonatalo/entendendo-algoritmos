@@ -28,4 +28,10 @@ describe("Quicksort", () => {
     expect(screen.getByText("Comparações")).toBeInTheDocument();
     expect(screen.getByText("Itens").nextSibling).toHaveTextContent("3");
   });
+
+  it("diz em texto qual é o pivô e de que lado cada lista ficou", async () => {
+    await sortList("3, 2, 1");
+    const tree = screen.getByRole("region", { name: "Árvore do quicksort" });
+    expect(tree).toHaveTextContent(/^32 \(pivô\)1Menores ou iguais: 1Maiores: 3$/);
+  });
 });

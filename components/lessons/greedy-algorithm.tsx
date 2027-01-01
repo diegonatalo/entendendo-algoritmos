@@ -143,7 +143,7 @@ export const GreedyAlgorithm = ({ explanation }: LessonProps) => {
 
           <div className="flex flex-wrap gap-4 text-xs text-zinc-400">
             <Legend color="bg-step-500" text="Conjunto escolhido agora" />
-            <Legend color="bg-primary-500/30" text="Já coberto" />
+            <Legend color="bg-primary-500/30 text-primary-ink-200" text="Já coberto" mark="✓" />
             <Legend color="bg-danger-500/20" text="Ainda falta cobrir" />
           </div>
 
@@ -159,19 +159,21 @@ export const GreedyAlgorithm = ({ explanation }: LessonProps) => {
               <div className="font-mono text-xs uppercase tracking-[0.08em] text-zinc-500">
                 Itens
               </div>
-              <div className="flex flex-wrap gap-1.5">
+              <div role="group" aria-label="Situação dos itens" className="flex flex-wrap gap-1.5">
                 {example.universe.map((item) => {
                   const covered = step.coveredItems.includes(item);
                   return (
                     <span
                       key={item}
-                      className={`${chip} ${
+                      className={`relative ${chip} ${
                         covered
                           ? "bg-primary-500/30 text-primary-ink-200"
                           : "bg-danger-500/20 text-danger-ink-300"
                       }`}
                     >
+                      {covered && <span aria-hidden>✓ </span>}
                       {item}
+                      <span className="sr-only">{covered ? " (coberto)" : " (falta)"}</span>
                     </span>
                   );
                 })}

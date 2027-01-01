@@ -28,10 +28,13 @@ export const Stat = ({
   );
 };
 
-export const Legend = ({ color, text }: { color: string; text: string }) => {
+/** `mark`: sinal que acompanha a cor na tela, para o estado não depender só dela. */
+export const Legend = ({ color, text, mark }: { color: string; text: string; mark?: string }) => {
   return (
     <span className="flex items-center gap-2">
-      <span className={cn("h-3.5 w-3.5 rounded", color)} />
+      <span aria-hidden className={cn("h-3.5 w-3.5 rounded", mark && "text-center text-[10px] leading-3.5", color)}>
+        {mark}
+      </span>
       {text}
     </span>
   );
