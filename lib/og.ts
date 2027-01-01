@@ -1,4 +1,4 @@
-import { CHAPTERS_PAGE, chapterGroups, chapters, pageCode } from "@/lib/chapters";
+import { CHAPTERS_PAGE, chapterGroups, chapters, pageCode, visualizations } from "@/lib/chapters";
 import { HERO } from "@/lib/landing";
 
 /** O que vai no cartão de compartilhamento (1200×630) de uma página. */
@@ -39,12 +39,12 @@ export const ogCard = (slug: string): OgCard | null => {
       title: `${HERO.titleStart} `,
       marked: HERO.titleMarked,
       titleEnd: HERO.titleEnd,
-      description: `${chapters.length} visualizações interativas, passo a passo.`,
+      description: `${visualizations.length} visualizações interativas, passo a passo.`,
     };
   }
   if (slug === CHAPTERS_OG_SLUG) {
     return {
-      label: `${chapters.length} VISUALIZAÇÕES · ${chapterGroups().length} CAPÍTULOS`,
+      label: `${visualizations.length} VISUALIZAÇÕES · ${chapterGroups().length} CAPÍTULOS`,
       title: CHAPTERS_PAGE.headingStart,
       marked: CHAPTERS_PAGE.headingMarked,
       titleEnd: CHAPTERS_PAGE.headingEnd,
