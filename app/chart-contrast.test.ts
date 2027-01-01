@@ -62,7 +62,8 @@ const sources = ["components", "lib"].flatMap((dir) =>
 
 // stroke-zinc-600 to 900 stay out: grid lines, frames and the outline of nodes that are named in text.
 // stroke-primary-950 is the logo drawn over the brand green.
-const COLORED = /(?<![\w-])stroke-((?:primary|step|pointer|danger|alert|info|extra|brand)(?:-[a-z]+)?(?:-\d{2,3})?|zinc-[45]00)(?![\w-])/g;
+// ring- is the outline of the cells, nodes and legends. One with opacity (ring-primary-400/15) is only a glow.
+const COLORED = /(?<![\w-])(?:stroke|ring)-((?:primary|step|pointer|danger|alert|info|extra|brand)(?:-[a-z]+)?(?:-\d{2,3})?|zinc-[45]00)(?![\w/-])/g;
 const strokes = [...new Set(sources.flatMap((text) => [...text.matchAll(COLORED)].map((m) => m[1]!)))].filter(
   (name) => name !== "primary-950",
 );

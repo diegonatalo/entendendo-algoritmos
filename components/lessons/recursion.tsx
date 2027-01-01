@@ -96,7 +96,7 @@ export const Recursion = ({ explanation }: LessonProps) => {
                     key={i}
                     className={`flex items-center justify-between rounded-lg px-4 py-2 font-mono text-sm ${
                       top
-                        ? "bg-step-500 font-semibold text-step-950 ring-2 ring-step-300"
+                        ? "bg-step-500 font-semibold text-step-950 ring-2 ring-step-line-300"
                         : "bg-zinc-800 text-zinc-300"
                     }`}
                   >
