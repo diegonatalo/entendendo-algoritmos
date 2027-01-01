@@ -218,7 +218,7 @@ export const ArraysLists = ({ explanation }: LessonProps) => {
             {values.map((v, i) => (
               <div key={i} className="flex flex-col items-center">
                 <div
-                  className={`flex h-11 w-12 items-center justify-center border border-zinc-700 font-mono text-sm transition-colors ${cellClass(i, marksArray)}`}
+                  className={`flex h-11 min-w-12 items-center justify-center border border-zinc-700 px-2 font-mono text-sm transition-colors ${cellClass(i, marksArray)}`}
                 >
                   {v}
                 </div>
