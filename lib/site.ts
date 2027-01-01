@@ -1,6 +1,6 @@
 /** URL pública do site. Para outro domínio, defina NEXT_PUBLIC_SITE_URL no build. */
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://entendendo-algoritmos.vercel.app"
+  process.env.NEXT_PUBLIC_SITE_URL || "https://entendendo-algoritmos.vercel.app"
 ).replace(/\/+$/, "");
 
 /** Repositório público, no rodapé. */
