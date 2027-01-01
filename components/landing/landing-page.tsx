@@ -181,7 +181,7 @@ const Visualizations = () => (
         </SectionTitle>
       </div>
       <Link href="/app" className={secondaryButton}>
-        Ver as {chapters.length} <span aria-hidden className="ml-2">→</span>
+        Ver as {visualizations.length} <span aria-hidden className="ml-2">→</span>
       </Link>
     </div>
     <Showcase />

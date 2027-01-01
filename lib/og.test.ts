@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { chapters } from "@/lib/chapters";
+import { chapters, visualizations } from "@/lib/chapters";
 import { CHAPTERS_OG_SLUG, LANDING_OG_SLUG, ogCard, ogSlugs, ogTitleSize } from "@/lib/og";
 
 describe("ogSlugs", () => {
@@ -15,13 +15,13 @@ describe("ogCard", () => {
   it("a landing traz o título com o trecho marcado", () => {
     const card = ogCard("start");
     expect(card?.marked).toBe("Em movimento");
-    expect(card?.description).toContain(String(chapters.length));
+    expect(card?.description).toBe(`${visualizations.length} visualizações interativas, passo a passo.`);
   });
 
   it("a lista de capítulos traz o título dela, com o trecho marcado", () => {
     const card = ogCard(CHAPTERS_OG_SLUG);
     expect(card?.marked).toBe("mexa nele");
-    expect(card?.label).toContain(String(chapters.length));
+    expect(card?.label).toMatch(new RegExp(`^${visualizations.length} VISUALIZAÇÕES · `));
   });
 
   it("cada página traz capítulo, nome do assunto e código", () => {

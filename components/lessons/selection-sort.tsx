@@ -148,7 +148,7 @@ export const SelectionSort = ({ explanation }: LessonProps) => {
                       key={`r${i}`}
                       className={`${cell} ${
                         i === step.smallestIndex
-                          ? "bg-step-500 font-semibold text-step-950 ring-2 ring-step-300"
+                          ? "bg-step-500 font-semibold text-step-950 ring-2 ring-step-line-300"
                           : "bg-zinc-800 text-zinc-400"
                       }`}
                     >

@@ -108,7 +108,7 @@ export const ArraysLists = ({ explanation }: LessonProps) => {
     m.changed.has(i)
       ? "bg-step-500 font-semibold text-step-950"
       : m.traversed.has(i)
-        ? "bg-info-surface text-info-ink-100 ring-1 ring-info-500"
+        ? "bg-info-surface text-info-ink-100 ring-1 ring-info-line-500"
         : "bg-zinc-800 text-zinc-200";
 
   return (
@@ -192,7 +192,7 @@ export const ArraysLists = ({ explanation }: LessonProps) => {
       <section className="fade-up flex flex-col gap-6">
         <div className="flex flex-wrap gap-4 text-xs text-zinc-400">
           <span className="flex items-center gap-1.5">
-            <span className="h-3 w-3 rounded bg-info-surface ring-1 ring-info-500" />
+            <span className="h-3 w-3 rounded bg-info-surface ring-1 ring-info-line-500" />
             Percorrido ou deslocado
           </span>
           <span className="flex items-center gap-1.5">
@@ -218,7 +218,7 @@ export const ArraysLists = ({ explanation }: LessonProps) => {
             {values.map((v, i) => (
               <div key={i} className="flex flex-col items-center">
                 <div
-                  className={`flex h-11 w-12 items-center justify-center border border-zinc-700 font-mono text-sm transition-colors ${cellClass(i, marksArray)}`}
+                  className={`flex h-11 min-w-12 items-center justify-center border border-zinc-700 px-2 font-mono text-sm transition-colors ${cellClass(i, marksArray)}`}
                 >
                   {v}
                 </div>

@@ -238,6 +238,23 @@ test.describe("320×640", () => {
     await expectNoHorizontalScroll(page);
   });
 
+  test("arrays e listas: um número longo cabe na própria célula", async ({ page }) => {
+    await open(page, "/app/arrays-listas", "Arrays e listas encadeadas");
+    await page.getByRole("spinbutton", { name: "Valor (para inserir)" }).fill("-1234567890123");
+    await click(page, "Inserir na posição");
+    const cells = page.getByRole("main").getByText("-1234567890123", { exact: true });
+    await expect(cells).toHaveCount(2);
+    for (const cell of await cells.all()) {
+      const overflow = await cell.evaluate((element) => {
+        const range = document.createRange();
+        range.selectNodeContents(element);
+        return range.getBoundingClientRect().width - element.clientWidth;
+      });
+      expect(overflow).toBeLessThanOrEqual(0);
+    }
+    await expectNoHorizontalScroll(page);
+  });
+
   test("calendário de aulas: os horários aparecem em texto antes de executar", async ({ page }) => {
     await open(page, "/app/calendario-aulas", "Calendário de aulas");
     await click(page, "Mais aulas");

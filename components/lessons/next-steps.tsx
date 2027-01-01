@@ -11,7 +11,7 @@ const TOPICS: Topic[] = [
   {
     title: "Árvores",
     summary:
-      "Uma árvore de busca binária guarda os itens de forma que cada comparação descarta metade dos que sobram, como a busca binária, mas sem o custo de inserir no meio de um array. Bancos de dados costumam usar variações, como as árvores B.",
+      "Uma árvore de busca binária guarda os itens de forma que cada comparação descarta um dos lados. Quando está balanceada, isso corta cerca de metade dos que sobram, como a busca binária, mas sem o custo de inserir no meio de um array. Bancos de dados costumam usar variações, como as árvores B.",
     connection: { text: "Busca binária e Arrays e listas", href: "/app/busca-binaria" },
   },
   {
